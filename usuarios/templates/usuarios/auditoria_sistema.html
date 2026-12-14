@@ -1,0 +1,916 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Auditoría del Sistema - Sports-Max SENA{% endblock %}
+
+{% block extra_css %}
+<style>
+    .audit-shell {
+        max-width: 1380px;
+    }
+    .audit-card {
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(8px);
+    }
+    .audit-kpi-card {
+        display: block;
+        text-decoration: none;
+        border-radius: 14px;
+        padding: 16px 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.2s ease;
+        height: 100%;
+    }
+    .audit-kpi-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(56, 189, 248, 0.45);
+        background: rgba(56, 189, 248, 0.08);
+    }
+    .audit-kpi-card.active-kpi {
+        border-color: #39A900;
+        box-shadow: 0 0 0 2px rgba(57, 169, 0, 0.25);
+    }
+    .audit-kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+    }
+    .audit-kpi-num {
+        font-size: 1.45rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #F8FAFC;
+    }
+    .audit-kpi-lbl {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        color: #94A3B8;
+    }
+    .audit-input {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #F8FAFC;
+        border-radius: 10px;
+    }
+    .audit-input:focus {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: #38BDF8;
+        color: #FFFFFF;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
+    .audit-input option {
+        background: #0F172A;
+        color: #F8FAFC;
+    }
+    .audit-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.82rem;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #2b7de9, #1a5fb4);
+        flex-shrink: 0;
+        overflow: hidden;
+        border: 2px solid rgba(56, 189, 248, 0.35);
+    }
+    .audit-avatar.system-avatar {
+        background: linear-gradient(135deg, #475569, #334155);
+        border-color: rgba(148, 163, 184, 0.35);
+    }
+    .audit-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .audit-module-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #E2E8F0;
+        white-space: nowrap;
+    }
+    .audit-diff-preview {
+        font-size: 0.76rem;
+        line-height: 1.45;
+        margin-top: 4px;
+    }
+    .audit-val-old {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 6px;
+        background: rgba(239, 68, 68, 0.16);
+        color: #FCA5A5;
+        border: 1px solid rgba(239, 68, 68, 0.32);
+        text-decoration: line-through;
+        word-break: break-word;
+    }
+    .audit-val-new {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 6px;
+        background: rgba(34, 197, 94, 0.16);
+        color: #86EFAC;
+        border: 1px solid rgba(34, 197, 94, 0.34);
+        font-weight: 600;
+        word-break: break-word;
+    }
+    .audit-table thead th {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94A3B8;
+        background: rgba(15, 23, 42, 0.9);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 12px 14px;
+        white-space: nowrap;
+    }
+    .audit-table tbody td {
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        vertical-align: middle;
+    }
+    .audit-table tbody tr:hover {
+        background: rgba(56, 189, 248, 0.06);
+    }
+    .audit-modal-content {
+        background: #0F172A;
+        color: #F8FAFC;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 16px;
+    }
+    .audit-profile-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 14px;
+    }
+
+    /* ── ADAPTACIÓN MODO CLARO INSTITUCIONAL SENA ── */
+    html.acc-claro .audit-card,
+    body.light-theme .audit-card {
+        background: #FFFFFF;
+        border: 1.5px solid #E2E8F0;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    html.acc-claro .audit-kpi-card,
+    body.light-theme .audit-kpi-card {
+        background: #FFFFFF;
+        border: 1.5px solid #E2E8F0;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    html.acc-claro .audit-kpi-card:hover,
+    body.light-theme .audit-kpi-card:hover {
+        border-color: #39A900;
+        background: #F0FDF4;
+    }
+    html.acc-claro .audit-kpi-num,
+    body.light-theme .audit-kpi-num,
+    html.acc-claro .audit-heading-text,
+    body.light-theme .audit-heading-text {
+        color: #0F172A !important;
+    }
+    html.acc-claro .audit-kpi-lbl,
+    body.light-theme .audit-kpi-lbl,
+    html.acc-claro .audit-muted-text,
+    body.light-theme .audit-muted-text {
+        color: #475569 !important;
+    }
+    html.acc-claro .audit-input,
+    body.light-theme .audit-input {
+        background: #FFFFFF;
+        border-color: #CBD5E1;
+        color: #0F172A;
+    }
+    html.acc-claro .audit-input option,
+    body.light-theme .audit-input option {
+        background: #FFFFFF;
+        color: #0F172A;
+    }
+    html.acc-claro .audit-input:focus,
+    body.light-theme .audit-input:focus {
+        border-color: #39A900;
+        color: #0F172A;
+        box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.16);
+    }
+    html.acc-claro .audit-module-pill,
+    body.light-theme .audit-module-pill {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #1E293B;
+    }
+    html.acc-claro .audit-table,
+    body.light-theme .audit-table {
+        --bs-table-bg: #FFFFFF;
+        --bs-table-color: #1E293B;
+        color: #1E293B !important;
+        background-color: #FFFFFF !important;
+    }
+    html.acc-claro .audit-table thead th,
+    body.light-theme .audit-table thead th {
+        background: #F8FAFC !important;
+        color: #007832 !important;
+        border-bottom: 2px solid #CBD5E1 !important;
+    }
+    html.acc-claro .audit-table tbody td,
+    body.light-theme .audit-table tbody td {
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+    }
+    html.acc-claro .audit-table tbody tr:hover td,
+    body.light-theme .audit-table tbody tr:hover td {
+        background: #F8FAFC !important;
+    }
+    html.acc-claro .audit-val-old,
+    body.light-theme .audit-val-old {
+        background: #FEF2F2;
+        color: #B91C1C;
+        border-color: #FECACA;
+    }
+    html.acc-claro .audit-val-new,
+    body.light-theme .audit-val-new {
+        background: #F0FDF4;
+        color: #15803D;
+        border-color: #BBF7D0;
+    }
+    html.acc-claro .audit-btn-periodo:not(.active-periodo),
+    body.light-theme .audit-btn-periodo:not(.active-periodo) {
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        border-color: #CBD5E1 !important;
+    }
+    html.acc-claro .audit-modal-content,
+    body.light-theme .audit-modal-content {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-color: #CBD5E1;
+    }
+    html.acc-claro .audit-profile-box,
+    body.light-theme .audit-profile-box {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+    }
+
+    @media (max-width: 767.98px) {
+        .audit-table thead { display: none; }
+        .audit-table, .audit-table tbody, .audit-table tr, .audit-table td { display: block; width: 100%; }
+        .audit-table tbody tr {
+            margin-bottom: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 12px;
+            padding: 8px 0;
+        }
+        .audit-table tbody td {
+            border: none !important;
+            padding: 6px 14px !important;
+        }
+        .audit-table tbody td::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #38BDF8;
+            margin-bottom: 2px;
+        }
+    }
+    @media print {
+        .d-print-none { display: none !important; }
+        .audit-card { border: 1px solid #ccc !important; box-shadow: none !important; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-container py-4">
+    <div class="container-fluid audit-shell">
+
+        <!-- ENCABEZADO -->
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <a href="{% url 'perfil' %}"
+                   class="btn btn-sm fw-bold px-4 rounded-pill d-print-none"
+                   style="background:#fff; border:1px solid #cbd5e1; color:#1e293b;">
+                    <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>MI PERFIL
+                </a>
+                <div>
+                    <h4 class="text-white audit-heading-text fw-bold mb-0">
+                        <i class="fas fa-clipboard-list me-2 text-info"></i>Auditoría de Cambios del Sistema
+                    </h4>
+                    <p class="text-white-50 audit-muted-text small mb-0">
+                        Registro automático y trazable de cada creación, modificación, eliminación y acceso en todos los módulos
+                    </p>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center flex-wrap d-print-none ms-auto">
+                <a href="?{% if parametros_paginacion %}{{ parametros_paginacion }}&{% endif %}export=csv"
+                   class="btn btn-success btn-sm fw-bold px-3 rounded-pill">
+                    <i class="fas fa-file-excel me-1"></i> Exportar Excel (CSV)
+                </a>
+                <button type="button" onclick="window.print()"
+                        class="btn btn-outline-info btn-sm fw-bold px-3 rounded-pill">
+                    <i class="fas fa-print me-1"></i> Imprimir / PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- MENSAJES -->
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show mb-3" role="alert">
+            <i class="fas fa-info-circle me-2"></i>{{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- TARJETAS KPI -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl">
+                <a href="{% url 'auditoria_sistema' %}?periodo={{ filtros.periodo|default:'todos' }}"
+                   class="audit-kpi-card {% if not filtros.tipo %}active-kpi{% endif %}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="audit-kpi-icon" style="background: rgba(56, 189, 248, 0.16); color: #38BDF8;">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <div class="audit-kpi-num">{{ total_eventos }}</div>
+                            <div class="audit-kpi-lbl">Total cambios</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl">
+                <a href="{% url 'auditoria_sistema' %}?periodo={{ filtros.periodo|default:'todos' }}&tipo=creacion"
+                   class="audit-kpi-card {% if filtros.tipo == 'creacion' %}active-kpi{% endif %}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="audit-kpi-icon" style="background: rgba(34, 197, 94, 0.16); color: #22C55E;">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div>
+                            <div class="audit-kpi-num">{{ total_creaciones }}</div>
+                            <div class="audit-kpi-lbl">Creaciones</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl">
+                <a href="{% url 'auditoria_sistema' %}?periodo={{ filtros.periodo|default:'todos' }}&tipo=actualizacion"
+                   class="audit-kpi-card {% if filtros.tipo == 'actualizacion' %}active-kpi{% endif %}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="audit-kpi-icon" style="background: rgba(59, 130, 246, 0.16); color: #60A5FA;">
+                            <i class="fas fa-pen-to-square"></i>
+                        </div>
+                        <div>
+                            <div class="audit-kpi-num">{{ total_actualizaciones }}</div>
+                            <div class="audit-kpi-lbl">Modificaciones</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-6 col-xl">
+                <a href="{% url 'auditoria_sistema' %}?periodo={{ filtros.periodo|default:'todos' }}&tipo=eliminacion"
+                   class="audit-kpi-card {% if filtros.tipo == 'eliminacion' %}active-kpi{% endif %}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="audit-kpi-icon" style="background: rgba(239, 68, 68, 0.16); color: #F87171;">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <div>
+                            <div class="audit-kpi-num">{{ total_eliminaciones }}</div>
+                            <div class="audit-kpi-lbl">Eliminaciones</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl">
+                <a href="{% url 'auditoria_sistema' %}?periodo={{ filtros.periodo|default:'todos' }}&tipo=seguridad"
+                   class="audit-kpi-card {% if filtros.tipo == 'seguridad' %}active-kpi{% endif %}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="audit-kpi-icon" style="background: rgba(245, 158, 11, 0.16); color: #FBBF24;">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <div class="audit-kpi-num">{{ total_seguridad }}</div>
+                            <div class="audit-kpi-lbl">Accesos / Seguridad</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- PANEL DE FILTROS -->
+        <form method="GET" action="{% url 'auditoria_sistema' %}" class="audit-card p-3 p-md-4 mb-4 d-print-none" id="formAuditoria">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+                <span class="text-white audit-heading-text fw-bold small text-uppercase">
+                    <i class="fas fa-calendar-alt text-info me-2"></i>Periodo de Auditoría:
+                </span>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm rounded-pill px-3 audit-btn-periodo {% if filtros.periodo == 'hoy' %}btn-success text-white fw-bold active-periodo{% else %}btn-outline-light{% endif %}" onclick="setPeriodoAudit('hoy')">
+                        Hoy
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 audit-btn-periodo {% if filtros.periodo == '7d' or filtros.periodo == 'recientes' %}btn-success text-white fw-bold active-periodo{% else %}btn-outline-light{% endif %}" onclick="setPeriodoAudit('7d')">
+                        Últimos 7 días
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 audit-btn-periodo {% if filtros.periodo == '30d' %}btn-success text-white fw-bold active-periodo{% else %}btn-outline-light{% endif %}" onclick="setPeriodoAudit('30d')">
+                        Últimos 30 días
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 audit-btn-periodo {% if filtros.periodo == 'todos' or not filtros.periodo %}btn-success text-white fw-bold active-periodo{% else %}btn-outline-light{% endif %}" onclick="setPeriodoAudit('todos')">
+                        Todos
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 audit-btn-periodo {% if filtros.periodo == 'rango' %}btn-success text-white fw-bold active-periodo{% else %}btn-outline-light{% endif %}" onclick="setPeriodoAudit('rango')">
+                        Rango de fechas
+                    </button>
+                </div>
+                <input type="hidden" name="periodo" id="inputPeriodoAudit" value="{{ filtros.periodo|default:'todos' }}">
+            </div>
+
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-sm-6 col-lg-2 rango-audit-group" {% if filtros.periodo != 'rango' %}style="display:none;"{% endif %}>
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Desde</label>
+                    <input type="date" name="fecha_inicio" value="{{ filtros.fecha_inicio }}" class="form-control form-control-sm audit-input" onchange="document.getElementById('inputPeriodoAudit').value='rango'">
+                </div>
+                <div class="col-12 col-sm-6 col-lg-2 rango-audit-group" {% if filtros.periodo != 'rango' %}style="display:none;"{% endif %}>
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Hasta</label>
+                    <input type="date" name="fecha_fin" value="{{ filtros.fecha_fin }}" class="form-control form-control-sm audit-input" onchange="document.getElementById('inputPeriodoAudit').value='rango'">
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Buscar cambio, dato o IP</label>
+                    <input type="text" name="q" value="{{ filtros.q }}" class="form-control form-control-sm audit-input" placeholder="Ej: balón, rol, nombre, IP...">
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Módulo</label>
+                    <select name="modulo" class="form-select form-select-sm audit-input">
+                        <option value="">Todos los módulos</option>
+                        {% for mod in modulos_disponibles %}
+                        <option value="{{ mod }}" {% if filtros.modulo == mod %}selected{% endif %}>{{ mod }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Tipo de cambio</label>
+                    <select name="tipo" class="form-select form-select-sm audit-input">
+                        <option value="">Todos los tipos</option>
+                        <option value="creacion" {% if filtros.tipo == 'creacion' %}selected{% endif %}>Creaciones</option>
+                        <option value="actualizacion" {% if filtros.tipo == 'actualizacion' %}selected{% endif %}>Modificaciones</option>
+                        <option value="eliminacion" {% if filtros.tipo == 'eliminacion' %}selected{% endif %}>Eliminaciones</option>
+                        <option value="seguridad" {% if filtros.tipo == 'seguridad' %}selected{% endif %}>Accesos / Seguridad</option>
+                        <option value="respaldos" {% if filtros.tipo == 'respaldos' %}selected{% endif %}>Copias de Seguridad</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="form-label small text-white-50 audit-muted-text fw-semibold">Usuario responsable</label>
+                    <select name="usuario" class="form-select form-select-sm audit-input">
+                        <option value="">Todos los usuarios</option>
+                        <option value="__sistema__" {% if filtros.usuario == '__sistema__' %}selected{% endif %}>Sistema / Anónimo</option>
+                        {% for usr in usuarios_con_actividad %}
+                        <option value="{{ usr.id }}" {% if filtros.usuario == usr.id|stringformat:"s" %}selected{% endif %}>
+                            {{ usr.get_full_name|default:usr.username }} ({{ usr.numero_documento|default:usr.username }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-2 ms-auto d-flex justify-content-end gap-2">
+                    <a href="{% url 'auditoria_sistema' %}" class="btn btn-outline-secondary btn-sm px-3">
+                        <i class="fas fa-eraser me-1"></i> Limpiar
+                    </a>
+                    <button type="submit" class="btn btn-info btn-sm fw-bold text-dark px-4">
+                        <i class="fas fa-filter me-1"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- TABLA DE AUDITORÍA -->
+        <div class="audit-card overflow-hidden">
+            <div class="px-3 px-md-4 py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="fw-bold text-white audit-heading-text">
+                    <i class="fas fa-history me-2 text-success"></i>Historial Cronológico de Cambios
+                </div>
+                <span class="small text-white-50 audit-muted-text">
+                    Mostrando página {{ pagina_auditoria.number }} de {{ pagina_auditoria.paginator.num_pages }} ({{ total_eventos }} registros)
+                </span>
+            </div>
+
+            {% if registros_auditoria %}
+            <div class="table-responsive">
+                <table class="table table-dark mb-0 audit-table" id="tablaAuditoria">
+                    <thead>
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Perfil / Responsable</th>
+                            <th>Módulo</th>
+                            <th>Acción</th>
+                            <th>Detalle del Cambio</th>
+                            <th>IP</th>
+                            <th class="text-center d-print-none">Inspeccionar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in registros_auditoria %}
+                        <tr>
+                            <!-- FECHA -->
+                            <td data-label="Fecha y Hora" class="text-nowrap">
+                                <div class="fw-bold small text-white audit-heading-text">{{ item.fecha_corta }}</div>
+                                <div class="small text-white-50 audit-muted-text" style="font-size: 0.74rem;">
+                                    <i class="far fa-clock me-1"></i>{{ item.hora_corta }}
+                                </div>
+                            </td>
+
+                            <!-- PERFIL RESPONSABLE -->
+                            <td data-label="Perfil / Responsable">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="audit-avatar {% if not item.autor.existe %}system-avatar{% endif %}">
+                                        {% if item.autor.foto_url %}
+                                            <img src="{{ item.autor.foto_url }}" alt="{{ item.autor.nombre }}" style="object-position: {{ item.autor.foto_posicion }};">
+                                        {% else %}
+                                            {{ item.autor.iniciales }}
+                                        {% endif %}
+                                    </div>
+                                    <div style="min-width: 0;">
+                                        <div class="fw-bold small text-white audit-heading-text text-truncate" style="max-width: 190px;" title="{{ item.autor.nombre }}">
+                                            {{ item.autor.nombre }}
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1 flex-wrap mt-1">
+                                            <span class="badge {% if item.autor.es_admin %}bg-warning text-dark{% elif item.autor.existe %}bg-info bg-opacity-25 text-info{% else %}bg-secondary{% endif %}" style="font-size: 0.65rem;">
+                                                {{ item.autor.rol }}
+                                            </span>
+                                            {% if item.autor.documento != '—' %}
+                                            <span class="small text-white-50 audit-muted-text" style="font-size: 0.7rem;">
+                                                CC {{ item.autor.documento }}
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- MÓDULO -->
+                            <td data-label="Módulo">
+                                <span class="audit-module-pill">
+                                    <i class="fas {{ item.modulo_icono }} {{ item.modulo_color }}"></i>
+                                    {{ item.modulo }}
+                                </span>
+                            </td>
+
+                            <!-- ACCIÓN -->
+                            <td data-label="Acción" class="text-nowrap">
+                                <span class="badge {{ item.badge_class }} rounded-pill px-3 py-2" style="font-size: 0.73rem;">
+                                    <i class="fas {{ item.icono }} me-1"></i>{{ item.etiqueta }}
+                                </span>
+                            </td>
+
+                            <!-- DETALLE DEL CAMBIO -->
+                            <td data-label="Detalle del Cambio" style="min-width: 280px; max-width: 460px;">
+                                <div class="fw-semibold small text-white audit-heading-text">{{ item.resumen }}</div>
+
+                                {% if item.cambios_diff %}
+                                <div class="audit-diff-preview">
+                                    {% for diff in item.cambios_diff|slice:":2" %}
+                                    <div class="mt-1">
+                                        <strong class="text-info">{{ diff.campo }}:</strong>
+                                        <span class="audit-val-old">{{ diff.antes }}</span>
+                                        <i class="fas fa-arrow-right mx-1 small text-white-50 audit-muted-text"></i>
+                                        <span class="audit-val-new">{{ diff.despues }}</span>
+                                    </div>
+                                    {% endfor %}
+                                    {% if item.cambios_diff|length > 2 %}
+                                    <div class="small text-info mt-1">
+                                        +{{ item.cambios_diff|length|add:"-2" }} campo(s) más modificados...
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% elif item.campos_detalle %}
+                                <div class="audit-diff-preview text-white-50 audit-muted-text">
+                                    {% for campo in item.campos_detalle|slice:":2" %}
+                                    <div><strong>{{ campo.campo }}:</strong> {{ campo.valor }}</div>
+                                    {% endfor %}
+                                    {% if item.campos_detalle|length > 2 %}
+                                    <div class="text-info">+{{ item.campos_detalle|length|add:"-2" }} dato(s) más...</div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+
+                                {% if item.ruta %}
+                                <div class="small text-white-50 audit-muted-text mt-1" style="font-size: 0.7rem;">
+                                    <i class="fas fa-link me-1 opacity-75"></i><code>{{ item.ruta }}</code>
+                                </div>
+                                {% endif %}
+                            </td>
+
+                            <!-- IP -->
+                            <td data-label="IP" class="small text-white-50 audit-muted-text text-nowrap">
+                                <code>{{ item.ip }}</code>
+                            </td>
+
+                            <!-- INSPECCIONAR -->
+                            <td data-label="Inspeccionar" class="text-center d-print-none">
+                                <button type="button"
+                                        class="btn btn-outline-info btn-sm rounded-pill px-3 fw-semibold"
+                                        onclick="abrirDetalleAuditoria('{{ item.id }}')">
+                                    <i class="fas fa-eye me-1"></i>Ver cambio
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PAGINACIÓN -->
+            {% if pagina_auditoria.has_other_pages %}
+            <div class="px-3 px-md-4 py-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-2 d-print-none">
+                <div class="small text-white-50 audit-muted-text">
+                    Mostrando {{ pagina_auditoria.start_index }}–{{ pagina_auditoria.end_index }} de {{ total_eventos }} eventos
+                </div>
+                <nav aria-label="Paginación de auditoría">
+                    <ul class="pagination pagination-sm mb-0">
+                        {% if pagina_auditoria.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% if parametros_paginacion %}{{ parametros_paginacion }}&{% endif %}page={{ pagina_auditoria.previous_page_number }}">
+                                <i class="fas fa-chevron-left"></i> Anterior
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">{{ pagina_auditoria.number }} / {{ pagina_auditoria.paginator.num_pages }}</span>
+                        </li>
+
+                        {% if pagina_auditoria.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% if parametros_paginacion %}{{ parametros_paginacion }}&{% endif %}page={{ pagina_auditoria.next_page_number }}">
+                                Siguiente <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="fas fa-clipboard-check fa-3x text-info opacity-50 mb-3"></i>
+                <h5 class="text-white audit-heading-text fw-bold">No hay cambios que coincidan con los filtros</h5>
+                <p class="text-white-50 audit-muted-text small mb-3">
+                    Cada creación, modificación, eliminación o inicio de sesión que ocurra en el sistema se registrará aquí automáticamente.
+                </p>
+                {% if filtros.q or filtros.modulo or filtros.tipo or filtros.usuario or filtros.periodo != 'todos' %}
+                <a href="{% url 'auditoria_sistema' %}" class="btn btn-outline-info btn-sm rounded-pill px-4">
+                    <i class="fas fa-undo me-1"></i>Ver todos los registros
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL DE DETALLE COMPLETO DE AUDITORÍA -->
+<div class="modal fade" id="modalDetalleAuditoria" tabindex="-1" aria-labelledby="modalDetalleAuditoriaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content audit-modal-content shadow-lg">
+            <div class="modal-header border-secondary border-opacity-25">
+                <h5 class="modal-title fw-bold" id="modalDetalleAuditoriaLabel">
+                    <i class="fas fa-search-plus text-info me-2"></i>Detalle del Cambio Auditado
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Perfil del responsable -->
+                <div class="audit-profile-box mb-3">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div id="auditModalAvatar" class="audit-avatar" style="width: 48px; height: 48px; font-size: 1rem;"></div>
+                            <div>
+                                <div class="fw-bold fs-6" id="auditModalAutorNombre"></div>
+                                <div class="small audit-muted-text text-white-50" id="auditModalAutorMeta"></div>
+                                <div class="small audit-muted-text text-white-50" id="auditModalAutorCorreo"></div>
+                            </div>
+                        </div>
+                        <div class="text-md-end">
+                            <div id="auditModalBadges" class="mb-1"></div>
+                            <div class="small audit-muted-text text-white-50">
+                                <i class="far fa-clock me-1"></i><span id="auditModalFecha"></span>
+                            </div>
+                            <div class="small audit-muted-text text-white-50">
+                                <i class="fas fa-network-wired me-1"></i>IP: <code id="auditModalIp"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen y ruta -->
+                <div class="mb-3">
+                    <div class="small text-uppercase fw-bold text-info mb-1">Objeto / Evento</div>
+                    <div class="fw-bold" id="auditModalResumen"></div>
+                    <div class="small audit-muted-text text-white-50 mt-1" id="auditModalRutaWrap" style="display:none;">
+                        Ruta HTTP: <code id="auditModalRuta"></code>
+                    </div>
+                </div>
+
+                <!-- Tabla Antes -> Después o Campos -->
+                <div id="auditModalDiffWrap" style="display:none;">
+                    <div class="small text-uppercase fw-bold text-info mb-2">Comparación de Campos (Antes → Después)</div>
+                    <div class="table-responsive rounded-3 border border-secondary border-opacity-25">
+                        <table class="table table-sm mb-0 audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Valor Anterior</th>
+                                    <th>Valor Nuevo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditModalDiffBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="auditModalCamposWrap" style="display:none;">
+                    <div class="small text-uppercase fw-bold text-info mb-2">Datos del Registro</div>
+                    <div class="table-responsive rounded-3 border border-secondary border-opacity-25">
+                        <table class="table table-sm mb-0 audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditModalCamposBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-25">
+                <span class="small audit-muted-text text-white-50 me-auto" id="auditModalIdText"></span>
+                <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ registros_mapa|json_script:"audit-records-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function setPeriodoAudit(periodo) {
+    const input = document.getElementById('inputPeriodoAudit');
+    if (input) input.value = periodo;
+    const rangos = document.querySelectorAll('.rango-audit-group');
+    rangos.forEach(function (el) {
+        el.style.display = (periodo === 'rango') ? '' : 'none';
+    });
+    if (periodo !== 'rango') {
+        const form = document.getElementById('formAuditoria');
+        if (form) form.submit();
+    }
+}
+
+function abrirDetalleAuditoria(id) {
+    const dataNode = document.getElementById('audit-records-data');
+    if (!dataNode) return;
+    let mapa = {};
+    try {
+        mapa = JSON.parse(dataNode.textContent || '{}');
+    } catch (e) {
+        return;
+    }
+    const item = mapa[String(id)];
+    if (!item) return;
+
+    // Avatar
+    const avatarEl = document.getElementById('auditModalAvatar');
+    avatarEl.textContent = '';
+    avatarEl.className = 'audit-avatar' + (item.autor.existe ? '' : ' system-avatar');
+    if (item.autor.foto_url) {
+        const img = document.createElement('img');
+        img.src = item.autor.foto_url;
+        img.alt = item.autor.nombre;
+        img.style.objectPosition = item.autor.foto_posicion || '50% 50%';
+        avatarEl.appendChild(img);
+    } else {
+        avatarEl.textContent = item.autor.iniciales || 'SY';
+    }
+
+    document.getElementById('auditModalAutorNombre').textContent = item.autor.nombre;
+    const metaParts = [item.autor.rol];
+    if (item.autor.documento && item.autor.documento !== '—') metaParts.push('Doc: ' + item.autor.documento);
+    if (item.autor.ficha && item.autor.ficha !== '—') metaParts.push('Ficha: ' + item.autor.ficha);
+    document.getElementById('auditModalAutorMeta').textContent = metaParts.join(' · ');
+    document.getElementById('auditModalAutorCorreo').textContent =
+        item.autor.email && item.autor.email !== '—' ? item.autor.email : '';
+
+    // Badges
+    const badgesEl = document.getElementById('auditModalBadges');
+    badgesEl.textContent = '';
+    const modBadge = document.createElement('span');
+    modBadge.className = 'audit-module-pill me-1';
+    modBadge.textContent = item.modulo;
+    const actBadge = document.createElement('span');
+    actBadge.className = 'badge rounded-pill ' + item.badge_class;
+    actBadge.textContent = item.etiqueta;
+    badgesEl.appendChild(modBadge);
+    badgesEl.appendChild(actBadge);
+
+    document.getElementById('auditModalFecha').textContent = item.fecha_str;
+    document.getElementById('auditModalIp').textContent = item.ip;
+    document.getElementById('auditModalResumen').textContent = item.resumen;
+    document.getElementById('auditModalIdText').textContent = 'Registro #' + item.id;
+
+    const rutaWrap = document.getElementById('auditModalRutaWrap');
+    if (item.ruta) {
+        rutaWrap.style.display = '';
+        document.getElementById('auditModalRuta').textContent = item.ruta;
+    } else {
+        rutaWrap.style.display = 'none';
+    }
+
+    // Tabla Diffs
+    const diffWrap = document.getElementById('auditModalDiffWrap');
+    const diffBody = document.getElementById('auditModalDiffBody');
+    diffBody.textContent = '';
+    if (item.cambios_diff && item.cambios_diff.length > 0) {
+        diffWrap.style.display = '';
+        item.cambios_diff.forEach(function (d) {
+            const tr = document.createElement('tr');
+            const tdCampo = document.createElement('td');
+            tdCampo.className = 'fw-bold';
+            tdCampo.textContent = d.campo;
+
+            const tdAntes = document.createElement('td');
+            const spAntes = document.createElement('span');
+            spAntes.className = 'audit-val-old';
+            spAntes.textContent = d.antes;
+            tdAntes.appendChild(spAntes);
+
+            const tdDespues = document.createElement('td');
+            const spDespues = document.createElement('span');
+            spDespues.className = 'audit-val-new';
+            spDespues.textContent = d.despues;
+            tdDespues.appendChild(spDespues);
+
+            tr.appendChild(tdCampo);
+            tr.appendChild(tdAntes);
+            tr.appendChild(tdDespues);
+            diffBody.appendChild(tr);
+        });
+    } else {
+        diffWrap.style.display = 'none';
+    }
+
+    // Tabla Campos
+    const camposWrap = document.getElementById('auditModalCamposWrap');
+    const camposBody = document.getElementById('auditModalCamposBody');
+    camposBody.textContent = '';
+    if (item.campos_detalle && item.campos_detalle.length > 0) {
+        camposWrap.style.display = '';
+        item.campos_detalle.forEach(function (c) {
+            const tr = document.createElement('tr');
+            const tdCampo = document.createElement('td');
+            tdCampo.className = 'fw-bold';
+            tdCampo.textContent = c.campo;
+            const tdVal = document.createElement('td');
+            tdVal.textContent = c.valor;
+            tr.appendChild(tdCampo);
+            tr.appendChild(tdVal);
+            camposBody.appendChild(tr);
+        });
+    } else {
+        camposWrap.style.display = 'none';
+    }
+
+    const modalEl = document.getElementById('modalDetalleAuditoria');
+    if (modalEl && window.bootstrap) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+}
+</script>
+{% endblock %}

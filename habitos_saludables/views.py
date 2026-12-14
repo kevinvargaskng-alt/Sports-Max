@@ -351,14 +351,41 @@ def descargar_material(request, pk):
 
     if material.archivo:
         material.incrementar_descargas()
+        modo_ver = request.GET.get('ver') == '1' or request.GET.get('view') == '1'
+        nombre_archivo = os.path.basename(material.archivo.name)
+        content_type = 'application/pdf' if nombre_archivo.lower().endswith('.pdf') else None
+        
+        # 1. Intentar abrir desde storage de Django
         try:
-            return FileResponse(
+            response = FileResponse(
                 material.archivo.open('rb'),
-                as_attachment=True,
-                filename=material.archivo.name.split('/')[-1]
+                as_attachment=not modo_ver,
+                filename=nombre_archivo,
+                content_type=content_type
             )
-        except FileNotFoundError:
-            raise Http404('Archivo no encontrado.')
+            return response
+        except (FileNotFoundError, ValueError):
+            pass
+
+        # 2. Respaldo en MEDIA_ROOT
+        ruta_media = os.path.join(settings.MEDIA_ROOT, material.archivo.name)
+        if os.path.isfile(ruta_media):
+            return FileResponse(
+                open(ruta_media, 'rb'),
+                as_attachment=not modo_ver,
+                filename=nombre_archivo,
+                content_type=content_type
+            )
+
+        # 3. Respaldo en STATIC / static/docs
+        ruta_static = os.path.join(settings.BASE_DIR, 'static', 'docs', nombre_archivo)
+        if os.path.isfile(ruta_static):
+            return FileResponse(
+                open(ruta_static, 'rb'),
+                as_attachment=not modo_ver,
+                filename=nombre_archivo,
+                content_type=content_type
+            )
 
     messages.error(request, 'Este material no tiene archivo disponible.')
     return redirect('habitos:biblioteca')

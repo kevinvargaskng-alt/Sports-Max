@@ -2,9 +2,18 @@
  * sw.js — Service Worker para Sports-Max SENA
  * CP-12: Notificaciones Push
  */
-const CACHE_NAME = 'sportsmax-v1';
+const CACHE_NAME = 'sportsmax-v2';
 const URLS_CACHE = [
   '/',
+  '/static/vendor/bootstrap/bootstrap.min.css',
+  '/static/vendor/bootstrap/bootstrap.bundle.min.js',
+  '/static/vendor/fontawesome/css/all.min.css',
+  '/static/vendor/fontawesome/webfonts/fa-solid-900.woff2',
+  '/static/vendor/chartjs/chart.umd.js',
+  '/static/css/style.css',
+  '/static/img/logo_sports_max.png',
+  '/static/fonts/OpenDyslexic-Regular.woff',
+  '/static/fonts/OpenDyslexic-Bold.woff',
   '/habitos/',
   '/habitos/mis-rutinas/',
   '/habitos/sueno/',
@@ -14,7 +23,7 @@ const URLS_CACHE = [
 // ── Instalación ────────────────────────────────────────────
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(URLS_CACHE)).catch(() => {})
+    caches.open(CACHE_NAME).then(cache => cache.addAll(URLS_CACHE)).catch(() => { })
   );
   self.skipWaiting();
 });
@@ -33,10 +42,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('push', event => {
   let data = {
     title: '¡Sports-Max SENA! 🏋️',
-    body:  'Tienes un recordatorio de salud pendiente.',
-    icon:  '/static/img/logo.png',
+    body: 'Tienes un recordatorio de salud pendiente.',
+    icon: '/static/img/logo.png',
     badge: '/static/img/badge.png',
-    url:   '/habitos/mi-progreso/',
+    url: '/habitos/mi-progreso/',
   };
 
   if (event.data) {
@@ -49,13 +58,13 @@ self.addEventListener('push', event => {
 
   event.waitUntil(
     self.registration.showNotification(data.title, {
-      body:  data.body,
-      icon:  data.icon,
+      body: data.body,
+      icon: data.icon,
       badge: data.badge,
-      data:  { url: data.url },
+      data: { url: data.url },
       vibrate: [100, 50, 100],
       actions: [
-        { action: 'ver',   title: '👀 Ver ahora' },
+        { action: 'ver', title: '👀 Ver ahora' },
         { action: 'luego', title: '⏰ Recordar más tarde' },
       ],
     })

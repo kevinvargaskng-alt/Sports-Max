@@ -5,11 +5,11 @@
 {% block extra_css %}
 <style>
 :root {
-  --acid: #39A900;
-  --acid-hover: #007832;
-  --acid-text: #4ADE80;
-  --acid-dim: rgba(57, 169, 0, 0.18);
-  --acid-glow: rgba(57, 169, 0, 0.45);
+  --acid: #226F00;
+  --acid-hover: #004F23;
+  --acid-text: #1F9C56;
+  --acid-dim: rgba(34, 111, 0, 0.18);
+  --acid-glow: rgba(34, 111, 0, 0.34);
   --teal: #10B981;
   --teal-dim: rgba(16, 185, 129, 0.18);
   --surface: #0A0C0E;
@@ -65,7 +65,7 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   margin-bottom: 1.1rem; letter-spacing: -0.02em;
   color: #FFFFFF !important;
 }
-.hero-title span { color: var(--acid-text); text-shadow: 0 2px 18px rgba(74, 222, 128, 0.4); }
+.hero-title span { color: var(--acid-text); text-shadow: 0 2px 12px rgba(31, 156, 86, 0.22); }
 .hero-desc { color: rgba(255, 255, 255, 0.88); font-size: 1.05rem; line-height: 1.65; max-width: 520px; margin-bottom: 2rem; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
@@ -161,19 +161,36 @@ body.light-theme .hero-wrap .hero-badge {
   color: #FFFFFF !important;
 }
 html.acc-claro body .hero-wrap .btn-primary-acid,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid,
 body.light-theme .hero-wrap .btn-primary-acid {
   background: #FFFFFF !important;
-  color: #007832 !important;
+  color: #005624 !important;
+  border: 2px solid #FFFFFF !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16) !important;
+  font-weight: 700 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid *,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid *,
+body.light-theme .hero-wrap .btn-primary-acid * {
+  color: #005624 !important;
+  font-weight: 700 !important;
 }
 html.acc-claro body .hero-wrap .btn-primary-acid i,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid i,
 body.light-theme .hero-wrap .btn-primary-acid i {
   color: #007832 !important;
 }
 html.acc-claro body .hero-wrap .btn-primary-acid:hover,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid:hover,
 body.light-theme .hero-wrap .btn-primary-acid:hover {
   background: #F0FDF4 !important;
-  color: #005C25 !important;
+  color: #003D1A !important;
+  border-color: #F0FDF4 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid:hover *,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid:hover *,
+body.light-theme .hero-wrap .btn-primary-acid:hover * {
+  color: #003D1A !important;
 }
 html.acc-claro body .hero-wrap .btn-ghost,
 body.light-theme .hero-wrap .btn-ghost {

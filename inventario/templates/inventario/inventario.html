@@ -4,7 +4,7 @@
 {% block title %}Inventario - Gestión Deportiva{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/inventario_styles.css' %}">
+<link rel="stylesheet" href="{% static 'css/inventario_styles.css' %}?v=20261127c">
 {% endblock %}
 
 {% block content %}
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <div class="col-6 col-md-3">
-                <div class="accion-card accion-card-cyan">
+                <div class="accion-card accion-card-cyan accion-card-report">
                     <div class="accion-icon-badge">
                         <i class="fas fa-chart-line"></i>
                     </div>
@@ -133,6 +133,108 @@
         {% endif %}
 
         <!-- ══════════════════════════════════════════
+             BARRA DE BÚSQUEDA Y FILTROS DE INVENTARIO
+        ══════════════════════════════════════════ -->
+        <div class="card inv-filter-card mb-4 shadow-sm border-0">
+            <div class="card-body p-3 p-md-4">
+                <form method="GET" action="{% url 'inventario' %}" id="formFiltrosInventario" class="row g-3 align-items-center">
+                    <!-- Buscador -->
+                    <div class="col-12 col-lg-3">
+                        <div class="input-group">
+                            <span class="input-group-text inv-input-icon"><i class="fas fa-search"></i></span>
+                            <input type="text" name="q" id="inputBuscarInventario" class="form-control inv-filter-input"
+                                   placeholder="Buscar implemento o responsable..."
+                                   value="{{ filtros.q|default:'' }}" autocomplete="off">
+                            {% if filtros.q %}
+                            <button type="button" class="btn inv-clear-btn" onclick="limpiarBusquedaInventario()" title="Borrar búsqueda">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Filtro Categoría -->
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <select name="categoria" id="selectCategoriaInventario" class="form-select inv-filter-select" aria-label="Filtrar por categoría">
+                            <option value="">Todas las categorías</option>
+                            <option value="balones" {% if filtros.categoria == 'balones' %}selected{% endif %}>Balones</option>
+                            <option value="pesas" {% if filtros.categoria == 'pesas' %}selected{% endif %}>Pesas y Mancuernas</option>
+                            <option value="raquetas" {% if filtros.categoria == 'raquetas' %}selected{% endif %}>Raquetas y Tenis</option>
+                            <option value="redes" {% if filtros.categoria == 'redes' %}selected{% endif %}>Redes y Mallas</option>
+                            <option value="medicion" {% if filtros.categoria == 'medicion' %}selected{% endif %}>Medición y Cronos</option>
+                            <option value="juegos_mesa" {% if filtros.categoria == 'juegos_mesa' %}selected{% endif %}>Juegos de Mesa</option>
+                            <option value="otro" {% if filtros.categoria == 'otro' %}selected{% endif %}>Otros implementos</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtro Estado Físico -->
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <select name="estado" id="selectEstadoInventario" class="form-select inv-filter-select" aria-label="Filtrar por estado físico">
+                            <option value="">Todos los estados</option>
+                            <option value="bueno" {% if filtros.estado == 'bueno' %}selected{% endif %}>Buen estado</option>
+                            <option value="regular" {% if filtros.estado == 'regular' %}selected{% endif %}>Regular</option>
+                            <option value="mantenimiento" {% if filtros.estado == 'mantenimiento' %}selected{% endif %}>En mantenimiento</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtro Disponibilidad / Stock -->
+                    <div class="col-6 col-sm-4 col-lg-3">
+                        <select name="disponibilidad" id="selectDisponibilidadInventario" class="form-select inv-filter-select" aria-label="Filtrar por disponibilidad">
+                            <option value="">Disponibilidad</option>
+                            <option value="disponible" {% if filtros.disponibilidad == 'disponible' %}selected{% endif %}>Disponible (en stock)</option>
+                            <option value="agotado" {% if filtros.disponibilidad == 'agotado' %}selected{% endif %}>Sin stock</option>
+                            {% if user.is_staff %}
+                            <option value="habilitado" {% if filtros.disponibilidad == 'habilitado' %}selected{% endif %}>Habilitados</option>
+                            <option value="inhabilitado" {% if filtros.disponibilidad == 'inhabilitado' %}selected{% endif %}>Inhabilitados</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <!-- Botones de Acción: Filtrar y Restablecer -->
+                    <div class="col-6 col-sm-12 col-lg-2 d-flex gap-2 justify-content-end">
+                        <button type="submit" class="btn btn-success fw-bold flex-grow-1 flex-lg-grow-0 inv-btn-filter" title="Aplicar filtros">
+                            <i class="fas fa-filter me-1"></i>Filtrar
+                        </button>
+                        {% if filtros.q or filtros.categoria or filtros.estado or filtros.disponibilidad or filtros.orden %}
+                        <a href="{% url 'inventario' %}" class="btn btn-outline-secondary" title="Restablecer filtros">
+                            <i class="fas fa-undo"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </form>
+
+                <!-- Barra de conteo dinámico y ordenamiento -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between mt-3 pt-3 border-top border-secondary border-opacity-25 small text-white-50">
+                    <div id="invFilterCount">
+                        <span class="text-white fw-bold" id="invCountVisible">{{ elementos|length }}</span> de <span class="text-white-50">{{ total_elementos|default:elementos|length }}</span> implemento(s) en inventario
+                        {% if filtros.q %}
+                        <span class="badge bg-warning text-dark ms-2">Búsqueda: "{{ filtros.q }}"</span>
+                        {% endif %}
+                        {% if filtros.categoria %}
+                        <span class="badge bg-info text-white ms-1">{{ filtros.categoria }}</span>
+                        {% endif %}
+                        {% if filtros.estado %}
+                        <span class="badge bg-secondary text-white ms-1">{{ filtros.estado }}</span>
+                        {% endif %}
+                        {% if filtros.disponibilidad %}
+                        <span class="badge bg-success text-white ms-1">{{ filtros.disponibilidad }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                        <label for="selectOrdenInventario" class="small text-white-50 mb-0 d-none d-sm-inline">Ordenar:</label>
+                        <select id="selectOrdenInventario" class="form-select form-select-sm inv-sort-select py-1" style="width: auto; font-size: 0.8rem;" onchange="aplicarOrdenInventario(this.value)">
+                            <option value="nombre_asc" {% if filtros.orden == 'nombre_asc' or not filtros.orden %}selected{% endif %}>Nombre (A - Z)</option>
+                            <option value="nombre_desc" {% if filtros.orden == 'nombre_desc' %}selected{% endif %}>Nombre (Z - A)</option>
+                            <option value="stock_desc" {% if filtros.orden == 'stock_desc' %}selected{% endif %}>Mayor stock</option>
+                            <option value="stock_asc" {% if filtros.orden == 'stock_asc' %}selected{% endif %}>Menor stock</option>
+                            <option value="recientes" {% if filtros.orden == 'recientes' %}selected{% endif %}>Más recientes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
              TABS DE SECCIÓN
         ══════════════════════════════════════════ -->
         <ul class="nav section-tabs mb-4" id="seccionTabs">
@@ -172,9 +274,16 @@
                 </h5>
                 <span class="badge bg-secondary">{{ elementos|length }} elemento(s)</span>
             </div>
-            <div class="row g-3">
+            <div class="row g-3" id="catalogoGridContainer">
                 {% for e in elementos %}
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 catalogo-item-col"
+                     data-tipo="{{ e.tipo_maquina|lower }}"
+                     data-categoria="{{ e.categoria|default:'otro'|lower }}"
+                     data-estado="{{ e.estado_general|lower }}"
+                     data-cantidad="{{ e.cantidad_total }}"
+                     data-descripcion="{{ e.descripcion|default:''|lower }}"
+                     data-responsable="{{ e.usuario_responsable.get_full_name|default:'Sin asignar'|lower }}"
+                     data-habilitado="{% if e.habilitado %}true{% else %}false{% endif %}">
                     <div class="catalogo-card position-relative {% if not e.habilitado %}opacity-50 border-danger{% endif %}">
 
                         <!-- Imagen -->
@@ -314,6 +423,20 @@
                     {% endif %}
                 </div>
                 {% endfor %}
+
+                <!-- Alerta cuando no hay coincidencias de búsqueda en vivo -->
+                <div id="noMatchCatalogo" class="col-12 d-none py-4">
+                    <div class="card bg-dark border-secondary p-4 text-center rounded-4">
+                        <i class="fas fa-search fa-3x text-warning mb-3 opacity-75"></i>
+                        <h6 class="text-white fw-bold mb-1">No se encontraron implementos</h6>
+                        <p class="text-white-50 small mb-3">No hay elementos que coincidan con la búsqueda o los filtros seleccionados.</p>
+                        <div>
+                            <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="limpiarFiltrosLive()">
+                                <i class="fas fa-undo me-1"></i>Restablecer filtros
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -341,6 +464,7 @@
                         <tr class="main-row {% if not e.habilitado %}opacity-50{% endif %}"
                             data-id="{{ e.id }}"
                             data-tipo="{{ e.tipo_maquina }}"
+                            data-categoria="{{ e.categoria|default:'otro'|lower }}"
                             data-cantidad="{{ e.cantidad_total }}"
                             data-estado="{{ e.estado_general }}"
                             data-responsable="{{ e.usuario_responsable.get_full_name|default:'Sin asignar' }}"
@@ -523,6 +647,16 @@
                             </td>
                         </tr>
                         {% endfor %}
+                        <tr id="noMatchTabla" class="d-none">
+                            <td colspan="6" class="text-center py-5 text-white-50">
+                                <i class="fas fa-search fa-3x mb-3 d-block text-warning opacity-75"></i>
+                                <span class="d-block fw-bold text-white mb-1">No se encontraron implementos</span>
+                                <span class="small d-block mb-3">No hay elementos que coincidan con los criterios de búsqueda o filtros.</span>
+                                <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="limpiarFiltrosLive()">
+                                    <i class="fas fa-undo me-1"></i>Restablecer filtros
+                                </button>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -707,10 +841,10 @@
                             </div>
                             <div class="row">
                                 <div class="col-12 mb-3">
-                                    <label class="form-label fw-bold small">Cantidad <span class="text-danger">* (Mínimo 1, Máximo 9999)</span></label>
+                                    <label class="form-label fw-bold small">Cantidad <span id="cantidadLimiteTexto" class="text-danger">* (Mínimo 1, Máximo 50)</span></label>
                                     <input type="number" id="inputCantidadTotal" name="cantidad_total"
-                                           class="form-control custom-input input-entero-estricto" required min="1" max="9999" value="1" placeholder="Mínimo 1">
-                                    <small id="feedbackCantidadTotal" class="text-danger small mt-1 d-none">La cantidad debe ser como mínimo 1 y máximo 9999.</small>
+                                           class="form-control custom-input input-entero-estricto" required min="1" max="50" value="1" placeholder="Mínimo 1">
+                                    <small id="feedbackCantidadTotal" class="text-danger small mt-1 d-none">La cantidad debe estar entre 1 y 50 unidades.</small>
                                 </div>
                             </div>
                             <div class="mb-3">
@@ -897,6 +1031,9 @@ function abrirModalCrear() {
     document.getElementById('placeholderImagen').style.display = 'flex';
     document.getElementById('inputCodigo').value   = '';
     document.getElementById('inputCantidadTotal').value = '1';
+    document.getElementById('inputCantidadTotal').max = '50';
+    document.getElementById('cantidadLimiteTexto').textContent = '* (Mínimo 1, Máximo 50)';
+    document.getElementById('feedbackCantidadTotal').textContent = 'La cantidad debe estar entre 1 y 50 unidades.';
     const inputHab = document.getElementById('inputHabilitado');
     if (inputHab) inputHab.checked = true;
 }
@@ -919,6 +1056,9 @@ function initBotonesEditar() {
             document.getElementById('inputCodigo').value              = src.dataset.id;
             document.getElementById('inputNombreElemento').value      = src.dataset.tipo;
             document.getElementById('inputCantidadTotal').value       = src.dataset.cantidad;
+            document.getElementById('inputCantidadTotal').max        = '9999';
+            document.getElementById('cantidadLimiteTexto').textContent = '* (Mínimo 1, Máximo 9999)';
+            document.getElementById('feedbackCantidadTotal').textContent = 'La cantidad debe estar entre 1 y 9999 unidades.';
             document.getElementById('inputUsuarioResponsable').value  = src.dataset.responsableId || '';
             document.getElementById('inputFechaAdquisicion').value    = src.dataset.fecha || '';
             document.getElementById('inputDescripcion').value         = src.dataset.descripcion || '';
@@ -1039,14 +1179,15 @@ document.querySelectorAll('.btn-expand').forEach(btn => {
     });
 });
 /* ══════════════════════════════════════════════════════════
-   VALIDACIÓN ESTRICTA DE CANTIDADES (MÍNIMO 1, BLOQUEO DE CERO Y NEGATIVOS)
+   VALIDACIÓN ESTRICTA DE CANTIDADES (MÍNIMO 1 Y LÍMITE SEGÚN ACCIÓN)
 ══════════════════════════════════════════════════════════ */
 const inputCantTotal = document.getElementById('inputCantidadTotal');
 const feedbackCantTotal = document.getElementById('feedbackCantidadTotal');
 if (inputCantTotal) {
     inputCantTotal.addEventListener('input', function() {
         const val = parseInt(this.value, 10);
-        if (this.value !== '' && (isNaN(val) || val < 1)) {
+        const max = parseInt(this.max, 10) || 9999;
+        if (this.value !== '' && (isNaN(val) || val < 1 || val > max)) {
             this.classList.add('is-invalid');
             if (feedbackCantTotal) feedbackCantTotal.classList.remove('d-none');
         } else {
@@ -1147,5 +1288,156 @@ if (formPrestamo) {
         }
     });
 }
+
+/* ══════════════════════════════════════════════════════════
+   BÚSQUEDA Y FILTRADO EN TIEMPO REAL (INVENTARIO)
+══════════════════════════════════════════════════════════ */
+function filtrarInventarioLive() {
+    const inputQ = document.getElementById('inputBuscarInventario');
+    const selectCat = document.getElementById('selectCategoriaInventario');
+    const selectEst = document.getElementById('selectEstadoInventario');
+    const selectDisp = document.getElementById('selectDisponibilidadInventario');
+
+    const q = inputQ ? inputQ.value.trim().toLowerCase() : '';
+    const cat = selectCat ? selectCat.value.trim().toLowerCase() : '';
+    const est = selectEst ? selectEst.value.trim().toLowerCase() : '';
+    const disp = selectDisp ? selectDisp.value.trim().toLowerCase() : '';
+
+    // 1. Filtrar tarjetas del Catálogo
+    const catalogoCols = document.querySelectorAll('.catalogo-item-col');
+    let visiblesCatalogo = 0;
+
+    catalogoCols.forEach(col => {
+        const tipo = (col.getAttribute('data-tipo') || '').toLowerCase();
+        const categoria = (col.getAttribute('data-categoria') || '').toLowerCase();
+        const estado = (col.getAttribute('data-estado') || '').toLowerCase();
+        const desc = (col.getAttribute('data-descripcion') || '').toLowerCase();
+        const resp = (col.getAttribute('data-responsable') || '').toLowerCase();
+        const cant = parseInt(col.getAttribute('data-cantidad') || '0', 10);
+        const habilitado = col.getAttribute('data-habilitado') === 'true';
+
+        let coincideQ = !q || tipo.includes(q) || desc.includes(q) || resp.includes(q);
+        let coincideCat = !cat || categoria === cat;
+        let coincideEst = true;
+        if (est === 'bueno') coincideEst = estado.includes('buen');
+        else if (est === 'regular') coincideEst = estado.includes('regular');
+        else if (est === 'mantenimiento') coincideEst = estado.includes('mantenimiento') || estado.includes('dañado');
+
+        let coincideDisp = true;
+        if (disp === 'disponible') coincideDisp = cant > 0;
+        else if (disp === 'agotado') coincideDisp = cant <= 0;
+        else if (disp === 'habilitado') coincideDisp = habilitado;
+        else if (disp === 'inhabilitado') coincideDisp = !habilitado;
+
+        if (coincideQ && coincideCat && coincideEst && coincideDisp) {
+            col.style.display = '';
+            visiblesCatalogo++;
+        } else {
+            col.style.display = 'none';
+        }
+    });
+
+    // 2. Filtrar filas de la Tabla
+    const tableRows = document.querySelectorAll('#tablaElementos tbody tr.main-row');
+    let visiblesTabla = 0;
+
+    tableRows.forEach(row => {
+        const tipo = (row.getAttribute('data-tipo') || '').toLowerCase();
+        const categoria = (row.getAttribute('data-categoria') || '').toLowerCase();
+        const estado = (row.getAttribute('data-estado') || '').toLowerCase();
+        const desc = (row.getAttribute('data-descripcion') || '').toLowerCase();
+        const resp = (row.getAttribute('data-responsable') || '').toLowerCase();
+        const cant = parseInt(row.getAttribute('data-cantidad') || '0', 10);
+        const habilitado = row.getAttribute('data-habilitado') === 'true';
+
+        let coincideQ = !q || tipo.includes(q) || desc.includes(q) || resp.includes(q);
+        let coincideCat = !cat || categoria === cat;
+        let coincideEst = true;
+        if (est === 'bueno') coincideEst = estado.includes('buen');
+        else if (est === 'regular') coincideEst = estado.includes('regular');
+        else if (est === 'mantenimiento') coincideEst = estado.includes('mantenimiento') || estado.includes('dañado');
+
+        let coincideDisp = true;
+        if (disp === 'disponible') coincideDisp = cant > 0;
+        else if (disp === 'agotado') coincideDisp = cant <= 0;
+        else if (disp === 'habilitado') coincideDisp = habilitado;
+        else if (disp === 'inhabilitado') coincideDisp = !habilitado;
+
+        const nextDetailRow = row.nextElementSibling;
+        const isDetail = nextDetailRow && nextDetailRow.classList.contains('expansion-row');
+
+        if (coincideQ && coincideCat && coincideEst && coincideDisp) {
+            row.style.display = '';
+            visiblesTabla++;
+        } else {
+            row.style.display = 'none';
+            if (isDetail) nextDetailRow.style.display = 'none';
+        }
+    });
+
+    // 3. Actualizar contador dinámico
+    const countEl = document.getElementById('invCountVisible');
+    if (countEl) {
+        countEl.textContent = Math.max(visiblesCatalogo, visiblesTabla);
+    }
+
+    // 4. Alternar alertas de "Sin resultados"
+    const noMatchCat = document.getElementById('noMatchCatalogo');
+    if (noMatchCat) {
+        if (catalogoCols.length > 0 && visiblesCatalogo === 0) {
+            noMatchCat.classList.remove('d-none');
+        } else {
+            noMatchCat.classList.add('d-none');
+        }
+    }
+    const noMatchTab = document.getElementById('noMatchTabla');
+    if (noMatchTab) {
+        if (tableRows.length > 0 && visiblesTabla === 0) {
+            noMatchTab.classList.remove('d-none');
+        } else {
+            noMatchTab.classList.add('d-none');
+        }
+    }
+}
+
+function limpiarBusquedaInventario() {
+    const inputQ = document.getElementById('inputBuscarInventario');
+    if (inputQ) {
+        inputQ.value = '';
+        filtrarInventarioLive();
+        inputQ.focus();
+    }
+}
+
+function limpiarFiltrosLive() {
+    window.location.href = "{% url 'inventario' %}";
+}
+
+function aplicarOrdenInventario(val) {
+    const form = document.getElementById('formFiltrosInventario');
+    if (form) {
+        let hiddenOrden = form.querySelector('input[name="orden"]');
+        if (!hiddenOrden) {
+            hiddenOrden = document.createElement('input');
+            hiddenOrden.type = 'hidden';
+            hiddenOrden.name = 'orden';
+            form.appendChild(hiddenOrden);
+        }
+        hiddenOrden.value = val;
+        form.submit();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const inputQ = document.getElementById('inputBuscarInventario');
+    const selectCat = document.getElementById('selectCategoriaInventario');
+    const selectEst = document.getElementById('selectEstadoInventario');
+    const selectDisp = document.getElementById('selectDisponibilidadInventario');
+
+    if (inputQ) inputQ.addEventListener('input', filtrarInventarioLive);
+    if (selectCat) selectCat.addEventListener('change', filtrarInventarioLive);
+    if (selectEst) selectEst.addEventListener('change', filtrarInventarioLive);
+    if (selectDisp) selectDisp.addEventListener('change', filtrarInventarioLive);
+});
 </script>
 {% endblock %}

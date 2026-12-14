@@ -5,11 +5,30 @@ forms.py - Formularios del módulo Hábitos Saludables SENA
 from django import forms
 from django.core.exceptions import ValidationError
 from core.security.file_upload import validate_uploaded_file
-from core.validators import limpiar_texto_largo
+from core.validators import existe_nombre_duplicado, limpiar_texto_largo, normalizar_espacios
 from .models import (
     SeguimientoSalud, MaterialApoyo, PiramideNutricional,
     HabitoSaludable, RutinaFisica, HabeasDataConsent, RecetaSaludable
 )
+
+
+class NombreUnicoMixin:
+    """Evita nombres repetidos en formularios de contenido, también al editar."""
+    campo_nombre_unico = None
+
+    def clean(self):
+        cleaned = super().clean()
+        campo = self.campo_nombre_unico
+        nombre = cleaned.get(campo) if campo else None
+        if nombre:
+            nombre = normalizar_espacios(nombre)
+            cleaned[campo] = nombre
+        if nombre and existe_nombre_duplicado(
+            self._meta.model.objects.all(), campo, nombre,
+            excluir_pk=self.instance.pk,
+        ):
+            self.add_error(campo, 'Ya existe un registro con este nombre. Escribe uno diferente.')
+        return cleaned
 
 
 class HabeasDataForm(forms.ModelForm):
@@ -207,8 +226,9 @@ class SeguimientoSaludForm(forms.ModelForm):
         )
 
 
-class MaterialApoyoForm(forms.ModelForm):
+class MaterialApoyoForm(NombreUnicoMixin, forms.ModelForm):
     """Formulario para subir material de apoyo (admin/instructor)."""
+    campo_nombre_unico = 'titulo'
     class Meta:
         model = MaterialApoyo
         fields = [
@@ -238,6 +258,9 @@ class MaterialApoyoForm(forms.ModelForm):
     def clean(self):
         cleaned = super().clean()
         archivo = cleaned.get('archivo')
+        tipo = self.data.get('tipo_contenido') or getattr(self.instance, 'tipo_contenido', None)
+        if tipo in ('pdf', 'documento', 'infografia', 'presentacion') and not archivo and not getattr(self.instance, 'archivo', None):
+            raise ValidationError('Debe adjuntar un archivo para este tipo de material.')
         if archivo and hasattr(archivo, 'content_type'):
             try:
                 validate_uploaded_file(archivo, allowed_types="document")
@@ -279,7 +302,8 @@ class MaterialApoyoForm(forms.ModelForm):
         return limpiar_texto_largo(self.cleaned_data.get('autor', ''), 150, 'El autor')
 
 
-class RecetaSaludableForm(forms.ModelForm):
+class RecetaSaludableForm(NombreUnicoMixin, forms.ModelForm):
+    campo_nombre_unico = 'titulo'
     tiempo_preparacion_min = forms.IntegerField(min_value=1, max_value=1440)
     porciones = forms.IntegerField(min_value=1, max_value=100)
     calorias_por_porcion = forms.IntegerField(min_value=0, max_value=10000, required=False)
@@ -315,8 +339,9 @@ class RecetaSaludableForm(forms.ModelForm):
         return imagen
 
 
-class HabitoSaludableForm(forms.ModelForm):
+class HabitoSaludableForm(NombreUnicoMixin, forms.ModelForm):
     """Formulario para crear y editar Hábitos Saludables en la interfaz web."""
+    campo_nombre_unico = 'titulo'
     class Meta:
         model = HabitoSaludable
         fields = ['titulo', 'categoria', 'descripcion', 'consejos', 'imagen', 'activo']
@@ -338,8 +363,9 @@ class HabitoSaludableForm(forms.ModelForm):
         }
 
 
-class RutinaFisicaForm(forms.ModelForm):
+class RutinaFisicaForm(NombreUnicoMixin, forms.ModelForm):
     """Formulario para crear y editar Rutinas Físicas en la interfaz web."""
+    campo_nombre_unico = 'nombre'
     class Meta:
         model = RutinaFisica
         fields = ['nombre', 'nivel', 'objetivo', 'duracion_minutos', 'descripcion', 'ejercicios', 'imagen', 'activo']
@@ -365,8 +391,9 @@ class RutinaFisicaForm(forms.ModelForm):
         }
 
 
-class PiramideNutricionalForm(forms.ModelForm):
+class PiramideNutricionalForm(NombreUnicoMixin, forms.ModelForm):
     """Formulario para crear y editar elementos de la Pirámide Nutricional en la interfaz web."""
+    campo_nombre_unico = 'nombre'
     class Meta:
         model = PiramideNutricional
         fields = ['nombre', 'categoria', 'nivel_piramide', 'cantidad_recomendada', 'beneficios', 'ejemplos', 'color_tarjeta', 'imagen', 'activo']

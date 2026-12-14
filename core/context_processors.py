@@ -21,6 +21,7 @@ def _resolver_posicion_actual(request):
         'perfil': ('Mi Cuenta', '/perfil/', 'Mi Perfil', 'fa-id-badge'),
         'gestionar_usuarios': ('Administración', '/perfil/', 'Gestión de Usuarios', 'fa-users-cog'),
         'gestionar_backups': ('Administración', '/perfil/', 'Copias de Seguridad y Restauración', 'fa-database'),
+        'auditoria_sistema': ('Administración', '/perfil/', 'Auditoría del Sistema', 'fa-clipboard-list'),
         'password_reset': ('Seguridad', '/', 'Recuperar Contraseña', 'fa-key'),
         'password_reset_done': ('Seguridad', '/', 'Correo de Recuperación Enviado', 'fa-envelope-open-text'),
         'password_reset_confirm': ('Seguridad', '/', 'Nueva Contraseña', 'fa-lock'),
@@ -77,6 +78,8 @@ def _resolver_posicion_actual(request):
         modulo, modulo_url, actual, icono = mapa_urls[url_name]
     elif path.startswith('/backups/'):
         modulo, modulo_url, actual, icono = ('Administración', '/perfil/', 'Copias de Seguridad y Restauración', 'fa-database')
+    elif path.startswith('/auditoria/'):
+        modulo, modulo_url, actual, icono = ('Administración', '/perfil/', 'Auditoría del Sistema', 'fa-clipboard-list')
     elif path.startswith('/usuarios/'):
         modulo, modulo_url, actual, icono = ('Administración', '/perfil/', 'Gestión de Usuarios', 'fa-users-cog')
     elif path.startswith('/interfichas/'):

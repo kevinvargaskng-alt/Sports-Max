@@ -44,14 +44,15 @@ def _sanitize_dict(data):
 
 def log_login_attempt(request, username, success, reason=''):
     """
-    Registra intentos de inicio de sesión (exitosos y fallidos).
+    Registra intentos de inicio de sesión (exitosos y fallidos) en archivo y base de datos.
     """
+    ip = _get_client_ip(request)
     event = {
         'event': 'LOGIN_ATTEMPT',
         'timestamp': timezone.now().isoformat(),
         'username': username,
         'success': success,
-        'ip': _get_client_ip(request),
+        'ip': ip,
         'user_agent': request.META.get('HTTP_USER_AGENT', '')[:200],
     }
     if reason:
@@ -63,6 +64,55 @@ def log_login_attempt(request, username, success, reason=''):
         security_logger.warning(
             "Login fallido: %s", json.dumps(event, ensure_ascii=False)
         )
+
+    # Registrar también en historial_acciones para consulta en el módulo de auditoría
+    try:
+        from usuarios.models import HistorialAccion
+        req_user = getattr(request, 'user', None)
+        user_obj = req_user if (success and req_user and getattr(req_user, 'is_authenticated', False)) else None
+        if success:
+            accion = 'INICIO_SESION'
+            descripcion = f"Inicio de sesión exitoso ({username}) | Ruta: {getattr(request, 'path', '/login/')}"
+        else:
+            accion = 'LOGIN_FALLIDO'
+            motivo = reason or 'credenciales_invalidas'
+            descripcion = f"Intento fallido de inicio de sesión para \"{username}\" ({motivo}) | Ruta: {getattr(request, 'path', '/login/')}"
+        HistorialAccion.objects.create(
+            usuario=user_obj,
+            modulo='Autenticación',
+            accion=accion,
+            descripcion=descripcion,
+            ip_origen=ip,
+        )
+    except Exception as e:
+        security_logger.error("Error guardando evento de login en historial_acciones: %s", e)
+
+
+def log_logout_event(request, user=None):
+    """Registra el cierre de sesión de un usuario autenticado."""
+    ip = _get_client_ip(request)
+    target_user = user if (user and getattr(user, 'is_authenticated', False)) else None
+    username = getattr(target_user, 'username', 'anonymous')
+    event = {
+        'event': 'LOGOUT',
+        'timestamp': timezone.now().isoformat(),
+        'username': username,
+        'ip': ip,
+    }
+    audit_logger.info("Cierre de sesión: %s", json.dumps(event, ensure_ascii=False))
+
+    if target_user is not None:
+        try:
+            from usuarios.models import HistorialAccion
+            HistorialAccion.objects.create(
+                usuario=target_user,
+                modulo='Autenticación',
+                accion='CIERRE_SESION',
+                descripcion=f"Cierre de sesión ({username}) | Ruta: {getattr(request, 'path', '/logout/')}",
+                ip_origen=ip,
+            )
+        except Exception as e:
+            security_logger.error("Error guardando cierre de sesión en historial_acciones: %s", e)
 
 
 def log_admin_action(request, action, target_model='', target_id='', details=''):

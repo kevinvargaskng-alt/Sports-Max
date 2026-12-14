@@ -20,6 +20,10 @@ if not SECRET_KEY:
         "get_random_secret_key; print(get_random_secret_key())\""
     )
 
+# Clave independiente para cifrar los respaldos JSON descargables.
+# Se genera con: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+BACKUP_ENCRYPTION_KEY = os.environ.get('BACKUP_ENCRYPTION_KEY', '').strip()
+
 # DEBUG controlado por variable de entorno (default: False = seguro)
 DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
@@ -225,13 +229,18 @@ if not DEBUG:
 # ═══════════════════════════════════════════════════════════
 #  EMAIL
 # ═══════════════════════════════════════════════════════════
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend'
+).strip()
+LOCAL_PASSWORD_RESET_AUTH_CODE = os.environ.get(
+    'LOCAL_PASSWORD_RESET_AUTH_CODE', ''
+).strip()
 
 # ═══════════════════════════════════════════════════════════
 #  MESSAGES

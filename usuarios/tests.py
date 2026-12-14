@@ -459,3 +459,165 @@ class TestUsuariosQAQC(TestCase):
         self.assertIn('programa_formacion', r_prog.json().get('errors', {}))
 
 
+class TestAuditoriaSistema(TestCase):
+    """Pruebas del módulo de Auditoría del Sistema y captura automática de cambios."""
+
+    def setUp(self):
+        cache.clear()
+        self.User = get_user_model()
+        self.admin = self.User.objects.create_superuser(
+            username="admin_audit",
+            password="AdminPassword123*",
+            email="admin_audit@sena.edu.co",
+            numero_documento="80112233",
+            first_name="Laura",
+            last_name="Administrador",
+            rol="admin",
+        )
+        self.aprendiz = self.User.objects.create_user(
+            username="aprendiz_audit",
+            password="UserPassword123*",
+            email="aprendiz_audit@sena.edu.co",
+            numero_documento="80445566",
+            first_name="Pedro",
+            last_name="Aprendiz",
+            rol="aprendiz",
+        )
+
+    def test_acceso_auditoria_solo_administradores(self):
+        """Solo administradores pueden abrir /auditoria/; anónimos y aprendices son redirigidos."""
+        # Anónimo
+        r_anon = self.client.get('/auditoria/')
+        self.assertEqual(r_anon.status_code, 302)
+
+        # Aprendiz
+        self.client.login(username="aprendiz_audit", password="UserPassword123*")
+        r_apr = self.client.get('/auditoria/')
+        self.assertEqual(r_apr.status_code, 302)
+        r_perfil_apr = self.client.get('/perfil/')
+        self.assertEqual(r_perfil_apr.status_code, 200)
+        self.assertNotContains(r_perfil_apr, 'href="/auditoria/"')
+        self.client.logout()
+
+        # Administrador
+        self.client.login(username="admin_audit", password="AdminPassword123*")
+        r_admin = self.client.get('/auditoria/')
+        self.assertEqual(r_admin.status_code, 200)
+        self.assertContains(r_admin, 'Auditoría de Cambios del Sistema')
+
+        # Botón visible en el perfil del administrador
+        r_perfil_admin = self.client.get('/perfil/')
+        self.assertEqual(r_perfil_admin.status_code, 200)
+        self.assertContains(r_perfil_admin, 'href="/auditoria/"')
+        self.assertContains(r_perfil_admin, 'Auditoría del Sistema')
+
+    def test_auditoria_automatica_creacion_actualizacion_eliminacion_y_diff(self):
+        """Crear, editar y eliminar un registro vía HTTP genera auditoría con diff Antes -> Después."""
+        from .models import ProgramaFormacion
+
+        self.client.login(username="admin_audit", password="AdminPassword123*")
+        HistorialAccion.objects.all().delete()
+
+        # 1. CREAR vía HTTP
+        resp_create = self.client.post('/perfil/programas-formacion/', {
+            'action': 'create',
+            'nombre': 'Tecnología en Entrenamiento Deportivo',
+        })
+        self.assertEqual(resp_create.status_code, 302)
+        prog = ProgramaFormacion.objects.get(nombre='Tecnología en Entrenamiento Deportivo')
+
+        ev_crear = HistorialAccion.objects.filter(modulo='Usuarios', accion='CREAR').first()
+        self.assertIsNotNone(ev_crear)
+        self.assertEqual(ev_crear.usuario, self.admin)
+        self.assertIn('Tecnología en Entrenamiento Deportivo', ev_crear.descripcion)
+        self.assertIn('/perfil/programas-formacion/', ev_crear.descripcion)
+
+        # 2. ACTUALIZAR vía HTTP (toggle activo True -> False)
+        resp_toggle = self.client.post('/perfil/programas-formacion/', {
+            'action': 'toggle',
+            'programa_id': prog.pk,
+        })
+        self.assertEqual(resp_toggle.status_code, 302)
+
+        ev_upd = HistorialAccion.objects.filter(modulo='Usuarios', accion='ACTUALIZAR').first()
+        self.assertIsNotNone(ev_upd)
+        self.assertEqual(ev_upd.usuario, self.admin)
+        self.assertIn('"Sí" → "No"', ev_upd.descripcion)
+
+        # 3. ELIMINAR vía HTTP
+        resp_del = self.client.post('/perfil/programas-formacion/', {
+            'action': 'delete',
+            'programa_id': prog.pk,
+        })
+        self.assertEqual(resp_del.status_code, 302)
+
+        ev_del = HistorialAccion.objects.filter(modulo='Usuarios', accion='ELIMINAR').first()
+        self.assertIsNotNone(ev_del)
+        self.assertEqual(ev_del.usuario, self.admin)
+        self.assertIn('Tecnología en Entrenamiento Deportivo', ev_del.descripcion)
+
+    def test_auditoria_campos_sensibles_y_autenticacion(self):
+        """Los cambios de contraseña nunca exponen el hash y login/logout quedan auditados."""
+        from core.security.audit_signals import audit_context
+
+        HistorialAccion.objects.all().delete()
+        with audit_context(user=self.admin, ip='10.0.0.5', path='/perfil/'):
+            self.aprendiz.set_password('OtraClaveSuperSegura99*')
+            self.aprendiz.save()
+
+        ev_pass = HistorialAccion.objects.filter(modulo='Usuarios', accion='ACTUALIZAR').first()
+        self.assertIsNotNone(ev_pass)
+        self.assertIn('Actualizada (protegida)', ev_pass.descripcion)
+        self.assertNotIn('argon2', ev_pass.descripcion.lower())
+        self.assertNotIn('OtraClaveSuperSegura99*', ev_pass.descripcion)
+
+        # Login exitoso y logout
+        HistorialAccion.objects.all().delete()
+        r_login = self.client.post('/login/', {
+            'username': '80112233',
+            'password': 'AdminPassword123*',
+        }, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        self.assertEqual(r_login.status_code, 200)
+        self.assertTrue(HistorialAccion.objects.filter(accion='INICIO_SESION', usuario=self.admin).exists())
+
+        r_logout = self.client.get('/logout/')
+        self.assertEqual(r_logout.status_code, 302)
+        self.assertTrue(HistorialAccion.objects.filter(accion='CIERRE_SESION', usuario=self.admin).exists())
+
+    def test_filtros_y_exportacion_csv_auditoria(self):
+        """Verifica filtros por módulo/tipo/búsqueda y descarga CSV del panel de auditoría."""
+        from inventario.models import ElementoDeportivo
+        from core.security.audit_signals import audit_context
+
+        with audit_context(user=self.admin, ip='127.0.0.1', path='/inventario/'):
+            elem = ElementoDeportivo.objects.create(
+                tipo_maquina='Balón Auditado Pro',
+                cantidad_total=10,
+                estado_general='Buen estado',
+            )
+            elem.cantidad_total = 7
+            elem.save()
+
+        self.client.login(username="admin_audit", password="AdminPassword123*")
+
+        # Filtro por módulo Inventario y tipo actualizacion
+        resp_filter = self.client.get('/auditoria/', {
+            'modulo': 'Inventario',
+            'tipo': 'actualizacion',
+            'q': 'Balón Auditado Pro',
+        })
+        self.assertEqual(resp_filter.status_code, 200)
+        self.assertContains(resp_filter, 'Balón Auditado Pro')
+        self.assertContains(resp_filter, 'Laura Administrador')
+        self.assertContains(resp_filter, '80112233')
+
+        # Exportación CSV
+        resp_csv = self.client.get('/auditoria/', {'modulo': 'Inventario', 'export': 'csv'})
+        self.assertEqual(resp_csv.status_code, 200)
+        self.assertIn('text/csv', resp_csv['Content-Type'])
+        csv_text = resp_csv.content.decode('utf-8-sig')
+        self.assertIn('Balón Auditado Pro', csv_text)
+        self.assertIn('ACTUALIZAR', csv_text)
+
+
+

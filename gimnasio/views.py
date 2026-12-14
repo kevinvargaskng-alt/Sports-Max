@@ -6,7 +6,10 @@ from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from core.security.file_upload import validate_uploaded_file
-from core.validators import validador_nombre_con_numeros, limpiar_texto_largo
+from core.validators import (
+    existe_nombre_duplicado, limpiar_texto_largo,
+    normalizar_espacios, validador_nombre_con_numeros,
+)
 from .models import Reserva, GimnasioConfig, FechaIngreso, Maquina, FranjaHoraria, Machine
 import json
 
@@ -17,6 +20,19 @@ def es_admin(user):
 
 def puede_controlar_sala(user):
     return es_admin(user) or getattr(user, 'rol', '') == 'instructor'
+
+
+def _nombre_maquina_duplicado(nombre, machine=None, maquina=None):
+    return (
+        existe_nombre_duplicado(
+            Machine.objects.all(), 'nombre', nombre,
+            excluir_pk=machine.pk if machine else None,
+        )
+        or existe_nombre_duplicado(
+            Maquina.objects.all(), 'nombre', nombre,
+            excluir_pk=maquina.pk if maquina else None,
+        )
+    )
 
 
 @login_required
@@ -394,7 +410,7 @@ def admin_lista_anamnesis(request):
 @user_passes_test(es_admin)
 @require_POST
 def crear_maquina(request):
-    nombre = request.POST.get('nombre', '').strip()
+    nombre = normalizar_espacios(request.POST.get('nombre', ''))
     categoria = request.POST.get('categoria', 'Cardio')
     estado = request.POST.get('estado', 'Disponible')
     descripcion = request.POST.get('descripcion', '').strip()
@@ -438,6 +454,13 @@ def crear_maquina(request):
         request.session['seccion_admin'] = 'maquinas'
         return redirect('gimnasio')
 
+    if _nombre_maquina_duplicado(nombre):
+        messages.error(request, 'Ya existe una máquina con ese nombre. Revisa el inventario antes de agregar otra.')
+        if next_param == 'machine_list':
+            return redirect('machine_list')
+        request.session['seccion_admin'] = 'maquinas'
+        return redirect('gimnasio')
+
     # Crear en el modelo Machine
     Machine.objects.create(
         nombre=nombre,
@@ -475,7 +498,7 @@ def editar_maquina(request, pk):
     machine = Machine.objects.filter(pk=pk).first()
     maquina = Maquina.objects.filter(pk=pk).first()
 
-    nombre = request.POST.get('nombre', '').strip()
+    nombre = normalizar_espacios(request.POST.get('nombre', ''))
     if not nombre:
         messages.error(request, 'El nombre de la máquina es obligatorio.')
         if next_param == 'machine_list':
@@ -487,6 +510,13 @@ def editar_maquina(request, pk):
         nombre = validador_nombre_con_numeros(nombre) or nombre
     except ValidationError as exc:
         messages.error(request, exc.messages[0])
+        if next_param == 'machine_list':
+            return redirect('machine_list')
+        request.session['seccion_admin'] = 'maquinas'
+        return redirect('gimnasio')
+
+    if _nombre_maquina_duplicado(nombre, machine=machine, maquina=maquina):
+        messages.error(request, 'Ya existe otra máquina con ese nombre. Elige uno diferente.')
         if next_param == 'machine_list':
             return redirect('machine_list')
         request.session['seccion_admin'] = 'maquinas'

@@ -9,17 +9,17 @@
 
 {% block content %}
 
-<!-- TICKER -->
-<div class="ticker-bar" aria-hidden="true">
+<!-- AVISOS Y ACCESOS RÁPIDOS -->
+<div class="ticker-bar" aria-label="Avisos de Sports-Max">
   <div class="ticker-inner">
-    <span>Torneo Inter-Fichas en curso <b class="ticker-sep">•</b> Inscripciones Baloncesto abiertas <b class="ticker-sep">•</b> Voleibol mixto — próxima fecha: Sábado <b class="ticker-sep">•</b> Reserva el gimnasio ahora <b class="ticker-sep">•</b></span>
-    <span>Torneo Inter-Fichas en curso <b class="ticker-sep">•</b> Inscripciones Baloncesto abiertas <b class="ticker-sep">•</b> Voleibol mixto — próxima fecha: Sábado <b class="ticker-sep">•</b> Reserva el gimnasio ahora <b class="ticker-sep">•</b></span>
+    <span>Consulta los torneos <b class="ticker-sep">•</b> Revisa la disponibilidad del gimnasio <b class="ticker-sep">•</b> Explora los implementos deportivos <b class="ticker-sep">•</b> Descubre hábitos saludables <b class="ticker-sep">•</b></span>
+    <span aria-hidden="true">Consulta los torneos <b class="ticker-sep">•</b> Revisa la disponibilidad del gimnasio <b class="ticker-sep">•</b> Explora los implementos deportivos <b class="ticker-sep">•</b> Descubre hábitos saludables <b class="ticker-sep">•</b></span>
   </div>
 </div>
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero-bg" style="background-image: url('{% static 'img/hero_bg.png' %}'); background-size: cover; background-position: center; opacity: 0.65;"></div>
+  <div class="hero-bg" style="background-image: url('{% static 'img/hero_bg.png' %}'); background-size: cover; background-position: center;"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">
@@ -49,6 +49,9 @@
           <a href="{% url 'gestionar_usuarios' %}" class="btn-outline-sport">
             <i class="fas fa-users-cog me-2"></i> Gestionar Usuarios
           </a>
+          <a href="{% url 'auditoria_sistema' %}" class="btn-outline-sport">
+            <i class="fas fa-clipboard-list me-2"></i> Auditoría del Sistema
+          </a>
           <a href="{% url 'gestionar_backups' %}" class="btn-outline-sport">
             <i class="fas fa-database me-2"></i> Copias de Seguridad
           </a>
@@ -67,34 +70,32 @@
   </div>
 </header>
 
-<!-- COUNTDOWN -->
-<div class="countdown-strip">
-  <div>
-    <div class="countdown-label">Próximo evento</div>
-    <div class="countdown-title">Final Torneo Inter-Fichas 2025</div>
+<!-- PRÓXIMO EVENTO -->
+<section class="countdown-strip" aria-labelledby="next-event-title">
+  <div class="countdown-event-copy">
+    <div class="countdown-label"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Agenda deportiva</div>
+    {% if proximo_evento %}
+      <h2 class="countdown-title" id="next-event-title">{{ proximo_evento.nombre }}</h2>
+      <p class="countdown-meta"><i class="far fa-clock" aria-hidden="true"></i> {{ proximo_evento.fecha_legible }}{% if proximo_evento.lugar %}<span aria-hidden="true"> · </span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ proximo_evento.lugar }}{% endif %}</p>
+    {% else %}
+      <h2 class="countdown-title" id="next-event-title">Tu próxima actividad empieza aquí</h2>
+      <p class="countdown-meta">Explora los torneos para consultar fechas y actividades programadas.</p>
+    {% endif %}
   </div>
-  <div class="countdown-units">
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-days">00</span>
-      <span class="countdown-unit">días</span>
+  {% if proximo_evento %}
+    <div class="countdown-units" data-countdown="{{ proximo_evento.fecha_iso }}" aria-label="Tiempo restante para el próximo evento">
+      <div class="countdown-box"><span class="countdown-num" data-unit="days">—</span><span class="countdown-unit">días</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="hours">—</span><span class="countdown-unit">horas</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="minutes">—</span><span class="countdown-unit">min</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="seconds">—</span><span class="countdown-unit">seg</span></div>
     </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-hours">00</span>
-      <span class="countdown-unit">horas</span>
-    </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-mins">00</span>
-      <span class="countdown-unit">min</span>
-    </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-secs">00</span>
-      <span class="countdown-unit">seg</span>
-    </div>
-  </div>
-</div>
+  {% else %}
+    <a class="countdown-cta" href="{% url 'interfichas' %}">Ver torneos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  {% endif %}
+</section>
 
 <!-- STATS BAR -->
 <div class="stats-bar">
@@ -170,27 +171,27 @@
   <div class="services-grid">
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-trophy"></i></div>
-      <div class="service-title">Torneos Inter-Fichas</div>
-      <p class="service-desc">Inscribe tu equipo de formación, consulta fechas y sigue la tabla de posiciones en tiempo real.</p>
-      <a href="#" class="service-link">Ver tabla <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Torneos Inter-Fichas</h3>
+      <p class="service-desc">Consulta los torneos disponibles, revisa sus equipos y encuentra información de los partidos.</p>
+      <a href="{% url 'interfichas' %}" class="service-link" aria-label="Explorar torneos Inter-Fichas">Explorar torneos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
-      <div class="service-title">Reserva Gimnasio</div>
-      <p class="service-desc">Sistema inteligente de turnos. Elige tu horario favorito y entrena en nuestras instalaciones.</p>
-      <a href="#" class="service-link">Reservar turno <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Gimnasio</h3>
+      <p class="service-desc">Consulta la disponibilidad del gimnasio y gestiona tus reservas de entrenamiento.</p>
+      <a href="{% url 'gimnasio' %}" class="service-link" aria-label="Consultar y reservar en el gimnasio">Consultar disponibilidad <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-chart-line"></i></div>
-      <div class="service-title">Estadísticas personales</div>
-      <p class="service-desc">Revisa tu historial deportivo, partidos jugados, goles y participación por temporada.</p>
-      <a href="#" class="service-link">Ver estadísticas <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Préstamo de implementos</h3>
+      <p class="service-desc">Explora el inventario deportivo y consulta los implementos disponibles para préstamo.</p>
+      <a href="{% url 'inventario' %}" class="service-link" aria-label="Consultar inventario deportivo">Consultar inventario <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-bell"></i></div>
-      <div class="service-title">Notificaciones de partidos</div>
-      <p class="service-desc">Recibe alertas de tus próximos partidos, cambios de horario y resultados en tiempo real.</p>
-      <a href="#" class="service-link">Activar alertas <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Hábitos saludables</h3>
+      <p class="service-desc">Accede a rutinas, consejos de bienestar y herramientas para seguir tu progreso.</p>
+      <a href="{% url 'habitos:inicio' %}" class="service-link" aria-label="Explorar hábitos saludables">Explorar bienestar <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -431,15 +432,9 @@
                     <span class="input-group-text bg-transparent custom-input ini-u-67"><i class="fas fa-graduation-cap text-white-50"></i></span>
                     <select class="form-select custom-input" name="programa_formacion" id="id_programa_formacion" required>
                       <option value="" selected disabled>-- Selecciona tu programa --</option>
-                      <option value="ADSO">Análisis y Desarrollo de Software (ADSO)</option>
-                      <option value="MINERIA">Supervisión de Procesos Mineros</option>
-                      <option value="SST">Gestión de la Seguridad y Salud en el Trabajo</option>
-                      <option value="QUIMICA">Química Aplicada a la Industria</option>
-                      <option value="TOPOGRAFIA">Levantamientos Topográficos y Georreferenciación</option>
-                      <option value="VIAL">Construcción de Infraestructura Vial</option>
-                      <option value="SANEAMIENTO">Sistemas de Agua y Saneamiento</option>
-                      <option value="MAQUINARIA_PESADA">Operación de Maquinaria Pesada para Excavación</option>
-                      <option value="MANTENIMIENTO_EQUIPO">Mantenimiento de Equipo Pesado</option>
+                      {% for programa in programas_formacion %}
+                      <option value="{{ programa.codigo }}">{{ programa.nombre }}</option>
+                      {% endfor %}
                     </select>
                     <div class="invalid-feedback text-danger small mt-1" id="err_programa_formacion"></div>
                   </div>
@@ -912,26 +907,35 @@
 })();
 
 
-/* ═══════════════════════════════════════════════════════════
-   COUNTDOWN
-═══════════════════════════════════════════════════════════ */
-(function () {
-  const target = new Date('2025-05-31T10:00:00');
-  function update() {
-    const diff = target - new Date();
-    if (diff <= 0) { document.querySelector('.countdown-strip').style.display = 'none'; return; }
-    const pad = n => String(n).padStart(2, '0');
-    document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 86400000));
-    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
-  }
-  update();
-  setInterval(update, 1000);
-})();
-
 /* Abrir modal si viene ?login=1 */
 document.addEventListener('DOMContentLoaded', function () {
+  const countdown = document.querySelector('[data-countdown]');
+  if (countdown) {
+    const target = new Date(countdown.dataset.countdown).getTime();
+    const fields = {
+      days: countdown.querySelector('[data-unit="days"]'),
+      hours: countdown.querySelector('[data-unit="hours"]'),
+      minutes: countdown.querySelector('[data-unit="minutes"]'),
+      seconds: countdown.querySelector('[data-unit="seconds"]')
+    };
+    const pad = value => String(value).padStart(2, '0');
+    const updateCountdown = () => {
+      const remaining = target - Date.now();
+      if (remaining <= 0) {
+        countdown.setAttribute('aria-label', 'El evento está comenzando');
+        Object.values(fields).forEach(field => { if (field) field.textContent = '00'; });
+        return;
+      }
+      const seconds = Math.floor(remaining / 1000);
+      if (fields.days) fields.days.textContent = pad(Math.floor(seconds / 86400));
+      if (fields.hours) fields.hours.textContent = pad(Math.floor((seconds % 86400) / 3600));
+      if (fields.minutes) fields.minutes.textContent = pad(Math.floor((seconds % 3600) / 60));
+      if (fields.seconds) fields.seconds.textContent = pad(seconds % 60);
+    };
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
+
   if (new URLSearchParams(window.location.search).get('login') === '1') {
     new bootstrap.Modal(document.getElementById('modalForm')).show();
   }

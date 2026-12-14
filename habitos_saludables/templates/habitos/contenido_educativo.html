@@ -299,13 +299,13 @@
                 <span><i class="fas fa-check-circle"></i> Modera productos muy procesados</span>
             </div>
         </div>
-        <img src="https://images.unsplash.com/photo-1602093697647-f60b58cddfb6?auto=format&fit=crop&w=1000&q=85" alt="Ensalada fresca de verduras variadas, fotografía real de Nadine Primeau en Unsplash" loading="lazy">
+        <img src="{% static 'img/habitos/alimentacion_consciente.jpg' %}" alt="Ensalada fresca de verduras variadas, fotografía real" loading="lazy">
     </section>
 
     <section class="nutrition-guide reveal" aria-label="Cómo interpretar la pirámide nutricional">
-        <article><span class="nutrition-guide-icon"><i class="fas fa-wheat-awn"></i></span><div><h3>Base · energía y fibra</h3><p>Elige con frecuencia cereales y tubérculos, mejor si son integrales: arroz, avena, maíz, papa o yuca. Acompaña cada comida con agua.</p></div><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="Pan de grano horneado, fotografía real de Unsplash" loading="lazy"></article>
-        <article><span class="nutrition-guide-icon"><i class="fas fa-carrot"></i></span><div><h3>Todos los días · frutas y verduras</h3><p>Varía colores y tipos. Enteras suelen aportar más fibra que los jugos. Lava bien los alimentos y aprovecha los productos de temporada.</p></div><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80" alt="Verduras frescas variadas, fotografía real de Unsplash" loading="lazy"></article>
-        <article><span class="nutrition-guide-icon"><i class="fas fa-drumstick-bite"></i></span><div><h3>Proteínas y otros alimentos</h3><p>Alterna fríjoles, lentejas y garbanzos con huevo, pescado, pollo u otras opciones. Incluye lácteos o alternativas adecuadas si hacen parte de tu alimentación.</p></div><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="Plato equilibrado con vegetales y alimentos variados, fotografía real de Unsplash" loading="lazy"></article>
+        <article><span class="nutrition-guide-icon"><i class="fas fa-wheat-awn"></i></span><div><h3>Base · energía y fibra</h3><p>Elige con frecuencia cereales y tubérculos, mejor si son integrales: arroz, avena, maíz, papa o yuca. Acompaña cada comida con agua.</p></div><img src="{% static 'img/nutricion/cereales_integrales.jpg' %}" alt="Pan de grano horneado y cereales, fotografía real" loading="lazy"></article>
+        <article><span class="nutrition-guide-icon"><i class="fas fa-carrot"></i></span><div><h3>Todos los días · frutas y verduras</h3><p>Varía colores y tipos. Enteras suelen aportar más fibra que los jugos. Lava bien los alimentos y aprovecha los productos de temporada.</p></div><img src="{% static 'img/nutricion/frutas_vegetales.jpg' %}" alt="Verduras frescas variadas, fotografía real" loading="lazy"></article>
+        <article><span class="nutrition-guide-icon"><i class="fas fa-drumstick-bite"></i></span><div><h3>Proteínas y otros alimentos</h3><p>Alterna fríjoles, lentejas y garbanzos con huevo, pescado, pollo u otras opciones. Incluye lácteos o alternativas adecuadas si hacen parte de tu alimentación.</p></div><img src="{% static 'img/nutricion/proteinas_magras.jpg' %}" alt="Plato equilibrado con vegetales y alimentos variados, fotografía real" loading="lazy"></article>
     </section>
     <p class="nutrition-photo-credit">Fotografías: <a href="https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-KJ_6br6Ykm0" target="_blank" rel="noopener noreferrer">Nadine Primeau</a> y otros autores en <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
 
@@ -381,11 +381,20 @@
                     <span class="edu-u-59"><strong>Publicado:</strong> {{ material.fecha_publicacion|date:"d M Y" }}</span>
                     <span class="edu-u-60"><strong>Descargas:</strong> {{ material.descargas }}</span>
                 </div>
-                <a href="{% url 'habitos:descargar_material' material.pk %}" class="btn-outline-sm edu-u-61">
-                    {% if material.tipo_contenido == 'video' %}<i class="fas fa-external-link-alt"></i> Ver Video
-                    {% else %}<i class="fas fa-download"></i> Descargar
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    {% if material.tipo_contenido == 'video' %}
+                    <a href="{% url 'habitos:descargar_material' material.pk %}" class="btn-outline-sm edu-u-61" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt me-1"></i> Ver Video
+                    </a>
+                    {% else %}
+                    <a href="{% url 'habitos:descargar_material' material.pk %}?ver=1" class="btn btn-sm btn-outline-success rounded-pill fw-semibold" target="_blank" rel="noopener noreferrer" title="Abrir y leer documento PDF en nueva pestaña">
+                        <i class="fas fa-file-pdf me-1"></i> Ver PDF
+                    </a>
+                    <a href="{% url 'habitos:descargar_material' material.pk %}" class="btn btn-sm btn-success text-white rounded-pill fw-semibold" title="Descargar archivo en tu dispositivo">
+                        <i class="fas fa-download me-1"></i> Descargar
+                    </a>
                     {% endif %}
-                </a>
+                </div>
             </div>
         </div>
         {% empty %}

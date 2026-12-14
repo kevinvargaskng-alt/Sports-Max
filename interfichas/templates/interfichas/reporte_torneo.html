@@ -140,6 +140,31 @@
     vertical-align: middle;
     color: rgba(255, 255, 255, 0.85);
 }
+.tabla-reclasificacion-reporte {
+    --bs-table-bg: #111a2a;
+    --bs-table-color: #e6edf7;
+    --bs-table-border-color: #34445d;
+    --bs-table-hover-bg: #1a2940;
+    --bs-table-hover-color: #fff;
+    border: 1px solid #34445d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.tabla-reclasificacion-reporte thead th { background: #18253a; color: #a9bdd8; border-color: #34445d; }
+.tabla-reclasificacion-reporte tbody tr:nth-child(even) td { background: #141f30; }
+.tabla-reclasificacion-reporte tbody tr.es-tercero td { background: #12302f; }
+html[data-theme="light"] .tabla-reclasificacion-reporte,
+html.acc-claro .tabla-reclasificacion-reporte,
+body.light-theme .tabla-reclasificacion-reporte { --bs-table-bg: #fff; --bs-table-color: #1e293b; --bs-table-border-color: #dbe3ec; --bs-table-hover-bg: #eaf2f8; --bs-table-hover-color: #0f172a; }
+html[data-theme="light"] .tabla-reclasificacion-reporte thead th,
+html.acc-claro .tabla-reclasificacion-reporte thead th,
+body.light-theme .tabla-reclasificacion-reporte thead th { background: #e8eef5; color: #334155; border-color: #cbd5e1; }
+html[data-theme="light"] .tabla-reclasificacion-reporte tbody tr:nth-child(even) td,
+html.acc-claro .tabla-reclasificacion-reporte tbody tr:nth-child(even) td,
+body.light-theme .tabla-reclasificacion-reporte tbody tr:nth-child(even) td { background: #f8fafc; }
+html[data-theme="light"] .tabla-reclasificacion-reporte tbody tr.es-tercero td,
+html.acc-claro .tabla-reclasificacion-reporte tbody tr.es-tercero td,
+body.light-theme .tabla-reclasificacion-reporte tbody tr.es-tercero td { background: #ecfdf5; }
 
 .badge-pos {
     width: 24px;
@@ -1255,11 +1280,24 @@ body.light-theme .firmas-reporte small.text-white-50 {
             {% endif %}
 
             <!-- FASE ELIMINATORIA -->
-            {% if partidos_cuartos or partidos_semifinal or partidos_final %}
+            {% if clasificados_reclasificacion or partidos_cuartos or partidos_semifinal or partidos_final or partidos_tercer_puesto %}
             <div class="mb-5">
                 <div class="reporte-section-title">
-                    <i class="fas fa-sitemap"></i> Fase Eliminatoria
+                    <i class="fas fa-sitemap"></i> Reclasificación y fases finales
                 </div>
+
+                {% if clasificados_reclasificacion %}
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-hover tabla-reclasificacion-reporte align-middle mb-0">
+                        <thead><tr><th colspan="6" class="text-info">Segunda fase · Reclasificación proyectada</th></tr>
+                            <tr><th>N.º</th><th>Equipo</th><th>Grupo / clasificación</th><th>Puntos</th><th>Juego limpio</th><th>Diferencia de gol</th></tr></thead>
+                        <tbody>{% for fila in clasificados_reclasificacion %}
+                            <tr class="{% if fila.posicion_grupo == 3 %}es-tercero{% endif %}"><td class="fw-bold">{{ fila.numero_reclasificacion }}</td><td class="fw-bold">{{ fila.equipo.nombre_equipo }}</td><td>{{ fila.etiqueta_clasificacion }}</td><td>{{ fila.pts }}</td><td>{{ fila.fp }}</td><td>{{ fila.dg }}</td></tr>
+                        {% endfor %}</tbody>
+                    </table>
+                    <div class="small text-white-50 mt-1">Puestos 1–3: ganadores de grupo; 4–6: segundos; 7–8: mejores terceros. Orden por puntos, juego limpio y diferencia de gol. Cruces: 1 vs 8 (I) · 2 vs 7 (II) · 3 vs 6 (III) · 4 vs 5 (IV).</div>
+                </div>
+                {% endif %}
 
                 <div class="row g-3">
                     <!-- CUARTOS -->
@@ -1267,9 +1305,10 @@ body.light-theme .firmas-reporte small.text-white-50 {
                     <div class="col-12 col-md-4">
                         <div class="fase-box-cuartos bg-dark h-100 p-3 rounded border border-secondary">
                             <h6 class="fw-bold text-info text-uppercase small mb-3 border-bottom border-secondary pb-2">
-                                <i class="fas fa-shield-alt me-1"></i>Cuartos de Final
+                                <i class="fas fa-list-ol me-1"></i>Segunda fase · Reclasificación
                             </h6>
                             {% for p in partidos_cuartos %}
+                            <div class="small text-info fw-bold">Cruce {% if forloop.counter == 1 %}I{% elif forloop.counter == 2 %}II{% elif forloop.counter == 3 %}III{% else %}IV{% endif %}</div>
                             <div class="partido-row-reporte">
                                 <div class="text-truncate" style="max-width: 140px;">
                                     <div class="fw-bold text-white text-truncate">{{ p.equipo_local.nombre_equipo }}</div>
@@ -1296,9 +1335,10 @@ body.light-theme .firmas-reporte small.text-white-50 {
                     <div class="col-12 col-md-4">
                         <div class="fase-box-semifinal bg-dark h-100 p-3 rounded border border-secondary">
                             <h6 class="fw-bold text-warning text-uppercase small mb-3 border-bottom border-secondary pb-2">
-                                <i class="fas fa-bolt me-1"></i>Semifinales
+                                <i class="fas fa-bolt me-1"></i>Tercera fase · Semifinales
                             </h6>
                             {% for p in partidos_semifinal %}
+                            <div class="small text-warning fw-bold">Semifinal {% if forloop.counter == 1 %}I · ganador I vs ganador IV{% else %}II · ganador II vs ganador III{% endif %}</div>
                             <div class="partido-row-reporte">
                                 <div class="text-truncate" style="max-width: 140px;">
                                     <div class="fw-bold text-white text-truncate">{{ p.equipo_local.nombre_equipo }}</div>
@@ -1320,12 +1360,26 @@ body.light-theme .firmas-reporte small.text-white-50 {
                     </div>
                     {% endif %}
 
+                    {% if partidos_tercer_puesto %}
+                    <div class="col-12 col-md-4">
+                        <div class="fase-box-semifinal bg-dark h-100 p-3 rounded border border-info">
+                            <h6 class="fw-bold text-info text-uppercase small mb-3 border-bottom border-secondary pb-2"><i class="fas fa-medal me-1"></i>Tercer y cuarto puesto</h6>
+                            {% for p in partidos_tercer_puesto %}
+                            <div class="partido-row-reporte">
+                                <div class="text-truncate" style="max-width: 140px;"><div class="fw-bold text-white text-truncate">{{ p.equipo_local.nombre_equipo }}</div><div class="fw-bold text-white text-truncate">{{ p.equipo_visitante.nombre_equipo }}</div></div>
+                                <div class="text-center">{% if p.jugado %}<span class="badge bg-info text-dark fs-6">{{ p.goles_local }} - {{ p.goles_visitante }}</span>{% else %}<span class="badge bg-secondary text-white-50 small">Pendiente</span>{% endif %}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
                     <!-- FINAL -->
                     {% if partidos_final %}
                     <div class="col-12 col-md-4">
                         <div class="fase-box-final bg-dark h-100 p-3 rounded border border-warning">
                             <h6 class="fw-bold text-danger text-uppercase small mb-3 border-bottom border-warning pb-2">
-                                <i class="fas fa-star me-1 text-warning"></i>Gran Final
+                                <i class="fas fa-star me-1 text-warning"></i>Primero y segundo puesto
                             </h6>
                             {% for p in partidos_final %}
                             <div class="partido-row-reporte border-warning">

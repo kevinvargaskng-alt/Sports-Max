@@ -58,11 +58,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Sports-Max">
 
-    <!-- ── Preconnects de Rendimiento ────────────────────────── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- ── CSS & Frameworks ──────────────────────────────────── -->
+    <!-- ── CSS & Frameworks (100% Locales - Sin dependencias externas) ────── -->
     <!-- Bootstrap 5 (Local) -->
     <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
 
@@ -281,7 +277,7 @@
 
     <!-- Corrección de contraste en modo claro (debe cargarse al final) -->
     <link rel="stylesheet" href="{% static 'css/modo_claro_auto.css' %}?v=20261126c">
-    <link rel="stylesheet" href="{% static 'css/modo_claro_contraste.css' %}?v=20261126c">
+    <link rel="stylesheet" href="{% static 'css/modo_claro_contraste.css' %}?v=20261210b">
 
     {% if user.is_authenticated %}
         {% include "partials/sugerencias_modal.html" %}
@@ -438,6 +434,11 @@
 
         window.addEventListener('online', updateNetworkStatus);
         window.addEventListener('offline', updateNetworkStatus);
+
+        // Registro de Service Worker para soporte Offline 100% local
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register("{% static 'js/sw.js' %}").catch(() => {});
+        }
     });
 
     // Validación Global Estricta de Formularios (Longitud y Restricciones)

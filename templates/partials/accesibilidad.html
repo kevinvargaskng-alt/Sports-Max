@@ -20,8 +20,7 @@
 @font-face {
     font-family: 'OpenDyslexic';
     src: local('OpenDyslexic'), local('OpenDyslexic Regular'),
-         url('{% static "fonts/OpenDyslexic-Regular.woff" %}') format('woff'),
-         url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff') format('woff');
+         url('{% static "fonts/OpenDyslexic-Regular.woff" %}') format('woff');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -29,8 +28,7 @@
 @font-face {
     font-family: 'OpenDyslexic';
     src: local('OpenDyslexic Bold'),
-         url('{% static "fonts/OpenDyslexic-Bold.woff" %}') format('woff'),
-         url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Bold.woff') format('woff');
+         url('{% static "fonts/OpenDyslexic-Bold.woff" %}') format('woff');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -55,7 +53,7 @@
 #acc-toggle {
     position: fixed !important;
     bottom: 22px !important;
-    right: 140px !important;
+    right: 148px !important;
     z-index: 9999;
     width: 52px !important;
     height: 52px !important;
@@ -108,9 +106,9 @@
     bottom: 85px !important;
     right: 130px !important;
     z-index: 9998;
-    width: 300px !important;
+    width: 335px !important;
     max-width: calc(100vw - 24px) !important;
-    max-height: calc(100vh - 120px) !important;
+    max-height: calc(100vh - 110px) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     background: #0d1526 !important;
@@ -125,7 +123,7 @@
     transition: opacity 0.22s cubic-bezier(0.2, 0.9, 0.3, 1),
                 transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
     font-family: 'Segoe UI', system-ui, sans-serif !important;
-    font-size: 15px !important;
+    font-size: 16px !important;
     line-height: 1.5 !important;
     color: #eceff1 !important;
     letter-spacing: normal !important;
@@ -156,7 +154,7 @@
 }
 .acc-header h6 {
     margin: 0 !important;
-    font-size: 0.82rem !important;
+    font-size: 0.95rem !important;
     font-weight: 800 !important;
     text-transform: uppercase;
     letter-spacing: 0.08em !important;
@@ -167,16 +165,16 @@
 }
 .acc-header h6 i {
     color: #39A900 !important;
-    font-size: 0.95rem !important;
+    font-size: 1.05rem !important;
 }
 .acc-reset {
-    font-size: 0.7rem !important;
+    font-size: 0.78rem !important;
     font-weight: 600 !important;
     color: #94A3B8 !important;
     background: rgba(255, 255, 255, 0.04) !important;
     border: 1px solid rgba(148, 163, 184, 0.18) !important;
     cursor: pointer;
-    padding: 4px 9px !important;
+    padding: 5px 10px !important;
     border-radius: 8px !important;
     display: inline-flex;
     align-items: center;
@@ -193,7 +191,7 @@
 .acc-section { margin-bottom: 13px !important; }
 .acc-section:last-child { margin-bottom: 0 !important; }
 .acc-label {
-    font-size: 0.69rem !important;
+    font-size: 0.82rem !important;
     font-weight: 700 !important;
     color: #94A3B8 !important;
     text-transform: uppercase;
@@ -203,19 +201,19 @@
     align-items: center;
     gap: 6px;
 }
-.acc-label i { color: #39A900 !important; font-size: 0.74rem !important; }
+.acc-label i { color: #39A900 !important; font-size: 0.88rem !important; }
 
 /* ── Botones de opción ── */
 .acc-btn-group { display: flex !important; gap: 6px; flex-wrap: wrap; }
 .acc-btn {
     flex: 1;
     min-width: 58px;
-    padding: 7px 8px !important;
+    padding: 8px 10px !important;
     border-radius: 9px !important;
     border: 1px solid rgba(148, 163, 184, 0.2) !important;
     background: rgba(30, 41, 59, 0.75) !important;
     color: #CBD5E1 !important;
-    font-size: 0.73rem !important;
+    font-size: 0.84rem !important;
     font-weight: 600 !important;
     cursor: pointer;
     transition: all 0.18s ease;
@@ -277,7 +275,7 @@
     bottom: -19px !important;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.58rem !important;
+    font-size: 0.68rem !important;
     font-weight: 600 !important;
     color: #94A3B8 !important;
     white-space: nowrap;
@@ -295,15 +293,15 @@
     text-align: center;
     font-weight: 700 !important;
 }
-.acc-u-7 { font-size: 0.72rem !important; }
-.acc-u-8 { font-size: 1rem !important; }
+.acc-u-7 { font-size: 0.8rem !important; }
+.acc-u-8 { font-size: 1.1rem !important; }
 .acc-u-9 {
     display: flex;
     justify-content: center;
     margin-top: 5px;
 }
 .acc-u-10 {
-    font-size: 0.7rem !important;
+    font-size: 0.82rem !important;
     font-weight: 600 !important;
     color: #CBD5E1 !important;
 }
@@ -314,12 +312,12 @@
     margin-top: 10px;
 }
 .acc-u-12 {
-    font-size: 0.68rem !important;
+    font-size: 0.78rem !important;
     font-weight: 600 !important;
     color: #94A3B8 !important;
 }
 .acc-u-14 {
-    font-size: 0.7rem !important;
+    font-size: 0.82rem !important;
     font-weight: 700 !important;
     color: #4ADE80 !important;
     min-width: 30px;
@@ -364,12 +362,12 @@
 /* ── Botón de lectura por voz ── */
 .acc-voice-btn {
     width: 100% !important;
-    padding: 9px 12px !important;
+    padding: 10px 14px !important;
     border-radius: 10px !important;
     border: 1px solid rgba(148, 163, 184, 0.22) !important;
     background: rgba(30, 41, 59, 0.75) !important;
     color: #E2E8F0 !important;
-    font-size: 0.76rem !important;
+    font-size: 0.86rem !important;
     font-weight: 700 !important;
     cursor: pointer;
     display: flex !important;

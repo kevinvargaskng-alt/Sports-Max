@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -6,7 +7,9 @@ from django.http import JsonResponse
 from django.db.models import Q
 from django.core.exceptions import ValidationError
 import re
-from core.validators import validar_letras, normalizar_espacios
+from core.validators import (
+    existe_nombre_duplicado, normalizar_espacios, validar_letras,
+)
 import random
 from itertools import combinations
 from .models import (
@@ -32,6 +35,9 @@ PROGRAMAS_GLOBALES = [
     "Otro",
 ]
 
+PUNTOS_TARJETA_AMARILLA = 1
+PUNTOS_TARJETA_ROJA = 3
+
 
 from core.security.file_upload import validate_uploaded_file
 from core.security.sanitizers import strip_dangerous_patterns
@@ -54,6 +60,8 @@ def solo_admin(view_func):
 
 
 def _calcular_tabla(grupo):
+    # Juego limpio: una amarilla suma 1 punto disciplinario y una roja 3.
+    # En un empate de puntos, el equipo con menos puntos disciplinarios queda arriba.
     equipos = grupo.equipos.all()
     # 1 sola consulta SQL precargando equipos locales y visitantes para eliminar el problema N+1
     partidos_jugados = grupo.partidos.filter(jugado=True).select_related('equipo_local', 'equipo_visitante')
@@ -61,7 +69,7 @@ def _calcular_tabla(grupo):
     stats_map = {
         eq.pk: {
             'equipo': eq,
-            'pj': 0, 'pg': 0, 'pe': 0, 'pp': 0,
+            'pj': 0, 'pg': 0, 'pe': 0, 'pp': 0, 'fp': 0,
             'gf': 0, 'gc': 0, 'dg': 0, 'pts': 0
         }
         for eq in equipos
@@ -76,6 +84,8 @@ def _calcular_tabla(grupo):
             st['pj'] += 1
             st['gf'] += p.goles_local or 0
             st['gc'] += p.goles_visitante or 0
+            st['fp'] += (p.tarjetas_amarillas_local or 0) * PUNTOS_TARJETA_AMARILLA
+            st['fp'] += (p.tarjetas_rojas_local or 0) * PUNTOS_TARJETA_ROJA
             if (p.goles_local or 0) > (p.goles_visitante or 0):
                 st['pg'] += 1
                 st['pts'] += 3
@@ -90,6 +100,8 @@ def _calcular_tabla(grupo):
             st['pj'] += 1
             st['gf'] += p.goles_visitante or 0
             st['gc'] += p.goles_local or 0
+            st['fp'] += (p.tarjetas_amarillas_visitante or 0) * PUNTOS_TARJETA_AMARILLA
+            st['fp'] += (p.tarjetas_rojas_visitante or 0) * PUNTOS_TARJETA_ROJA
             if (p.goles_visitante or 0) > (p.goles_local or 0):
                 st['pg'] += 1
                 st['pts'] += 3
@@ -103,8 +115,61 @@ def _calcular_tabla(grupo):
         st['dg'] = st['gf'] - st['gc']
 
     tabla = list(stats_map.values())
-    tabla.sort(key=lambda x: (-x['pts'], -x['dg'], -x['gf']))
+    tabla.sort(key=lambda x: (-x['pts'], x['fp'], -x['dg'], -x['gf']))
     return tabla
+
+
+def _orden_reclasificacion(fila):
+    """Desempata por puntos, juego limpio y diferencia de gol."""
+    return (-fila['pts'], fila['fp'], -fila['dg'], -fila['gf'],
+            fila['equipo'].nombre_equipo.casefold())
+
+
+def _obtener_clasificados_reclasificacion(grupos):
+    """Proyecta los dos primeros de cada grupo y completa hasta ocho con los
+    mejores terceros. Para tres grupos, clasifica exactamente seis + dos.
+    """
+    tablas = []
+    for grupo in grupos:
+        tabla = _calcular_tabla(grupo)
+        tablas.append((grupo, tabla))
+    primeros = []
+    segundos = []
+    terceros = []
+    for grupo, tabla in tablas:
+        for posicion, fila in enumerate(tabla[:2], start=1):
+            clasificado = {
+                **fila, 'grupo': grupo.nombre_grupo,
+                'posicion_grupo': posicion,
+                'etiqueta_clasificacion': (
+                    f'Ganador del grupo {grupo.nombre_grupo}' if posicion == 1
+                    else f'Segundo del grupo {grupo.nombre_grupo}'
+                ),
+            }
+            (primeros if posicion == 1 else segundos).append(clasificado)
+        if len(tabla) >= 3:
+            terceros.append({
+                **tabla[2], 'grupo': grupo.nombre_grupo,
+                'posicion_grupo': 3,
+                'etiqueta_clasificacion': f'Tercer lugar del grupo {grupo.nombre_grupo}',
+            })
+
+    primeros.sort(key=_orden_reclasificacion)
+    segundos.sort(key=_orden_reclasificacion)
+    terceros.sort(key=_orden_reclasificacion)
+    seleccionados = primeros[:3] + segundos[:3]
+    cupos_terceros = max(0, min(2, 8 - len(seleccionados)))
+    seleccionados.extend(terceros[:cupos_terceros])
+
+    for numero, fila in enumerate(seleccionados, start=1):
+        fila['numero_reclasificacion'] = numero
+        if numero == 7 and fila['posicion_grupo'] == 3:
+            fila['etiqueta_clasificacion'] = 'Primer mejor tercero'
+        elif numero == 8 and fila['posicion_grupo'] == 3:
+            fila['etiqueta_clasificacion'] = 'Segundo mejor tercero'
+        elif not fila['etiqueta_clasificacion']:
+            fila['etiqueta_clasificacion'] = f'Clasificado {numero}'
+    return seleccionados
 
 
 def _ficha_duplicada(torneo, ficha, excluir_equipo_id=None):
@@ -273,19 +338,18 @@ def interfichas_list(request):
             return redirect('interfichas')
 
         if accion == 'crear_disciplina_unica':
-            nombre_disc = request.POST.get('nombre_disciplina', '').strip()
+            nombre_disc = normalizar_espacios(request.POST.get('nombre_disciplina', ''))
             tipo_marcador = request.POST.get('tipo_marcador', 'goles').strip()
             if nombre_disc:
-                obj, created = Disciplina.objects.get_or_create(
-                    nombre_disciplina=nombre_disc,
-                    defaults={'tipo_marcador': tipo_marcador}
-                )
-                if created:
+                if existe_nombre_duplicado(Disciplina.objects.all(), 'nombre_disciplina', nombre_disc):
+                    messages.info(request, f"La disciplina '{nombre_disc}' ya existe.")
+                else:
+                    Disciplina.objects.create(
+                        nombre_disciplina=nombre_disc,
+                        tipo_marcador=tipo_marcador,
+                    )
                     messages.success(
                         request, f"Disciplina '{nombre_disc}' creada.")
-                else:
-                    messages.info(
-                        request, f"La disciplina '{nombre_disc}' ya existe.")
             return redirect('interfichas')
 
         elif accion == 'crear_torneo':
@@ -446,19 +510,31 @@ def interfichas_list(request):
             es_mundial = "fútbol" in disc_nombre or "futbol" in disc_nombre or "futsal" in disc_nombre
 
             if es_mundial:
-                nombres_existentes = set(
-                    torneo_obj.equipos.values_list('nombre_equipo', flat=True))
                 nombre_equipo = ""
                 for pais in PAISES_TORNEO:
-                    if pais not in nombres_existentes:
+                    if not existe_nombre_duplicado(
+                        torneo_obj.equipos.all(), 'nombre_equipo', pais,
+                    ):
                         nombre_equipo = pais
                         break
                 if not nombre_equipo:
-                    nombre_equipo = f"Equipo {torneo_obj.equipos.count() + 1}"
+                    consecutivo = torneo_obj.equipos.count() + 1
+                    nombre_equipo = f"Equipo {consecutivo}"
+                    while existe_nombre_duplicado(
+                        torneo_obj.equipos.all(), 'nombre_equipo', nombre_equipo,
+                    ):
+                        consecutivo += 1
+                        nombre_equipo = f"Equipo {consecutivo}"
             else:
                 nombre_equipo = request.POST.get('nombre_equipo', '').strip()
                 if not nombre_equipo:
-                    nombre_equipo = f"Equipo {torneo_obj.equipos.count() + 1}"
+                    consecutivo = torneo_obj.equipos.count() + 1
+                    nombre_equipo = f"Equipo {consecutivo}"
+                    while existe_nombre_duplicado(
+                        torneo_obj.equipos.all(), 'nombre_equipo', nombre_equipo,
+                    ):
+                        consecutivo += 1
+                        nombre_equipo = f"Equipo {consecutivo}"
 
             if len(nombre_equipo) > 100:
                 msg = "El nombre del equipo no puede superar 100 caracteres."
@@ -468,6 +544,16 @@ def interfichas_list(request):
                 return redirect('interfichas')
             if not re.fullmatch(r'[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ]+(?:[ -][A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ]+)*', nombre_equipo):
                 msg = "El nombre del equipo solo puede contener letras, números, espacios y guiones."
+                if is_ajax:
+                    return JsonResponse({'status': 'error', 'message': msg, 'errors': {'nombre_equipo': msg}}, status=400)
+                messages.error(request, msg)
+                return redirect('interfichas')
+
+            nombre_equipo = normalizar_espacios(nombre_equipo)
+            if existe_nombre_duplicado(
+                torneo_obj.equipos.all(), 'nombre_equipo', nombre_equipo,
+            ):
+                msg = 'Ya hay un equipo con ese nombre en este torneo. Elige otro nombre.'
                 if is_ajax:
                     return JsonResponse({'status': 'error', 'message': msg, 'errors': {'nombre_equipo': msg}}, status=400)
                 messages.error(request, msg)
@@ -685,6 +771,9 @@ def gestionar_torneo(request, torneo_id):
         fase='semifinal').select_related('equipo_local', 'equipo_visitante')
     partidos_final = torneo.partidos.filter(
         fase='final').select_related('equipo_local', 'equipo_visitante')
+    partidos_tercer_puesto = torneo.partidos.filter(
+        fase='tercer_puesto').select_related('equipo_local', 'equipo_visitante')
+    clasificados_reclasificacion = _obtener_clasificados_reclasificacion(grupos)
 
     fase_actual = 'inscripcion'
     if grupos.exists():
@@ -700,7 +789,9 @@ def gestionar_torneo(request, torneo_id):
     if partidos_semifinal.exists() and not partidos_semifinal.filter(jugado=False).exists():
         fase_actual = 'final' if not partidos_final.exists() else 'final_activa'
 
-    if partidos_final.exists() and not partidos_final.filter(jugado=False).exists():
+    if (partidos_final.exists() and not partidos_final.filter(jugado=False).exists()
+            and (not partidos_tercer_puesto.exists()
+                 or not partidos_tercer_puesto.filter(jugado=False).exists())):
         fase_actual = 'terminado'
 
     tipo_marcador = torneo.disciplina.tipo_marcador if torneo.disciplina else 'goles'
@@ -724,6 +815,8 @@ def gestionar_torneo(request, torneo_id):
         'partidos_cuartos':    partidos_cuartos,
         'partidos_semifinal':  partidos_semifinal,
         'partidos_final':      partidos_final,
+        'partidos_tercer_puesto': partidos_tercer_puesto,
+        'clasificados_reclasificacion': clasificados_reclasificacion,
         'fase_actual':         fase_actual,
         'num_equipos':         num_eq,
         'tipo_marcador':       tipo_marcador,
@@ -911,7 +1004,7 @@ def registrar_resultado(request, partido_id):
             "⛔ La opción 'No aplica' es exclusiva para Ajedrez. "
             "Debes registrar el puntaje numérico correspondiente para esta disciplina."
         )
-        return redirect('gestionar_torneo', torneo_id=torneo_id)
+        return _redirigir_a_partidos(torneo_id)
 
     if es_ajedrez:
         # Ajedrez: el resultado se marca indicando quién ganó (local/visitante/empate)
@@ -939,7 +1032,7 @@ def registrar_resultado(request, partido_id):
             sv = [int(x) for x in sv_raw if x.strip()]
         except ValueError:
             messages.error(request, "Valores de sets inválidos.")
-            return redirect('gestionar_torneo', torneo_id=torneo_id)
+            return _redirigir_a_partidos(torneo_id)
 
         if sl and sv and len(sl) == len(sv):
             partido.sets_local = sl
@@ -958,77 +1051,97 @@ def registrar_resultado(request, partido_id):
                 partido.jugado = True
             except ValueError:
                 messages.error(request, "Resultado inválido. Ingresa valores numéricos.")
-                return redirect('gestionar_torneo', torneo_id=torneo_id)
+                return _redirigir_a_partidos(torneo_id)
+
+    fases_eliminatorias = {'cuartos', 'semifinal', 'final', 'tercer_puesto'}
+    if tipo == 'goles' and partido.fase in fases_eliminatorias:
+        if partido.goles_local is not None and partido.goles_visitante is not None \
+                and partido.goles_local == partido.goles_visitante:
+            penales_local = request.POST.get('penales_local', '').strip()
+            penales_visitante = request.POST.get('penales_visitante', '').strip()
+            try:
+                if not penales_local or not penales_visitante:
+                    raise ValueError
+                penales_local = int(penales_local)
+                penales_visitante = int(penales_visitante)
+            except ValueError:
+                messages.error(request, 'El empate en fase eliminatoria requiere registrar los penales.')
+                return _redirigir_a_partidos(torneo_id)
+            if (penales_local < 0 or penales_visitante < 0
+                    or penales_local > 99 or penales_visitante > 99
+                    or penales_local == penales_visitante):
+                messages.error(request, 'Los penales deben ser válidos y dejar un ganador.')
+                return _redirigir_a_partidos(torneo_id)
+            partido.penales_local = penales_local
+            partido.penales_visitante = penales_visitante
+        else:
+            partido.penales_local = None
+            partido.penales_visitante = None
+    else:
+        partido.penales_local = None
+        partido.penales_visitante = None
 
     # Tarjetas y sanciones solo para disciplinas con goles (fútbol, fútsal)
     if tipo == 'goles':
         try:
-            partido.tarjetas_amarillas_local = int(
-                request.POST.get('amarillas_local', 0) or 0)
-            partido.tarjetas_amarillas_visitante = int(
-                request.POST.get('amarillas_visitante', 0) or 0)
-            partido.tarjetas_rojas_local = int(
-                request.POST.get('rojas_local', 0) or 0)
-            partido.tarjetas_rojas_visitante = int(
-                request.POST.get('rojas_visitante', 0) or 0)
-            partido.tarjetas_azules_local = int(
-                request.POST.get('azules_local', 0) or 0)
-            partido.tarjetas_azules_visitante = int(
-                request.POST.get('azules_visitante', 0) or 0)
+            tarjetas = {
+                'tarjetas_amarillas_local': int(request.POST.get('amarillas_local', 0) or 0),
+                'tarjetas_amarillas_visitante': int(request.POST.get('amarillas_visitante', 0) or 0),
+                'tarjetas_rojas_local': int(request.POST.get('rojas_local', 0) or 0),
+                'tarjetas_rojas_visitante': int(request.POST.get('rojas_visitante', 0) or 0),
+                'tarjetas_azules_local': int(request.POST.get('azules_local', 0) or 0),
+                'tarjetas_azules_visitante': int(request.POST.get('azules_visitante', 0) or 0),
+            }
         except ValueError:
-            pass
+            messages.error(request, "Las tarjetas deben ser cantidades enteras válidas.")
+            return _redirigir_a_partidos(torneo_id)
+
+        if any(valor < 0 or valor > 99 for valor in tarjetas.values()):
+            messages.error(request, "Cada cantidad de tarjetas debe estar entre 0 y 99.")
+            return _redirigir_a_partidos(torneo_id)
+
+        for campo, valor in tarjetas.items():
+            setattr(partido, campo, valor)
         partido.detalles_sanciones = request.POST.get(
             'detalles_sanciones', '').strip()
 
     partido.save()
     messages.success(request, "Resultado guardado correctamente.")
-    return redirect('gestionar_torneo', torneo_id=torneo_id)
+    return _redirigir_a_partidos(torneo_id)
+
+
+def _redirigir_a_partidos(torneo_id):
+    """Vuelve a la pestaña de partidos tras guardar o validar un marcador."""
+    url = reverse('gestionar_torneo', kwargs={'torneo_id': torneo_id})
+    return redirect(f'{url}#pane-partidos')
 
 
 @solo_admin
 @require_POST
 def generar_cuartos(request, torneo_id):
     torneo = get_object_or_404(TorneoInterfichas, pk=torneo_id)
-    PartidoInterfichas.objects.filter(torneo=torneo, fase='cuartos').delete()
-
-    grupos = torneo.grupos.prefetch_related('equipos').all()
-    clasificados = []
-    for g in grupos:
-        tabla = _calcular_tabla(g)
-        if len(tabla) >= 2:
-            clasificados.append([tabla[0]['equipo'], tabla[1]['equipo']])
-
-    if len(clasificados) < 2:
-        messages.error(request, "No hay suficientes clasificados.")
+    grupos = list(torneo.grupos.prefetch_related('equipos').all())
+    clasificados = _obtener_clasificados_reclasificacion(grupos)
+    if len(clasificados) != 8:
+        messages.error(request, 'Se necesitan ocho equipos clasificados para generar la reclasificación.')
         return redirect('gestionar_torneo', torneo_id=torneo_id)
 
-    cruces = []
-    if len(clasificados) == 4:
-        cruces = [
-            (clasificados[0][0], clasificados[1][1]),
-            (clasificados[1][0], clasificados[0][1]),
-            (clasificados[2][0], clasificados[3][1]),
-            (clasificados[3][0], clasificados[2][1]),
-        ]
-    elif len(clasificados) == 2:
-        cruces = [
-            (clasificados[0][0], clasificados[1][1]),
-            (clasificados[1][0], clasificados[0][1]),
-        ]
-    else:
-        todos = [eq for par in clasificados for eq in par]
-        random.shuffle(todos)
-        for i in range(0, len(todos) - 1, 2):
-            cruces.append((todos[i], todos[i + 1]))
+    PartidoInterfichas.objects.filter(torneo=torneo, fase='cuartos').delete()
+    semillas = {fila['numero_reclasificacion']: fila['equipo'] for fila in clasificados}
+    cruces = [(semillas[i], semillas[9 - i]) for i in range(1, 5)]
 
     for local, visitante in cruces:
         PartidoInterfichas.objects.create(
             torneo=torneo, fase='cuartos',
-            equipo_local=local, equipo_visitante=visitante
+            equipo_local=local, equipo_visitante=visitante,
         )
 
-    messages.success(request, "Cuartos de final generados.")
-    return redirect('gestionar_torneo', torneo_id=torneo_id)
+    PartidoInterfichas.objects.filter(
+        torneo=torneo, fase__in=['semifinal', 'final', 'tercer_puesto']
+    ).delete()
+    messages.success(request, 'Reclasificación generada: 1 vs 8, 2 vs 7, 3 vs 6 y 4 vs 5.')
+    url = reverse('gestionar_torneo', kwargs={'torneo_id': torneo_id})
+    return redirect(f'{url}#pane-partidos')
 
 
 @solo_admin
@@ -1036,37 +1149,81 @@ def generar_cuartos(request, torneo_id):
 def generar_siguiente_fase(request, torneo_id):
     torneo = get_object_or_404(TorneoInterfichas, pk=torneo_id)
     fase_origen = request.POST.get('fase_origen')
-    fase_destino = 'semifinal' if fase_origen == 'cuartos' else 'final'
-
-    PartidoInterfichas.objects.filter(
-        torneo=torneo, fase=fase_destino).delete()
-    partidos_origen = PartidoInterfichas.objects.filter(
-        torneo=torneo, fase=fase_origen, jugado=True)
-
-    ganadores = []
-    for p in partidos_origen:
-        if p.goles_local > p.goles_visitante:
-            ganadores.append(p.equipo_local)
-        elif p.goles_visitante > p.goles_local:
-            ganadores.append(p.equipo_visitante)
-        else:
-            ganadores.append(random.choice(
-                [p.equipo_local, p.equipo_visitante]))
-
-    if len(ganadores) < 2:
-        messages.error(
-            request, "No hay suficientes ganadores para la siguiente fase.")
+    if fase_origen not in ('cuartos', 'semifinal'):
+        messages.error(request, 'La fase de origen no es válida.')
         return redirect('gestionar_torneo', torneo_id=torneo_id)
 
-    random.shuffle(ganadores)
-    for i in range(0, len(ganadores) - 1, 2):
+    partidos_origen = PartidoInterfichas.objects.filter(
+        torneo=torneo, fase=fase_origen,
+    ).select_related('equipo_local', 'equipo_visitante').order_by('pk')
+    if not partidos_origen.exists() or partidos_origen.filter(jugado=False).exists():
+        messages.error(request, 'Completa todos los resultados de esta fase antes de continuar.')
+        return redirect('gestionar_torneo', torneo_id=torneo_id)
+
+    clasificados = []
+    for partido in partidos_origen:
+        if partido.goles_local is None or partido.goles_visitante is None:
+            messages.error(request, 'Falta registrar un resultado completo para continuar.')
+            return redirect('gestionar_torneo', torneo_id=torneo_id)
+        if partido.goles_local > partido.goles_visitante:
+            clasificados.append((partido.equipo_local, partido.equipo_visitante))
+        elif partido.goles_visitante > partido.goles_local:
+            clasificados.append((partido.equipo_visitante, partido.equipo_local))
+        elif (partido.tipo_marcador == 'goles'
+              and partido.penales_local is not None
+              and partido.penales_visitante is not None
+              and partido.penales_local != partido.penales_visitante):
+            if partido.penales_local > partido.penales_visitante:
+                clasificados.append((partido.equipo_local, partido.equipo_visitante))
+            else:
+                clasificados.append((partido.equipo_visitante, partido.equipo_local))
+        elif partido.tipo_marcador == 'goles':
+            messages.error(request, 'Registra una tanda de penales válida para cada partido empatado.')
+            return redirect('gestionar_torneo', torneo_id=torneo_id)
+        else:
+            ganador = random.choice([partido.equipo_local, partido.equipo_visitante])
+            perdedor = partido.equipo_visitante if ganador == partido.equipo_local else partido.equipo_local
+            clasificados.append((ganador, perdedor))
+
+    if fase_origen == 'cuartos':
+        if len(clasificados) != 4:
+            messages.error(request, 'La reclasificación debe tener cuatro cruces completos.')
+            return redirect('gestionar_torneo', torneo_id=torneo_id)
+        PartidoInterfichas.objects.filter(
+            torneo=torneo, fase__in=['semifinal', 'final', 'tercer_puesto']
+        ).delete()
+        fase_destino = 'semifinal'
+        cruces_siguientes = [
+            (clasificados[0][0], clasificados[3][0]),  # I vs IV
+            (clasificados[1][0], clasificados[2][0]),  # II vs III
+        ]
+    else:
+        if len(clasificados) != 2:
+            messages.error(request, 'La tercera fase debe tener dos semifinales completas.')
+            return redirect('gestionar_torneo', torneo_id=torneo_id)
+        PartidoInterfichas.objects.filter(
+            torneo=torneo, fase__in=['final', 'tercer_puesto']
+        ).delete()
+        fase_destino = 'final'
+        cruces_siguientes = [(clasificados[0][0], clasificados[1][0])]
         PartidoInterfichas.objects.create(
-            torneo=torneo, fase=fase_destino,
-            equipo_local=ganadores[i], equipo_visitante=ganadores[i + 1]
+            torneo=torneo,
+            fase='tercer_puesto',
+            equipo_local=clasificados[0][1],
+            equipo_visitante=clasificados[1][1],
+            detalles_sanciones='Partido por el tercer y cuarto puesto',
         )
 
-    messages.success(
-        request, f"{fase_destino.capitalize()} generada correctamente.")
+    for local, visitante in cruces_siguientes:
+        PartidoInterfichas.objects.create(
+            torneo=torneo, fase=fase_destino,
+            equipo_local=local, equipo_visitante=visitante,
+        )
+
+    mensaje = ('Semifinales creadas: I vs IV y II vs III.'
+               if fase_origen == 'cuartos'
+               else 'Final por el campeonato y partido por el tercer puesto creados.')
+    messages.success(request, mensaje)
     return redirect('gestionar_torneo', torneo_id=torneo_id)
 
 
@@ -1082,11 +1239,11 @@ def asignar_fecha_partido(request, partido_id):
             fecha_val = dt_class.strptime(fecha_str, '%Y-%m-%d').date()
             if fecha_val < django_timezone.localdate():
                 messages.error(request, "La fecha del partido no puede ser de días anteriores.")
-                return redirect('gestionar_torneo', torneo_id=partido.torneo.pk)
+                return _redirigir_a_partidos(partido.torneo.pk)
             partido.fecha_partido = fecha_val
         except Exception:
             messages.error(request, "Fecha de partido inválida.")
-            return redirect('gestionar_torneo', torneo_id=partido.torneo.pk)
+            return _redirigir_a_partidos(partido.torneo.pk)
     partido.hora_partido = request.POST.get('hora_partido')
     partido.save()
 
@@ -1094,7 +1251,7 @@ def asignar_fecha_partido(request, partido_id):
     enviar_notificacion_partido(partido, 'programacion')
 
     messages.success(request, "Fecha y hora actualizadas y notificación enviada por correo.")
-    return redirect('gestionar_torneo', torneo_id=partido.torneo.pk)
+    return _redirigir_a_partidos(partido.torneo.pk)
 
 
 @solo_admin
@@ -1224,6 +1381,29 @@ def reporte_torneo(request, torneo_id):
                 campeon = final_p.equipo_local
             elif final_p.goles_visitante > final_p.goles_local:
                 campeon = final_p.equipo_visitante
+            elif (final_p.penales_local is not None
+                  and final_p.penales_visitante is not None
+                  and final_p.penales_local != final_p.penales_visitante):
+                campeon = (final_p.equipo_local if final_p.penales_local > final_p.penales_visitante
+                           else final_p.equipo_visitante)
+
+    partido_tercer_puesto = torneo.partidos.filter(
+        fase='tercer_puesto', jugado=True
+    ).select_related('equipo_local', 'equipo_visitante').first()
+    tercer_puesto = cuarto_puesto = None
+    if partido_tercer_puesto and partido_tercer_puesto.goles_local is not None and partido_tercer_puesto.goles_visitante is not None:
+        if partido_tercer_puesto.goles_local > partido_tercer_puesto.goles_visitante:
+            tercer_puesto, cuarto_puesto = partido_tercer_puesto.equipo_local, partido_tercer_puesto.equipo_visitante
+        elif partido_tercer_puesto.goles_visitante > partido_tercer_puesto.goles_local:
+            tercer_puesto, cuarto_puesto = partido_tercer_puesto.equipo_visitante, partido_tercer_puesto.equipo_local
+        elif (partido_tercer_puesto.penales_local is not None
+              and partido_tercer_puesto.penales_visitante is not None
+              and partido_tercer_puesto.penales_local != partido_tercer_puesto.penales_visitante):
+            tercer_puesto, cuarto_puesto = (
+                (partido_tercer_puesto.equipo_local, partido_tercer_puesto.equipo_visitante)
+                if partido_tercer_puesto.penales_local > partido_tercer_puesto.penales_visitante
+                else (partido_tercer_puesto.equipo_visitante, partido_tercer_puesto.equipo_local)
+            )
 
     from django.utils import timezone
     context = {
@@ -1238,7 +1418,11 @@ def reporte_torneo(request, torneo_id):
         'partidos_cuartos':   torneo.partidos.filter(fase='cuartos').select_related('equipo_local', 'equipo_visitante'),
         'partidos_semifinal': torneo.partidos.filter(fase='semifinal').select_related('equipo_local', 'equipo_visitante'),
         'partidos_final':     torneo.partidos.filter(fase='final').select_related('equipo_local', 'equipo_visitante'),
+        'partidos_tercer_puesto': torneo.partidos.filter(fase='tercer_puesto').select_related('equipo_local', 'equipo_visitante'),
+        'clasificados_reclasificacion': _obtener_clasificados_reclasificacion(list(grupos)),
         'campeon':            campeon,
+        'tercer_puesto':      tercer_puesto,
+        'cuarto_puesto':      cuarto_puesto,
         'tipo_marcador':      torneo.disciplina.tipo_marcador if torneo.disciplina else 'goles',
         'ahora':              timezone.now(),
     }
@@ -1273,6 +1457,14 @@ def editar_equipo(request, equipo_id):
 
         if not nombre_eq or len(nombre_eq) < 2 or len(nombre_eq) > 100 or not re.fullmatch(r'[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ]+(?:[ -][A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ]+)*', nombre_eq):
             return JsonResponse({'status': 'error', 'error': 'El nombre del equipo solo puede contener letras, números, espacios y guiones (2 a 100 caracteres).', 'errors': {'nombre_equipo': 'Formato o longitud inválida.'}}, status=400)
+
+        nombre_eq = normalizar_espacios(nombre_eq)
+        if existe_nombre_duplicado(
+            equipo.torneo.equipos.all(), 'nombre_equipo', nombre_eq,
+            excluir_pk=equipo.pk,
+        ):
+            msg = 'Ya hay otro equipo con ese nombre en este torneo.'
+            return JsonResponse({'status': 'error', 'error': msg, 'errors': {'nombre_equipo': msg}}, status=400)
 
         try:
             capitan_eq = validar_letras(normalizar_espacios(capitan_eq))

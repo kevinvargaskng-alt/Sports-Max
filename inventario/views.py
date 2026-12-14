@@ -3,14 +3,14 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.http import JsonResponse
-from django.db.models import Sum
+from django.db.models import Sum, Q
 from django.utils import timezone
 from .models import ElementoDeportivo, Prestamo, Devolucion, Sancion
 from datetime import datetime, date, timedelta
 from usuarios.models import Usuario, Notificacion
 from django.core.exceptions import ValidationError
 from core.security.file_upload import validate_uploaded_file
-from core.validators import validador_nombre_con_numeros
+from core.validators import existe_nombre_duplicado, normalizar_espacios, validador_nombre_con_numeros
 
 
 def _validar_fecha_adquisicion(fecha_str):
@@ -37,16 +37,80 @@ def _validar_fecha_adquisicion(fecha_str):
         return None, "Formato de fecha de adquisición inválido. Use el formato AAAA-MM-DD."
 
 
+def _elemento_nombre_duplicado(nombre, excluir_pk=None):
+    return existe_nombre_duplicado(
+        ElementoDeportivo.objects.all(), 'tipo_maquina', nombre,
+        excluir_pk=excluir_pk,
+    )
+
+
 # ─────────────────────────────────────────────────────────────
 # INVENTARIO
 # ─────────────────────────────────────────────────────────────
 
 @login_required
 def inventario_list(request):
-    if request.user.is_staff:
-        elementos = ElementoDeportivo.objects.all().order_by('tipo_maquina')
+    # Parámetros de búsqueda y filtros
+    q = request.GET.get('q', '').strip()
+    categoria = request.GET.get('categoria', '').strip()
+    estado = request.GET.get('estado', '').strip()
+    disponibilidad = request.GET.get('disponibilidad', '').strip()
+    orden = request.GET.get('orden', 'nombre_asc').strip()
+
+    base_elementos = ElementoDeportivo.objects.all() if request.user.is_staff else ElementoDeportivo.objects.filter(habilitado=True)
+    total_elementos = base_elementos.count()
+    elementos = base_elementos
+
+    if q:
+        elementos = elementos.filter(
+            Q(tipo_maquina__icontains=q) |
+            Q(descripcion__icontains=q) |
+            Q(ubicacion__icontains=q) |
+            Q(usuario_responsable__first_name__icontains=q) |
+            Q(usuario_responsable__last_name__icontains=q)
+        )
+
+    if categoria:
+        elementos = elementos.filter(categoria__iexact=categoria)
+
+    if estado:
+        if estado == 'bueno':
+            elementos = elementos.filter(estado_general__icontains='Buen')
+        elif estado == 'regular':
+            elementos = elementos.filter(estado_general__icontains='Regular')
+        elif estado == 'mantenimiento':
+            elementos = elementos.filter(
+                Q(estado_general__icontains='Mantenimiento') | Q(estado_general__icontains='Dañado')
+            )
+
+    if disponibilidad:
+        if disponibilidad == 'disponible':
+            elementos = elementos.filter(cantidad_total__gt=0)
+        elif disponibilidad == 'agotado':
+            elementos = elementos.filter(cantidad_total__lte=0)
+        elif disponibilidad == 'habilitado' and request.user.is_staff:
+            elementos = elementos.filter(habilitado=True)
+        elif disponibilidad == 'inhabilitado' and request.user.is_staff:
+            elementos = elementos.filter(habilitado=False)
+
+    if orden == 'nombre_desc':
+        elementos = elementos.order_by('-tipo_maquina')
+    elif orden == 'stock_desc':
+        elementos = elementos.order_by('-cantidad_total', 'tipo_maquina')
+    elif orden == 'stock_asc':
+        elementos = elementos.order_by('cantidad_total', 'tipo_maquina')
+    elif orden == 'recientes':
+        elementos = elementos.order_by('-id')
     else:
-        elementos = ElementoDeportivo.objects.filter(habilitado=True).order_by('tipo_maquina')
+        elementos = elementos.order_by('tipo_maquina')
+
+    filtros = {
+        'q': q,
+        'categoria': categoria,
+        'estado': estado,
+        'disponibilidad': disponibilidad,
+        'orden': orden,
+    }
 
     usuarios_staff = Usuario.objects.filter(
         is_staff=True, is_active=True).order_by('first_name')
@@ -78,7 +142,7 @@ def inventario_list(request):
                 messages.error(request, msg)
                 return redirect('inventario')
 
-            nombre_elemento = request.POST.get('nombre_elemento', '').strip()
+            nombre_elemento = normalizar_espacios(request.POST.get('nombre_elemento', ''))
             if not nombre_elemento or len(nombre_elemento) < 2 or len(nombre_elemento) > 100:
                 msg = "El nombre del elemento es obligatorio y debe tener entre 2 y 100 caracteres."
                 if is_ajax:
@@ -94,6 +158,13 @@ def inventario_list(request):
                 messages.error(request, msg)
                 return redirect('inventario')
 
+            if _elemento_nombre_duplicado(nombre_elemento):
+                msg = "Ya existe un elemento con ese nombre. Revisa el inventario antes de crear otro."
+                if is_ajax:
+                    return JsonResponse({'status': 'error', 'message': msg, 'errors': {'nombre_elemento': msg}}, status=400)
+                messages.error(request, msg)
+                return redirect('inventario')
+
             cantidad_raw = request.POST.get('cantidad_total')
             try:
                 cantidad_total = int(cantidad_raw)
@@ -104,8 +175,8 @@ def inventario_list(request):
                 messages.error(request, msg)
                 return redirect('inventario')
 
-            if cantidad_total < 1 or cantidad_total > 9999:
-                msg = "La cantidad debe ser como mínimo 1 y no superar 9999 unidades."
+            if cantidad_total < 1 or cantidad_total > 50:
+                msg = "La cantidad para un elemento nuevo debe estar entre 1 y 50 unidades."
                 if is_ajax:
                     return JsonResponse({'status': 'error', 'message': msg, 'errors': {'cantidad_total': msg}}, status=400)
                 messages.error(request, msg)
@@ -184,7 +255,7 @@ def inventario_list(request):
             if codigo:
                 elemento = get_object_or_404(ElementoDeportivo, id=codigo)
 
-                nombre_elemento = request.POST.get('nombre_elemento', '').strip()
+                nombre_elemento = normalizar_espacios(request.POST.get('nombre_elemento', ''))
                 if not nombre_elemento or len(nombre_elemento) < 2 or len(nombre_elemento) > 100:
                     msg = "El nombre del elemento es obligatorio y debe tener entre 2 y 100 caracteres."
                     if is_ajax:
@@ -195,6 +266,13 @@ def inventario_list(request):
                     validador_nombre_con_numeros(nombre_elemento)
                 except ValidationError:
                     msg = "El nombre del elemento solo puede contener letras, números, espacios y guiones."
+                    if is_ajax:
+                        return JsonResponse({'status': 'error', 'message': msg, 'errors': {'nombre_elemento': msg}}, status=400)
+                    messages.error(request, msg)
+                    return redirect('inventario')
+
+                if _elemento_nombre_duplicado(nombre_elemento, excluir_pk=elemento.pk):
+                    msg = "Ya existe otro elemento con ese nombre. Usa un nombre diferente."
                     if is_ajax:
                         return JsonResponse({'status': 'error', 'message': msg, 'errors': {'nombre_elemento': msg}}, status=400)
                     messages.error(request, msg)
@@ -397,9 +475,11 @@ def inventario_list(request):
 
     context = {
         'elementos': elementos,
+        'total_elementos': total_elementos,
         'prestamos': prestamos,
         'sanciones': sanciones,
         'usuarios_staff': usuarios_staff,
+        'filtros': filtros,
     }
     return render(request, 'inventario/inventario.html', context)
 
@@ -806,7 +886,7 @@ def editar_elemento(request, id):
             except ValidationError as e:
                 messages.error(request, f"Error en la imagen: {e.message}")
                 return redirect('inventario')
-        tipo_maquina = request.POST.get('tipo_maquina', '').strip()
+        tipo_maquina = normalizar_espacios(request.POST.get('tipo_maquina', ''))
         if not tipo_maquina or len(tipo_maquina) < 2 or len(tipo_maquina) > 100:
             messages.error(request, "El nombre del elemento es obligatorio y debe tener entre 2 y 100 caracteres.")
             return redirect('inventario')
@@ -814,6 +894,10 @@ def editar_elemento(request, id):
             validador_nombre_con_numeros(tipo_maquina)
         except ValidationError:
             messages.error(request, "El nombre del elemento solo puede contener letras, números, espacios y guiones.")
+            return redirect('inventario')
+
+        if _elemento_nombre_duplicado(tipo_maquina, excluir_pk=elemento.pk):
+            messages.error(request, "Ya existe otro elemento con ese nombre. Usa un nombre diferente.")
             return redirect('inventario')
 
         cantidad_raw = request.POST.get('cantidad_total')

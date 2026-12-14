@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Programas de Formación | Mi Perfil{% endblock %}
+
+{% block extra_css %}
+<style>
+  .programas-wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+  .programas-card { background: #111827; color: #F8FAFC; border: 1px solid #334155; border-radius: 18px; padding: 1.5rem; }
+  .programas-card h1, .programas-card h2 { color: inherit; }
+  .programa-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 0; border-bottom:1px solid #334155; flex-wrap:wrap; }
+  .programa-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+  .programa-edit-form { display:flex; gap:.4rem; width:100%; margin-top:.65rem; }
+  .programa-row:last-child { border-bottom:0; }
+  .programas-card .form-control, .programas-card .form-select { background:#0F172A; color:#F8FAFC; border-color:#475569; }
+  .programas-card .form-control::placeholder { color:#94A3B8; }
+  html[data-theme="light"] .programas-card, body.light-theme .programas-card, html.acc-claro .programas-card {
+    background:#FFFFFF; color:#0F172A; border-color:#CBD5E1; box-shadow:0 8px 28px rgba(15,23,42,.08);
+  }
+  html[data-theme="light"] .programa-row, body.light-theme .programa-row, html.acc-claro .programa-row { border-color:#E2E8F0; }
+  html[data-theme="light"] .programas-card .form-control, body.light-theme .programas-card .form-control, html.acc-claro .programas-card .form-control,
+  html[data-theme="light"] .programas-card .form-select, body.light-theme .programas-card .form-select, html.acc-claro .programas-card .form-select {
+    background:#FFFFFF; color:#0F172A; border-color:#94A3B8;
+  }
+  @media (max-width:575px) {
+    .programas-wrap { padding:1rem .75rem; }
+    .programas-card { padding:1rem; }
+    .programa-row { align-items:flex-start; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="programas-wrap">
+  <a class="btn btn-outline-secondary btn-sm mb-3" href="{% url 'perfil' %}"><i class="fas fa-arrow-left me-1"></i>Volver al perfil</a>
+  {% if messages %}
+    {% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>{% endfor %}
+  {% endif %}
+  <section class="programas-card mb-4">
+    <h1 class="h3 fw-bold"><i class="fas fa-graduation-cap text-success me-2"></i>Programas de Formación</h1>
+    <p class="mb-0">Consulta los programas disponibles y agrega nuevos. Los programas activos aparecerán en el formulario de registro.</p>
+  </section>
+  <section class="programas-card mb-4">
+    <h2 class="h5 fw-bold mb-3">Agregar un programa</h2>
+    <form method="post" class="row g-2 align-items-end">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create">
+      <div class="col-12 col-md-9">
+        <label class="form-label fw-semibold" for="nombre-programa">Nombre del programa</label>
+        <input class="form-control" id="nombre-programa" name="nombre" maxlength="180" required placeholder="Ej. Tecnología en...">
+      </div>
+      <div class="col-12 col-md-3 d-grid">
+        <button class="btn btn-success fw-bold" type="submit"><i class="fas fa-plus me-1"></i>Guardar programa</button>
+      </div>
+    </form>
+  </section>
+  <section class="programas-card">
+    <h2 class="h5 fw-bold mb-2">Programas registrados <span class="badge bg-success">{{ total_programas }}</span></h2>
+    <form method="get" class="d-flex flex-column flex-sm-row align-items-sm-end gap-2 mb-3">
+      <div>
+        <label class="form-label fw-semibold mb-1" for="filtro-estado">Filtrar programas</label>
+        <select class="form-select" id="filtro-estado" name="estado">
+          <option value="todos" {% if filtro_estado == 'todos' %}selected{% endif %}>Todos</option>
+          <option value="activos" {% if filtro_estado == 'activos' %}selected{% endif %}>Activos</option>
+          <option value="inactivos" {% if filtro_estado == 'inactivos' %}selected{% endif %}>Inactivos</option>
+        </select>
+      </div>
+      <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-filter me-1"></i>Filtrar</button>
+    </form>
+    {% for programa in programas %}
+      <div class="programa-row">
+        <div><strong>{{ programa.nombre }}</strong> <span class="badge {% if programa.activo %}bg-success{% else %}bg-secondary{% endif %}">{% if programa.activo %}Activo{% else %}Inactivo{% endif %}</span></div>
+        <div class="programa-actions">
+          <button class="btn btn-sm btn-outline-primary" type="button" onclick="alternarEdicionPrograma('{{ programa.pk }}')" aria-expanded="false" aria-controls="editar-programa-{{ programa.pk }}"><i class="fas fa-pen me-1"></i>Editar</button>
+          <form method="post">
+            {% csrf_token %}<input type="hidden" name="programa_id" value="{{ programa.pk }}"><input type="hidden" name="action" value="toggle">
+            <button class="btn btn-sm {% if programa.activo %}btn-outline-warning{% else %}btn-outline-success{% endif %}" type="submit">{% if programa.activo %}<i class="fas fa-eye-slash me-1"></i>Inactivar{% else %}<i class="fas fa-check me-1"></i>Activar{% endif %}</button>
+          </form>
+          <form method="post" onsubmit="return confirm('¿Eliminar definitivamente el programa {{ programa.nombre|escapejs }}? Si tiene aprendices asignados, el sistema lo conservará.');">
+            {% csrf_token %}<input type="hidden" name="programa_id" value="{{ programa.pk }}"><input type="hidden" name="action" value="delete">
+            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fas fa-trash me-1"></i>Eliminar</button>
+          </form>
+        </div>
+        <form method="post" id="editar-programa-{{ programa.pk }}" class="programa-edit-form d-none">
+          {% csrf_token %}<input type="hidden" name="programa_id" value="{{ programa.pk }}"><input type="hidden" name="action" value="update">
+          <label class="visually-hidden" for="nombre-programa-{{ programa.pk }}">Editar {{ programa.nombre }}</label>
+          <input class="form-control form-control-sm" id="nombre-programa-{{ programa.pk }}" name="nombre" value="{{ programa.nombre }}" maxlength="180" required>
+          <button class="btn btn-sm btn-success" type="submit">Guardar</button>
+        </form>
+      </div>
+    {% empty %}
+      <p class="mb-0">Aún no hay programas registrados.</p>
+    {% endfor %}
+  </section>
+</div>
+<script>
+function alternarEdicionPrograma(id) {
+  const form = document.getElementById(`editar-programa-${id}`);
+  if (!form) return;
+  const hidden = form.classList.toggle('d-none');
+  const button = document.querySelector(`[aria-controls="editar-programa-${id}"]`);
+  if (button) button.setAttribute('aria-expanded', String(!hidden));
+  if (!hidden) form.querySelector('input[name="nombre"]')?.focus();
+}
+</script>
+{% endblock %}

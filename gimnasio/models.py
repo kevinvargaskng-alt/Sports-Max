@@ -4,7 +4,7 @@ from usuarios.models import Usuario
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.exceptions import ValidationError
-from core.validators import validador_nombre_con_numeros
+from core.validators import existe_nombre_duplicado, validador_nombre_con_numeros
 
 
 
@@ -180,6 +180,14 @@ class Maquina(models.Model):
     def __str__(self):
         return self.nombre
 
+    def clean(self):
+        super().clean()
+        if self.nombre and existe_nombre_duplicado(
+            type(self).objects.all(), 'nombre', self.nombre,
+            excluir_pk=self.pk,
+        ):
+            raise ValidationError({'nombre': 'Ya existe una máquina con este nombre.'})
+
     @property
     def imagen_url(self):
         return _resolver_imagen_maquina(self.imagen, self.nombre, self.categoria)
@@ -215,6 +223,14 @@ class Machine(models.Model):
 
     def __str__(self):
         return f"{self.nombre} ({self.tipo})"
+
+    def clean(self):
+        super().clean()
+        if self.nombre and existe_nombre_duplicado(
+            type(self).objects.all(), 'nombre', self.nombre,
+            excluir_pk=self.pk,
+        ):
+            raise ValidationError({'nombre': 'Ya existe una máquina con este nombre.'})
 
     @property
     def badge_icon(self):

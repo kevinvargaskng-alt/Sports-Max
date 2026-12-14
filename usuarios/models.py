@@ -76,7 +76,7 @@ class Usuario(AbstractUser):
         validators=[validador_ficha_7]
     )
     programa_formacion = models.CharField(
-        max_length=25, choices=PROGRAMA_CHOICES, blank=True, null=True)
+        max_length=25, blank=True, null=True)
     rol = models.CharField(max_length=20, default='aprendiz')
     estado = models.CharField(
         max_length=20, choices=ESTADO_CHOICES, default='activo')
@@ -88,6 +88,15 @@ class Usuario(AbstractUser):
     # ── Seguridad: bloqueo por intentos fallidos ──────────────
     intentos_fallidos = models.IntegerField(default=0)
     bloqueado_hasta = models.DateTimeField(null=True, blank=True)
+
+    def get_programa_formacion_display(self):
+        codigo = self.programa_formacion
+        if not codigo:
+            return ""
+        programa = ProgramaFormacion.objects.filter(codigo=codigo).first()
+        if programa:
+            return programa.nombre
+        return dict(self.PROGRAMA_CHOICES).get(codigo, codigo)
 
     def clean(self):
         self.first_name = normalizar_espacios(self.first_name)
@@ -116,6 +125,21 @@ class Usuario(AbstractUser):
             else:
                 ini = "US"
         return ini
+
+
+class ProgramaFormacion(models.Model):
+    codigo = models.SlugField(max_length=25, unique=True)
+    nombre = models.CharField(max_length=180, unique=True)
+    activo = models.BooleanField(default=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["nombre"]
+        verbose_name = "Programa de formación"
+        verbose_name_plural = "Programas de formación"
+
+    def __str__(self):
+        return self.nombre
 
 
 class Sugerencia(models.Model):

@@ -102,7 +102,7 @@
   width: 100%;
   height: 215px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  background: #F8FAFC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,8 @@
 .machine-card-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -141,7 +142,7 @@
 }
 
 .machine-card-grid:hover .machine-card-img-wrap img {
-  transform: scale(1.06);
+  transform: scale(1.01);
 }
 
 /* Overlay inferior sutil de la imagen */
@@ -332,11 +333,87 @@ html.acc-claro .machine-card-body p,
 body.light-theme .machine-card-body p {
   color: #334155 !important;
 }
+
+/* Tema oscuro azul para el catálogo de máquinas */
+html[data-theme="dark"] .machine-catalog-page .inventory-header,
+html.acc-azul-noche .machine-catalog-page .inventory-header {
+  background:linear-gradient(120deg,#10233f 0%,#101b31 58%,#0b1220 100%) !important;
+  border-color:rgba(56,189,248,.4) !important;
+  box-shadow:0 16px 36px rgba(2,8,23,.42), inset 0 1px rgba(125,211,252,.06) !important;
+}
+html[data-theme="dark"] .machine-catalog-page .inventory-header h1 i,
+html.acc-azul-noche .machine-catalog-page .inventory-header h1 i { color:#38bdf8 !important; }
+html[data-theme="dark"] .machine-catalog-page .inventory-module-pill,
+html.acc-azul-noche .machine-catalog-page .inventory-module-pill {
+  background:rgba(2,132,199,.18) !important;
+  border-color:rgba(56,189,248,.48) !important;
+  color:#7dd3fc !important;
+}
+html[data-theme="dark"] .machine-catalog-page .inventory-back-btn,
+html.acc-azul-noche .machine-catalog-page .inventory-back-btn {
+  background:rgba(30,64,110,.3) !important;
+  border-color:rgba(125,211,252,.38) !important;
+  color:#e0f2fe !important;
+}
+html[data-theme="dark"] .machine-catalog-page .inventory-back-btn:hover,
+html.acc-azul-noche .machine-catalog-page .inventory-back-btn:hover {
+  background:#075985 !important;
+  border-color:#38bdf8 !important;
+}
+html[data-theme="dark"] .machine-catalog-page .inventory-add-btn,
+html.acc-azul-noche .machine-catalog-page .inventory-add-btn {
+  background:linear-gradient(135deg,#1683e8,#1d4ed8) !important;
+  border-color:#38bdf8 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .machine-catalog-page .machine-toolbar,
+html.acc-azul-noche .machine-catalog-page .machine-toolbar {
+  background:#111c2e !important;
+  border-color:rgba(125,211,252,.28) !important;
+}
+html[data-theme="dark"] .machine-catalog-page .btn-sena-machine,
+html.acc-azul-noche .machine-catalog-page .btn-sena-machine {
+  background:linear-gradient(135deg,#1683e8,#1d4ed8) !important;
+  border-color:#38bdf8 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .machine-catalog-page .btn-sena-machine:hover,
+html.acc-azul-noche .machine-catalog-page .btn-sena-machine:hover {
+  background:linear-gradient(135deg,#0369a1,#1e40af) !important;
+  border-color:#7dd3fc !important;
+}
+html[data-theme="dark"] .machine-catalog-page .machine-toolbar .btn-danger,
+html[data-theme="dark"] .machine-catalog-page .machine-toolbar .btn-warning,
+html.acc-azul-noche .machine-catalog-page .machine-toolbar .btn-danger,
+html.acc-azul-noche .machine-catalog-page .machine-toolbar .btn-warning {
+  background:#0369a1 !important;
+  border-color:#38bdf8 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .machine-catalog-page .view-toggle-btn.active,
+html[data-theme="dark"] .machine-catalog-page .view-toggle-btn:hover,
+html.acc-azul-noche .machine-catalog-page .view-toggle-btn.active,
+html.acc-azul-noche .machine-catalog-page .view-toggle-btn:hover {
+  background:#0369a1 !important;
+  border-color:#38bdf8 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .machine-catalog-page .machine-card-grid:hover,
+html.acc-azul-noche .machine-catalog-page .machine-card-grid:hover {
+  border-color:#38bdf8;
+  box-shadow:0 16px 36px rgba(2,132,199,.22);
+}
+html[data-theme="dark"] .machine-catalog-page .machine-img-fallback,
+html.acc-azul-noche .machine-catalog-page .machine-img-fallback {
+  background:linear-gradient(135deg,#0c4a6e 0%,#1e293b 100%);
+}
+html[data-theme="dark"] .machine-catalog-page .machine-img-fallback i,
+html.acc-azul-noche .machine-catalog-page .machine-img-fallback i { color:#7dd3fc; }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="container py-4">
+<div class="container py-4 machine-catalog-page">
 
   <!-- CABECERA -->
   <div class="inventory-header d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -360,7 +437,7 @@ body.light-theme .machine-card-body p {
     <!-- Acciones y Contadores -->
     <div class="d-flex flex-wrap align-items-center gap-3">
       {% if user.is_staff or user.is_superuser %}
-      <button type="button" class="btn btn-light text-success px-4 py-2 fw-bold rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#modalCrearMachine">
+      <button type="button" class="btn btn-light text-success inventory-add-btn px-4 py-2 fw-bold rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#modalCrearMachine">
         <i class="fas fa-plus-circle me-1"></i> Nueva Máquina
       </button>
       {% endif %}
@@ -383,7 +460,7 @@ body.light-theme .machine-card-body p {
   </div>
 
   <!-- BARRA DE BÚSQUEDA, FILTROS Y ALTERNADOR DE VISTA -->
-  <div class="card bg-dark text-white border-secondary shadow-sm rounded-4 p-3 mb-4">
+  <div class="card bg-dark text-white border-secondary shadow-sm rounded-4 p-3 mb-4 machine-toolbar">
     <div class="row g-3 align-items-center">
       <!-- Buscador -->
       <div class="col-md-5">
@@ -575,7 +652,7 @@ body.light-theme .machine-card-body p {
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body text-center py-4">
-          <img src="{{ m.imagen_url }}" alt="{{ m.nombre }}" class="img-fluid rounded-3 mb-3 border border-secondary shadow" style="max-height: 240px; width: 100%; object-fit: cover;"
+          <img src="{{ m.imagen_url }}" alt="{{ m.nombre }}" class="img-fluid rounded-3 mb-3 border border-secondary shadow" style="max-height: 300px; width: 100%; object-fit: contain; object-position: center; background: #F8FAFC;"
                onerror="this.onerror=null; this.src='{% static 'img/maquinas/multifuerza.jpg' %}';">
           <div class="mb-3">
             <span class="badge-sticker bg-{{ m.badge_color }} me-2">

@@ -140,13 +140,15 @@
         color: #FFFFFF !important;
     }
     .card-footer-sena {
-        background: rgba(255, 255, 255, 0.02);
-        border-color: rgba(255, 255, 255, 0.08) !important;
+        background: #0F172A !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        text-align: center !important;
     }
     .card-footer-text {
-        color: rgba(255, 255, 255, 0.45);
-        font-weight: 500;
+        color: #94A3B8 !important;
+        font-weight: 600;
         letter-spacing: 0.3px;
+        text-align: center !important;
     }
     html[data-theme="light"] .sport-card,
     html.acc-claro .sport-card,
@@ -157,14 +159,16 @@
     html[data-theme="light"] .card-footer-sena,
     html.acc-claro .card-footer-sena,
     body.light-theme .card-footer-sena {
-        background: #007832 !important;
-        border-top: 1px solid #006329 !important;
+        background: #F8FAFC !important;
+        border-top: 1px solid #E2E8F0 !important;
+        text-align: center !important;
     }
     html[data-theme="light"] .card-footer-text,
     html.acc-claro .card-footer-text,
     body.light-theme .card-footer-text {
-        color: #FFFFFF !important;
-        font-weight: 600;
+        color: #334155 !important;
+        font-weight: 600 !important;
+        text-align: center !important;
     }
 
     /* ── RESPONSIVIDAD MÓVIL ── */
@@ -217,6 +221,9 @@
                 <span class="stat-pill"><i class="fas fa-users me-1"></i>{{ total_usuarios }} usuarios</span>
                 <span class="stat-pill gest-u-2"><i class="fas fa-check-circle me-1"></i>{{ total_activos }} activos</span>
                 <span class="stat-pill gest-u-3"><i class="fas fa-ban me-1"></i>{{ total_bloqueados }} bloqueados</span>
+                <a href="{% url 'auditoria_sistema' %}" class="btn btn-outline-primary btn-sm fw-bold px-3 rounded-pill">
+                    <i class="fas fa-clipboard-list me-1"></i> Auditoría
+                </a>
                 <a href="?{{ request.GET.urlencode }}&export=csv" class="btn btn-success btn-sm fw-bold px-3 rounded-pill">
                     <i class="fas fa-file-excel me-1"></i> Exportar Excel (CSV)
                 </a>
@@ -470,8 +477,8 @@
             {% endif %}
 
             <!-- PIE -->
-            <div class="card-footer-sena px-4 py-3 border-top d-flex justify-content-center align-items-center text-center">
-                <span class="card-footer-text small">Sistema Deportivo SENA Centro Minero</span>
+            <div class="card-footer-sena px-4 py-3 border-top w-100 d-flex justify-content-center align-items-center text-center">
+                <span class="card-footer-text small text-center mx-auto">Sistema Deportivo SENA Centro Minero</span>
             </div>
         </div>
 

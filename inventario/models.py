@@ -2,7 +2,8 @@ import uuid
 from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
-from core.validators import validador_nombre_con_numeros
+from django.core.exceptions import ValidationError
+from core.validators import existe_nombre_duplicado, validador_nombre_con_numeros
 
 # Punto 1: ElementoDeportivo
 
@@ -38,6 +39,16 @@ class ElementoDeportivo(models.Model):
         blank=True,
         verbose_name="Usuario Responsable"
     )
+
+    def clean(self):
+        super().clean()
+        if self.tipo_maquina and existe_nombre_duplicado(
+            type(self).objects.all(), 'tipo_maquina', self.tipo_maquina,
+            excluir_pk=self.pk,
+        ):
+            raise ValidationError({
+                'tipo_maquina': 'Ya existe un elemento con este nombre. Elige uno diferente.'
+            })
 
     def __str__(self):
         return f"{self.tipo_maquina} - {self.estado_general}"

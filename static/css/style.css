@@ -691,20 +691,82 @@ body::before {
     transition: var(--transition);
 }
 
-.btn-outline-info {
+.btn-outline-info,
+.btn-outline-primary {
     color: var(--info) !important;
     border-color: var(--info) !important;
 }
 
+.btn-outline-success {
+    color: var(--sena-green, #39a900) !important;
+    border-color: var(--sena-green, #39a900) !important;
+}
+
+.btn-outline-warning {
+    color: var(--warning, #ffc107) !important;
+    border-color: var(--warning, #ffc107) !important;
+}
+
 .btn-outline-danger {
-    color: var(--danger) !important;
-    border-color: var(--danger) !important;
+    color: var(--danger, #dc3545) !important;
+    border-color: var(--danger, #dc3545) !important;
+}
+
+.btn-outline-secondary {
+    color: #94a3b8 !important;
+    border-color: #64748b !important;
 }
 
 .btn-outline-info:hover,
+.btn-outline-primary:hover {
+    background-color: var(--info) !important;
+    border-color: var(--info) !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--sena-green, #39a900) !important;
+    border-color: var(--sena-green, #39a900) !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--warning, #ffc107) !important;
+    border-color: var(--warning, #ffc107) !important;
+    color: #0f172a !important;
+    transform: scale(1.05);
+}
+
 .btn-outline-danger:hover {
-    color: white !important;
-    transform: scale(1.1);
+    background-color: var(--danger, #dc3545) !important;
+    border-color: var(--danger, #dc3545) !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.btn-outline-secondary:hover {
+    background-color: #64748b !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+/* Botones de acción en tablas unificados */
+.action-btn {
+    border-radius: 8px !important;
+    font-size: 0.8rem !important;
+    padding: 5px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    transition: all 0.25s ease !important;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px) scale(1.04) !important;
 }
 
 .btn-expand {

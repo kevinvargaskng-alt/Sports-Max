@@ -74,6 +74,149 @@ body {
   border-collapse: collapse;
 }
 
+/* El listado de torneos mantiene sus acciones en una sola fila. */
+.tabla-torneos-listado {
+  width: 100%;
+  min-width: 1325px;
+  table-layout: fixed;
+}
+
+/* Listado general de torneos: algo más compacto en pantallas amplias. */
+.torneos-listado-card {
+  width: min(100%, 1640px);
+  margin-inline: auto;
+}
+
+.torneos-listado-card .table-responsive {
+  width: 100%;
+}
+
+.torneos-listado-card .tabla-torneos-listado {
+  width: 100%;
+}
+
+.torneos-listado-card .tabla-torneos-listado.table-torneos thead th {
+  padding: 8px 12px;
+}
+
+.torneos-listado-card .tabla-torneos-listado.table-torneos tbody td {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.torneos-listado-card .tabla-torneos-listado .badge-disc {
+  width: 108px;
+  height: 40px;
+  font-size: .66rem;
+}
+
+.torneos-listado-card .torneos-acciones .btn-accion {
+  padding: 7px 10px;
+  font-size: .78rem;
+}
+
+.tabla-torneos-listado .col-torneo-listado { width: 185px; }
+.tabla-torneos-listado .col-disciplina-listado { width: 140px; }
+.tabla-torneos-listado .col-lugar-listado { width: 140px; }
+.tabla-torneos-listado .col-fecha-listado { width: 120px; }
+.tabla-torneos-listado .col-estado-listado { width: 95px; }
+.tabla-torneos-listado .col-equipos-listado { width: 88px; }
+.tabla-torneos-listado .col-acciones-listado { width: 570px; }
+
+.tabla-torneos-listado th.col-disciplina-torneo,
+.tabla-torneos-listado td.col-disciplina-torneo {
+  text-align: center;
+}
+
+#tablaEquiposInscritos th.col-torneo-disciplina-eq {
+  width: 300px;
+  min-width: 300px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#tablaEquiposInscritos td.col-torneo-disciplina-eq {
+  width: 300px;
+  min-width: 300px;
+  text-align: center;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+#tablaEquiposInscritos td.col-torneo-disciplina-eq .badge-disc {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-inline: auto;
+  width: 88px;
+  height: 32px;
+  padding: 2px 7px;
+  font-size: .65rem;
+}
+
+@media (min-width: 769px) {
+  #contenedorVistaTabla {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  #tablaEquiposInscritos {
+    width: 1440px;
+    min-width: 1440px;
+    table-layout: fixed;
+  }
+
+  #tablaEquiposInscritos th:nth-child(1),
+  #tablaEquiposInscritos td:nth-child(1) { width: 190px; }
+  #tablaEquiposInscritos th:nth-child(2),
+  #tablaEquiposInscritos td:nth-child(2) { width: 185px; }
+  #tablaEquiposInscritos th:nth-child(3),
+  #tablaEquiposInscritos td:nth-child(3) { width: 190px; }
+  #tablaEquiposInscritos th:nth-child(4),
+  #tablaEquiposInscritos td:nth-child(4) { width: 245px; }
+  #tablaEquiposInscritos th:nth-child(5),
+  #tablaEquiposInscritos td:nth-child(5) { width: 145px; }
+  #tablaEquiposInscritos th:nth-child(6),
+  #tablaEquiposInscritos td:nth-child(6) { width: 165px; }
+  #tablaEquiposInscritos th:nth-child(7),
+  #tablaEquiposInscritos td:nth-child(7) { width: 140px; }
+  #tablaEquiposInscritos th:nth-child(8),
+  #tablaEquiposInscritos td:nth-child(8) { width: 180px; }
+
+  #tablaEquiposInscritos th.col-torneo-disciplina-eq,
+  #tablaEquiposInscritos td.col-torneo-disciplina-eq {
+    width: 245px;
+    min-width: 0;
+  }
+}
+
+.tabla-torneos-listado.table-torneos thead th,
+.tabla-torneos-listado.table-torneos tbody td {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.tabla-torneos-listado th.col-acciones-torneo,
+.tabla-torneos-listado td.col-acciones-torneo {
+  min-width: 570px;
+  white-space: nowrap;
+  text-align: center !important;
+}
+
+.torneos-acciones {
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+}
+
+.torneos-acciones .btn-accion {
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 5px 8px;
+  font-size: .72rem;
+}
+
 .table-torneos thead th {
   background: #0d1117;
   color: var(--muted);
@@ -105,9 +248,23 @@ body {
   white-space: nowrap !important;
 }
 
+.tabla-torneos-listado.table-torneos th.col-equipos,
+.tabla-torneos-listado.table-torneos td.col-equipos {
+  min-width: 88px;
+  width: 88px;
+  text-align: center !important;
+}
+
 .badge-disc {
-  display: inline-block;
-  padding: 3px 10px;
+  display: inline-flex;
+  width: 116px;
+  height: 46px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  padding: 3px 8px;
   border-radius: 20px;
   font-size: .7rem;
   font-weight: 700;
@@ -731,6 +888,24 @@ body {
 }
 
 @media (max-width: 768px) {
+  .tabla-torneos-listado {
+    min-width: 100%;
+    table-layout: auto;
+  }
+
+  .tabla-torneos-listado col { width: auto !important; }
+
+  .tabla-torneos-listado td.col-acciones-torneo {
+    min-width: 0;
+  }
+
+  .tabla-torneos-listado .torneos-acciones {
+    justify-content: flex-start !important;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
   .table-torneos thead {
     display: none;
   }
@@ -760,7 +935,7 @@ body {
 
 /* ── Extracted Inline Styles ── */
 .int-u-1 {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 
@@ -969,9 +1144,10 @@ body {
 }
 
 .int-u-47 {
-  background: linear-gradient(135deg, #d29922, #c27b00);
+  background: linear-gradient(135deg, #39A900 0%, #007832 100%);
+  border: 1px solid #007832;
   color: #fff;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .int-u-48 {
@@ -1168,6 +1344,9 @@ body {
 }
 
 .team-badge-group {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   background: rgba(34, 211, 238, 0.15);
   color: #67e8f9;
   border: 1px solid rgba(34, 211, 238, 0.35);
@@ -1180,6 +1359,9 @@ body {
 }
 
 .team-badge-nogroup {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   background: rgba(148, 163, 184, 0.12);
   color: #94a3b8;
   border: 1px solid rgba(148, 163, 184, 0.25);
@@ -1329,10 +1511,10 @@ body {
 }
 
 .view-mode-btn.active {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #007832 0%, #005624 100%);
   color: #ffffff;
-  border-color: #38bdf8;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+  border-color: #005624;
+  box-shadow: 0 4px 14px rgba(0, 88, 36, 0.3);
 }
 
 
@@ -1967,15 +2149,15 @@ html[data-theme="dark"] #modalEquipo .btn-sena-inscribir,
 html[data-theme="dark"] #modalEquipo .int-u-68,
 html:not([data-theme="light"]).acc-azul-noche #modalEquipo .btn-sena-inscribir,
 html:not([data-theme="light"]).acc-azul-noche #modalEquipo .int-u-68 {
-  background:linear-gradient(135deg,#0284c7,#1d4ed8) !important;
-  border-color:#0284c7 !important;
+  background:linear-gradient(135deg,#39A900,#007832) !important;
+  border-color:#007832 !important;
   color:#fff !important;
-  box-shadow:0 4px 16px rgba(2,132,199,.28) !important;
+  box-shadow:0 4px 14px rgba(57,169,0,.3) !important;
 }
 html[data-theme="dark"] #modalEquipo .btn-sena-inscribir:hover,
 html[data-theme="dark"] #modalEquipo .int-u-68:hover,
 html:not([data-theme="light"]).acc-azul-noche #modalEquipo .btn-sena-inscribir:hover,
-html:not([data-theme="light"]).acc-azul-noche #modalEquipo .int-u-68:hover { background:linear-gradient(135deg,#0369a1,#1e40af) !important; }
+html:not([data-theme="light"]).acc-azul-noche #modalEquipo .int-u-68:hover { background:linear-gradient(135deg,#007832,#005C25) !important; }
 html[data-theme="dark"] #modalEquipo .planilla-table-wrap,
 html:not([data-theme="light"]).acc-azul-noche #modalEquipo .planilla-table-wrap { scrollbar-color:#0284c7 #172033; }
 html[data-theme="dark"] #modalEquipo .planilla-table-wrap::-webkit-scrollbar-thumb,
@@ -2055,4 +2237,16 @@ html[data-theme="light"] #modalEquipo .modal-title,
 html.acc-claro #modalEquipo .modal-title,
 body.light-theme #modalEquipo .modal-title {
   color: #0F172A !important;
+}
+
+@media (max-width: 768px) {
+  .torneos-listado-card,
+  .torneos-listado-card .table-responsive {
+    width: 100%;
+  }
+
+  .torneos-listado-card .tabla-torneos-listado {
+    width: 100%;
+    min-width: 100%;
+  }
 }

@@ -2,7 +2,9 @@ import uuid
 from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator, RegexValidator
+from django.core.exceptions import ValidationError
 from core.validators import validador_solo_letras, validador_nombre_con_numeros
+from core.validators import existe_nombre_duplicado
 
 
 # ================================================================
@@ -27,6 +29,16 @@ class Disciplina(models.Model):
 
     def __str__(self):
         return self.nombre_disciplina
+
+    def clean(self):
+        super().clean()
+        if self.nombre_disciplina and existe_nombre_duplicado(
+            type(self).objects.all(), 'nombre_disciplina', self.nombre_disciplina,
+            excluir_pk=self.pk,
+        ):
+            raise ValidationError({
+                'nombre_disciplina': 'Ya existe una disciplina con este nombre.'
+            })
 
 
 # ================================================================
@@ -121,6 +133,21 @@ class EquipoInterfichas(models.Model):
     def __str__(self):
         return f"{self.nombre_equipo} - Ficha: {self.ficha}"
 
+    def clean(self):
+        super().clean()
+        if (
+            self.torneo_id
+            and self.nombre_equipo
+            and existe_nombre_duplicado(
+                type(self).objects.filter(torneo_id=self.torneo_id),
+                'nombre_equipo', self.nombre_equipo,
+                excluir_pk=self.pk,
+            )
+        ):
+            raise ValidationError({
+                'nombre_equipo': 'Este torneo ya tiene un equipo con ese nombre.'
+            })
+
     @property
     def escudo_url(self):
         """Retorna la URL del escudo solo si el archivo existe en almacenamiento."""
@@ -193,6 +220,7 @@ FASE_CHOICES = [
     ('cuartos',   'Cuartos de Final'),
     ('semifinal', 'Semifinal'),
     ('final',     'Final'),
+    ('tercer_puesto', 'Tercer y cuarto puesto'),
 ]
 
 
@@ -221,6 +249,10 @@ class PartidoInterfichas(models.Model):
     # Campo genérico: goles, puntos o sets ganados según disciplina
     goles_local = models.IntegerField(null=True, blank=True)
     goles_visitante = models.IntegerField(null=True, blank=True)
+
+    # Desempate por penales en fases eliminatorias de fútbol/fútsal.
+    penales_local = models.IntegerField(null=True, blank=True)
+    penales_visitante = models.IntegerField(null=True, blank=True)
 
     # Detalle de sets para voleibol / pimpón  [25, 23, 15]
     sets_local = models.JSONField(null=True, blank=True)

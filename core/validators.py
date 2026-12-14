@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from datetime import date, timedelta
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, MinValueValidator, MaxValueValidator
@@ -39,6 +40,27 @@ validador_nombre_con_numeros = RegexValidator(
 def normalizar_espacios(value):
     """Recorta extremos y deja un solo espacio entre palabras."""
     return ' '.join(str(value or '').split())
+
+
+def normalizar_nombre_comparable(value):
+    """Normaliza nombres para detectar duplicados por mayúsculas, tildes y espacios."""
+    value = unicodedata.normalize('NFKD', normalizar_espacios(value).casefold())
+    value = ''.join(char for char in value if not unicodedata.combining(char))
+    return ' '.join(re.sub(r'[^\w]+', ' ', value).split())
+
+
+def existe_nombre_duplicado(queryset, campo, value, excluir_pk=None):
+    """Busca nombres equivalentes, ignorando tildes, mayúsculas y espacios repetidos."""
+    nombre = normalizar_nombre_comparable(value)
+    if not nombre:
+        return False
+    if excluir_pk is not None:
+        queryset = queryset.exclude(pk=excluir_pk)
+    return any(
+        normalizar_nombre_comparable(existing) == nombre
+        for existing in queryset.values_list(campo, flat=True).iterator()
+    )
+
 
 
 def validar_letras(value):

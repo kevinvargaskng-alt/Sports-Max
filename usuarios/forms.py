@@ -1,24 +1,95 @@
 from django import forms
 from django.contrib.auth.forms import PasswordResetForm
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
-from django.contrib.auth import get_user_model
+from django.urls import reverse
+import secrets
 import re
 
 from core.security.validators import validate_email_strict, validate_text_safe
 from core.validators import normalizar_espacios
-from .models import Usuario
+from .models import ProgramaFormacion, Usuario
 
 
 class ValidatingPasswordResetForm(PasswordResetForm):
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        User = get_user_model()
-        if not User.objects.filter(email__iexact=email, is_active=True).exists():
-            raise ValidationError(
-                "El correo electrónico ingresado no se encuentra registrado en el sistema."
+    """Permite cualquier dominio y conserva la respuesta genérica de Django.
+
+    Django envía el enlace solo cuando encuentra una cuenta activa asociada al
+    correo, sin revelar si un correo está registrado.
+    """
+
+    def __init__(self, *args, request=None, local_email_mode=False, **kwargs):
+        self.request = request
+        self.local_email_mode = local_email_mode
+        super().__init__(*args, **kwargs)
+        if self.local_email_mode:
+            self.fields['numero_documento'] = forms.RegexField(
+                regex=r'^\d{7,10}$',
+                label='Número de documento',
+                max_length=10,
+                error_messages={
+                    'required': 'Ingresa tu número de documento.',
+                    'invalid': 'Ingresa un documento válido de 7 a 10 dígitos.',
+                },
             )
-        return email
+            self.fields['authorization_code'] = forms.CharField(
+                label='Código de autorización',
+                max_length=128,
+                strip=True,
+                widget=forms.PasswordInput(attrs={
+                    'autocomplete': 'one-time-code',
+                    'placeholder': 'Solicítalo al administrador',
+                }),
+                error_messages={'required': 'Ingresa el código de autorización.'},
+            )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if self.local_email_mode:
+            expected_code = settings.LOCAL_PASSWORD_RESET_AUTH_CODE
+            provided_code = cleaned_data.get('authorization_code', '')
+            if not expected_code:
+                self.add_error(
+                    'authorization_code',
+                    'La recuperación local no está habilitada. Comunícate con el administrador.',
+                )
+            elif provided_code and not secrets.compare_digest(provided_code, expected_code):
+                self.add_error('authorization_code', 'El código de autorización no es válido.')
+        return cleaned_data
+
+    def get_users(self, email):
+        users = super().get_users(email)
+        if not self.local_email_mode:
+            return users
+        document = self.cleaned_data.get('numero_documento', '')
+        return (
+            user for user in users
+            if secrets.compare_digest(
+                str(user.numero_documento), str(document)
+            )
+        )
+
+    def send_mail(self, subject_template_name, email_template_name, context,
+                  from_email, to_email, html_email_template_name=None):
+        if (
+            settings.DEBUG
+            and self.local_email_mode
+            and self.request is not None
+        ):
+            path = reverse(
+                'password_reset_confirm',
+                kwargs={'uidb64': context['uid'], 'token': context['token']},
+            )
+            self.request.session['local_password_reset_link'] = (
+                self.request.build_absolute_uri(path)
+            )
+            return
+
+        return super().send_mail(
+            subject_template_name, email_template_name, context,
+            from_email, to_email, html_email_template_name,
+        )
 
 
 class LoginForm(forms.Form):
@@ -111,7 +182,7 @@ class RegistroUsuarioForm(forms.Form):
         }
     )
     programa_formacion = forms.ChoiceField(
-        choices=Usuario.PROGRAMA_CHOICES,
+        choices=(),
         required=True,
         error_messages={
             'required': 'Selecciona tu programa de formación.',
@@ -148,6 +219,12 @@ class RegistroUsuarioForm(forms.Form):
             'max_length': 'La contraseña no puede superar los 128 caracteres.'
         }
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['programa_formacion'].choices = [('', 'Selecciona un programa')] + list(
+            ProgramaFormacion.objects.filter(activo=True).values_list('codigo', 'nombre')
+        )
     confirmar_contrasena = forms.CharField(
         min_length=8,
         max_length=128,

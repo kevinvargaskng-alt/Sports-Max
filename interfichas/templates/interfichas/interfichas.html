@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/interfichas_styles.css' %}?v=20261126c">
+<link rel="stylesheet" href="{% static 'css/interfichas_styles.css' %}?v=20261211g">
 {% endblock %}
 
 {% block content %}
@@ -35,7 +35,7 @@
       <button class="btn-accion btn-primary-a" data-bs-toggle="modal" data-bs-target="#modalTorneo">
         <i class="fas fa-trophy"></i> Nuevo Torneo
       </button>
-      <button class="btn-accion btn-info-a" data-bs-toggle="modal" data-bs-target="#modalEquipo">
+      <button class="btn-accion btn-success-a" data-bs-toggle="modal" data-bs-target="#modalEquipo">
         <i class="fas fa-users"></i> Inscribir Equipo
       </button>
     </div>
@@ -80,7 +80,7 @@
     </div>
   </div>
 
-  <div class="main-card mb-4">
+  <div class="main-card mb-4 torneos-listado-card">
     <div class="section-header d-flex justify-content-between align-items-center">
       <div>
         <h5 class="fw-bold mb-0"><i class="fas fa-list-alt text-info me-2"></i>Todos los Torneos</h5>
@@ -88,16 +88,25 @@
       </div>
     </div>
     <div class="table-responsive">
-      <table class="table-torneos">
+      <table class="table-torneos tabla-torneos-listado">
+        <colgroup>
+          <col class="col-torneo-listado">
+          <col class="col-disciplina-listado">
+          <col class="col-lugar-listado">
+          <col class="col-fecha-listado">
+          <col class="col-estado-listado">
+          <col class="col-equipos-listado">
+          <col class="col-acciones-listado">
+        </colgroup>
         <thead>
           <tr>
             <th class="ps-4">Torneo</th>
-            <th>Disciplina</th>
+            <th class="col-disciplina-torneo">Disciplina</th>
             <th>Lugar</th>
             <th>Fecha</th>
             <th class="col-estado text-center">Estado</th>
             <th class="col-equipos">Equipos</th>
-            <th class="text-center">Acciones</th>
+            <th class="text-center col-acciones-torneo">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -107,7 +116,7 @@
               <div class="fw-bold">{{ t.nombre_torneo }}</div>
               <div class="text-muted int-u-15">{{ t.codigo_torneo_fichas }}</div>
             </td>
-            <td>
+            <td class="col-disciplina-torneo">
               {% if t.disciplina %}
                 {% with tm=t.disciplina.tipo_marcador %}
                 <span class="badge-disc badge-{{ tm }}">
@@ -131,8 +140,8 @@
             <td class="col-equipos">
               <span class="fw-bold text-info fs-6">{{ t.equipos.count }}</span>
             </td>
-            <td class="text-center">
-              <div class="d-flex gap-1 justify-content-center flex-wrap">
+            <td class="text-center col-acciones-torneo">
+              <div class="d-flex gap-1 justify-content-center flex-nowrap torneos-acciones">
                 <a href="{% url 'gestionar_torneo' torneo_id=t.pk %}" class="btn-accion btn-primary-a">
                   <i class="fas fa-sitemap me-1"></i>Gestionar
                 </a>
@@ -291,7 +300,7 @@
             <th class="ps-4">Equipo</th>
             <th>Capitán / Ficha</th>
             <th>Programa</th>
-            <th>Torneo / Disciplina</th>
+            <th class="text-center col-torneo-disciplina-eq">Torneo / Disciplina</th>
             <th>Grupo</th>
             <th>Estado</th>
             <th>Integrantes</th>
@@ -320,7 +329,7 @@
               <div class="text-muted int-u-16">Ficha: <span class="text-warning fw-bold">{{ eq.ficha }}</span></div>
             </td>
             <td class="text-muted int-u-17">{{ eq.programa|truncatechars:38 }}</td>
-            <td>
+            <td class="col-torneo-disciplina-eq">
               <div class="text-info fw-bold int-u-18">{{ eq.torneo.nombre_torneo }}</div>
               {% if eq.disciplina %}
                 <span class="badge-disc badge-{{ eq.disciplina.tipo_marcador }} mt-1 d-inline-block">{{ eq.disciplina.nombre_disciplina }}</span>
