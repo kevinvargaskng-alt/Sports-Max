@@ -1,0 +1,6918 @@
+[
+{
+ "model": "interfichas.disciplina",
+ "pk": 1,
+ "fields": {
+  "nombre_disciplina": "Fútbol",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 2,
+ "fields": {
+  "nombre_disciplina": "Baloncesto",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 3,
+ "fields": {
+  "nombre_disciplina": "Voleibol",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 4,
+ "fields": {
+  "nombre_disciplina": "Tenis de Mesa",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 5,
+ "fields": {
+  "nombre_disciplina": "Ajedrez",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 6,
+ "fields": {
+  "nombre_disciplina": "Atletismo",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 7,
+ "fields": {
+  "nombre_disciplina": "Natación",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 8,
+ "fields": {
+  "nombre_disciplina": "Fútbol Sala",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 9,
+ "fields": {
+  "nombre_disciplina": "Taekwondo",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 10,
+ "fields": {
+  "nombre_disciplina": "Billar",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 11,
+ "fields": {
+  "nombre_disciplina": "99999999",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 12,
+ "fields": {
+  "nombre_disciplina": "padel",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 13,
+ "fields": {
+  "nombre_disciplina": "ping pong",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "sets"
+ }
+},
+{
+ "model": "interfichas.disciplina",
+ "pk": 14,
+ "fields": {
+  "nombre_disciplina": "boxeo",
+  "icono": "fa-medal",
+  "reglas": "",
+  "tipo_marcador": "goles"
+ }
+},
+{
+ "model": "interfichas.torneointerfichas",
+ "pk": 16,
+ "fields": {
+  "public_id": "d53b1c60-5fb2-48b4-ac75-89fd4bfda869",
+  "nombre_torneo": "Inter-fichas Futbol",
+  "fecha_torneo_fichas": "2026-11-11",
+  "horario_torneo_fichas": "08:00:00",
+  "lugar": "Cancha Futbol 8",
+  "disciplina": 1,
+  "estado": "activo",
+  "fecha_registro": "2026-11-09T15:52:12.808Z"
+ }
+},
+{
+ "model": "interfichas.torneointerfichas",
+ "pk": 69,
+ "fields": {
+  "public_id": "204d2cb6-1fd9-4aea-8385-9cb64e081e5b",
+  "nombre_torneo": "Inter-Fichas Voleibol",
+  "fecha_torneo_fichas": "2026-11-27",
+  "horario_torneo_fichas": "08:00:00",
+  "lugar": "Centro Minero",
+  "disciplina": 3,
+  "estado": "activo",
+  "fecha_registro": "2026-11-27T13:27:01.881Z"
+ }
+},
+{
+ "model": "interfichas.torneointerfichas",
+ "pk": 70,
+ "fields": {
+  "public_id": "c59b6aef-0643-4c95-ac71-48a0780ab1f7",
+  "nombre_torneo": "Inter-fichas",
+  "fecha_torneo_fichas": "2026-11-28",
+  "horario_torneo_fichas": "08:00:00",
+  "lugar": "Centro Minero",
+  "disciplina": 4,
+  "estado": "activo",
+  "fecha_registro": "2026-11-27T14:15:45.681Z"
+ }
+},
+{
+ "model": "interfichas.jugadorequipo",
+ "pk": 37,
+ "fields": {
+  "nombre_completo": "david",
+  "numero_documento": "4789345735",
+  "ficha": "493594",
+  "programa": "Construcción de Infraestructura Vial",
+  "consentimiento_informado": "consentimientos_jugadores/Docker_Sport-Max.pdf",
+  "equipo": 199
+ }
+},
+{
+ "model": "interfichas.jugadorequipo",
+ "pk": 38,
+ "fields": {
+  "nombre_completo": "Andres Sanchez",
+  "numero_documento": "1057980485",
+  "ficha": "3196447",
+  "programa": "Análisis y Desarrollo de Software (ADSO)",
+  "consentimiento_informado": "consentimientos_jugadores/Docker_Sport-Max_b5OpdYA.pdf",
+  "equipo": 200
+ }
+},
+{
+ "model": "interfichas.grupointerfichas",
+ "pk": 17,
+ "fields": {
+  "torneo": 16,
+  "nombre_grupo": "A",
+  "equipos": [
+   146,
+   147,
+   148,
+   149,
+   150
+  ]
+ }
+},
+{
+ "model": "interfichas.grupointerfichas",
+ "pk": 18,
+ "fields": {
+  "torneo": 16,
+  "nombre_grupo": "B",
+  "equipos": [
+   151,
+   152,
+   153,
+   154,
+   155
+  ]
+ }
+},
+{
+ "model": "interfichas.grupointerfichas",
+ "pk": 19,
+ "fields": {
+  "torneo": 16,
+  "nombre_grupo": "C",
+  "equipos": [
+   156,
+   157,
+   158,
+   159,
+   160
+  ]
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 107,
+ "fields": {
+  "public_id": "d8b24c23-b4e8-41d7-9242-5debec5e1184",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 147,
+  "equipo_visitante": 150,
+  "fecha_partido": "2026-11-11",
+  "hora_partido": "09:30:00",
+  "goles_local": 5,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 108,
+ "fields": {
+  "public_id": "4ac169e5-98cf-4cd2-ae9b-49c7bcf93342",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 152,
+  "equipo_visitante": 155,
+  "fecha_partido": "2026-11-11",
+  "hora_partido": "13:00:00",
+  "goles_local": 0,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 109,
+ "fields": {
+  "public_id": "0b198082-ec60-4446-aae1-731ad1daf89e",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 157,
+  "equipo_visitante": 160,
+  "fecha_partido": "2026-11-12",
+  "hora_partido": "09:30:00",
+  "goles_local": 4,
+  "goles_visitante": 4,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 2,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 110,
+ "fields": {
+  "public_id": "494e2160-6326-4da0-b763-b8b0fb71c247",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 148,
+  "equipo_visitante": 149,
+  "fecha_partido": "2026-11-12",
+  "hora_partido": "13:00:00",
+  "goles_local": 0,
+  "goles_visitante": 6,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 111,
+ "fields": {
+  "public_id": "35cb2747-548c-4bf7-8ff2-9a5b8d9d7c62",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 153,
+  "equipo_visitante": 154,
+  "fecha_partido": "2026-11-13",
+  "hora_partido": "09:30:00",
+  "goles_local": 3,
+  "goles_visitante": 5,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 112,
+ "fields": {
+  "public_id": "96d7a382-c002-485d-b68c-78da0ac32a81",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 158,
+  "equipo_visitante": 159,
+  "fecha_partido": "2026-11-13",
+  "hora_partido": "13:00:00",
+  "goles_local": 4,
+  "goles_visitante": 3,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 113,
+ "fields": {
+  "public_id": "c24c2c05-b9aa-4634-87f8-327882468b9a",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 150,
+  "equipo_visitante": 146,
+  "fecha_partido": "2026-11-17",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 114,
+ "fields": {
+  "public_id": "5f4d9f48-bd6a-4e17-a691-5f620d3bfb50",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 155,
+  "equipo_visitante": 151,
+  "fecha_partido": "2026-11-17",
+  "hora_partido": "13:00:00",
+  "goles_local": 2,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 2,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 115,
+ "fields": {
+  "public_id": "a51e65a2-b84a-40ea-afd4-c6a26cd7ab9e",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 160,
+  "equipo_visitante": 156,
+  "fecha_partido": "2026-11-18",
+  "hora_partido": "09:30:00",
+  "goles_local": 1,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 116,
+ "fields": {
+  "public_id": "a5e4e19b-3e45-431d-b985-aad4980c143c",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 148,
+  "equipo_visitante": 147,
+  "fecha_partido": "2026-11-18",
+  "hora_partido": "13:00:00",
+  "goles_local": 1,
+  "goles_visitante": 4,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 117,
+ "fields": {
+  "public_id": "807dc0da-6c34-4911-9a82-8d3787b027a8",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 153,
+  "equipo_visitante": 152,
+  "fecha_partido": "2026-11-19",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 118,
+ "fields": {
+  "public_id": "4b78f181-8bb2-4b5a-ba38-f970e30df8ca",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 158,
+  "equipo_visitante": 157,
+  "fecha_partido": "2026-11-19",
+  "hora_partido": "13:00:00",
+  "goles_local": 0,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 119,
+ "fields": {
+  "public_id": "ec61b540-2f70-4d91-bf18-ecf81e6687d6",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 146,
+  "equipo_visitante": 149,
+  "fecha_partido": "2026-11-20",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 120,
+ "fields": {
+  "public_id": "a1377df8-cdd0-4272-8f43-afe275a3df31",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 151,
+  "equipo_visitante": 154,
+  "fecha_partido": "2026-11-20",
+  "hora_partido": "13:00:00",
+  "goles_local": 0,
+  "goles_visitante": 3,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 2,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 121,
+ "fields": {
+  "public_id": "0092de98-e400-414c-9c78-b2969bc62a19",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 156,
+  "equipo_visitante": 159,
+  "fecha_partido": "2026-11-23",
+  "hora_partido": "09:30:00",
+  "goles_local": 3,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 122,
+ "fields": {
+  "public_id": "fc0929a5-015e-4374-9170-b93f0a3fc974",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 150,
+  "equipo_visitante": 148,
+  "fecha_partido": "2026-11-23",
+  "hora_partido": "13:00:00",
+  "goles_local": 6,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 2,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 123,
+ "fields": {
+  "public_id": "4f25fa21-ab29-4463-9043-56e709ccc21d",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 155,
+  "equipo_visitante": 153,
+  "fecha_partido": "2026-11-24",
+  "hora_partido": "09:30:00",
+  "goles_local": 0,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 124,
+ "fields": {
+  "public_id": "7cd436a3-80cf-4158-be3d-715a62c59a8c",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 160,
+  "equipo_visitante": 158,
+  "fecha_partido": "2026-11-24",
+  "hora_partido": "13:00:00",
+  "goles_local": 3,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 1,
+  "tarjetas_rojas_visitante": 1,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 125,
+ "fields": {
+  "public_id": "b8d1f0d0-0c5f-45c2-90df-264ce8bef9f6",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 148,
+  "equipo_visitante": 146,
+  "fecha_partido": "2026-11-25",
+  "hora_partido": "09:30:00",
+  "goles_local": 0,
+  "goles_visitante": 5,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 126,
+ "fields": {
+  "public_id": "53cc3a4a-3f7c-487f-bc34-1919f417458b",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 153,
+  "equipo_visitante": 151,
+  "fecha_partido": "2026-11-25",
+  "hora_partido": "13:00:00",
+  "goles_local": 2,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 127,
+ "fields": {
+  "public_id": "fb659bd7-737b-47c7-a482-e5b67d251a80",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 158,
+  "equipo_visitante": 156,
+  "fecha_partido": "2026-11-30",
+  "hora_partido": "13:00:00",
+  "goles_local": 0,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 128,
+ "fields": {
+  "public_id": "67075782-4865-4d35-9d02-7107f7f595e8",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 147,
+  "equipo_visitante": 149,
+  "fecha_partido": "2026-11-30",
+  "hora_partido": "09:30:00",
+  "goles_local": 1,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 1,
+  "tarjetas_amarillas_visitante": 1,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 129,
+ "fields": {
+  "public_id": "7b07b4df-ea86-46d5-9d63-9ac1493b8ebf",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 152,
+  "equipo_visitante": 154,
+  "fecha_partido": "2026-11-20",
+  "hora_partido": "09:30:00",
+  "goles_local": 0,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 130,
+ "fields": {
+  "public_id": "ec8862ef-fc3a-4c03-be31-919e8235fc64",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 157,
+  "equipo_visitante": 159,
+  "fecha_partido": "2026-12-01",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 131,
+ "fields": {
+  "public_id": "c28f026f-48dd-4351-96ba-0563799eb470",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 146,
+  "equipo_visitante": 147,
+  "fecha_partido": "2026-12-01",
+  "hora_partido": "13:00:00",
+  "goles_local": 1,
+  "goles_visitante": 3,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 132,
+ "fields": {
+  "public_id": "ae9124f1-0894-42d4-9c14-904c7a059b08",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 151,
+  "equipo_visitante": 152,
+  "fecha_partido": "2026-11-20",
+  "hora_partido": "13:00:00",
+  "goles_local": 2,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 133,
+ "fields": {
+  "public_id": "5ddacbdf-3e45-4239-89ef-0d2b33303d52",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 156,
+  "equipo_visitante": 157,
+  "fecha_partido": "2026-12-02",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 134,
+ "fields": {
+  "public_id": "409414c9-9776-4651-b11f-16e8e81d8fc2",
+  "torneo": 16,
+  "grupo": 17,
+  "fase": "grupo",
+  "equipo_local": 149,
+  "equipo_visitante": 150,
+  "fecha_partido": "2026-12-02",
+  "hora_partido": "13:00:00",
+  "goles_local": 2,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 135,
+ "fields": {
+  "public_id": "9c9fdf4a-8288-42da-ab7e-0081d7d827b6",
+  "torneo": 16,
+  "grupo": 18,
+  "fase": "grupo",
+  "equipo_local": 154,
+  "equipo_visitante": 155,
+  "fecha_partido": "2026-12-03",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 136,
+ "fields": {
+  "public_id": "3a60ed6c-2f0d-464e-9027-f534042400a6",
+  "torneo": 16,
+  "grupo": 19,
+  "fase": "grupo",
+  "equipo_local": 159,
+  "equipo_visitante": 160,
+  "fecha_partido": "2026-12-03",
+  "hora_partido": "13:00:00",
+  "goles_local": 1,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 158,
+ "fields": {
+  "public_id": "af6ebec6-20d2-45c0-8a0e-0303a220ad3a",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "cuartos",
+  "equipo_local": 154,
+  "equipo_visitante": 155,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "09:30:00",
+  "goles_local": 2,
+  "goles_visitante": 2,
+  "penales_local": 4,
+  "penales_visitante": 3,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 159,
+ "fields": {
+  "public_id": "abab8357-299e-4859-8444-3d94f72b176c",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "cuartos",
+  "equipo_local": 156,
+  "equipo_visitante": 150,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "10:20:00",
+  "goles_local": 8,
+  "goles_visitante": 1,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 160,
+ "fields": {
+  "public_id": "1346f533-49b5-4cb4-994e-7cc17228e2ca",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "cuartos",
+  "equipo_local": 147,
+  "equipo_visitante": 160,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "11:10:00",
+  "goles_local": 3,
+  "goles_visitante": 0,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 161,
+ "fields": {
+  "public_id": "2dd0fba5-d6b5-4e5d-93e0-841322f6e111",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "cuartos",
+  "equipo_local": 153,
+  "equipo_visitante": 149,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "00:00:00",
+  "goles_local": 1,
+  "goles_visitante": 6,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 162,
+ "fields": {
+  "public_id": "3ed2f680-44ea-4e02-a354-27d5781e98df",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "semifinal",
+  "equipo_local": 154,
+  "equipo_visitante": 149,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "09:30:00",
+  "goles_local": 0,
+  "goles_visitante": 5,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 163,
+ "fields": {
+  "public_id": "443129d7-b2cb-430c-90dd-4420376ed9d2",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "semifinal",
+  "equipo_local": 156,
+  "equipo_visitante": 147,
+  "fecha_partido": "2026-12-11",
+  "hora_partido": "10:20:00",
+  "goles_local": 3,
+  "goles_visitante": 2,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": true
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 164,
+ "fields": {
+  "public_id": "391bcf27-22f3-4f2d-9b4d-20296d5ba4dc",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "tercer_puesto",
+  "equipo_local": 154,
+  "equipo_visitante": 147,
+  "fecha_partido": null,
+  "hora_partido": null,
+  "goles_local": null,
+  "goles_visitante": null,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "Partido por el tercer y cuarto puesto",
+  "jugado": false
+ }
+},
+{
+ "model": "interfichas.partidointerfichas",
+ "pk": 165,
+ "fields": {
+  "public_id": "263c1392-fc0e-4b5f-a0d4-5155c5b969d3",
+  "torneo": 16,
+  "grupo": null,
+  "fase": "final",
+  "equipo_local": 149,
+  "equipo_visitante": 156,
+  "fecha_partido": null,
+  "hora_partido": null,
+  "goles_local": null,
+  "goles_visitante": null,
+  "penales_local": null,
+  "penales_visitante": null,
+  "sets_local": null,
+  "sets_visitante": null,
+  "no_aplica": false,
+  "tarjetas_amarillas_local": 0,
+  "tarjetas_amarillas_visitante": 0,
+  "tarjetas_rojas_local": 0,
+  "tarjetas_rojas_visitante": 0,
+  "tarjetas_azules_local": 0,
+  "tarjetas_azules_visitante": 0,
+  "detalles_sanciones": "",
+  "jugado": false
+ }
+},
+{
+ "model": "interfichas.resultadotorneo",
+ "pk": 2,
+ "fields": {
+  "public_id": "46e44a04-4a02-4577-8803-be6d82213dbe",
+  "torneo": 16,
+  "ganador": 146,
+  "subcampeon": null,
+  "valla_menos_vencida": null,
+  "balance_juego_limpio": null,
+  "fecha_cierre": "2026-11-26T13:50:16.818Z",
+  "archivado": false
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 1,
+ "fields": {
+  "public_id": "52b6d35e-a7c9-4ad1-9c5e-1567704e17c2",
+  "dia_semana": "Lunes",
+  "hora_inicio": "07:00:00",
+  "hora_fin": "08:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.095Z"
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 2,
+ "fields": {
+  "public_id": "712941dc-c756-4f82-82cc-5d21f1e4d646",
+  "dia_semana": "Lunes",
+  "hora_inicio": "08:00:00",
+  "hora_fin": "09:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.101Z"
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 3,
+ "fields": {
+  "public_id": "3a2de53d-b7f8-4372-9075-b332f0774651",
+  "dia_semana": "Martes",
+  "hora_inicio": "07:00:00",
+  "hora_fin": "08:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.107Z"
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 4,
+ "fields": {
+  "public_id": "4930cd49-0762-4c0f-9440-72e90085fbae",
+  "dia_semana": "Martes",
+  "hora_inicio": "08:00:00",
+  "hora_fin": "09:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.112Z"
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 5,
+ "fields": {
+  "public_id": "ac95c873-0d20-4a8e-b331-b9dfdb69f7f9",
+  "dia_semana": "Miércoles",
+  "hora_inicio": "07:00:00",
+  "hora_fin": "08:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.117Z"
+ }
+},
+{
+ "model": "gimnasio.franjahoraria",
+ "pk": 6,
+ "fields": {
+  "public_id": "beaf5c02-1db1-42da-9cc2-834a0498767b",
+  "dia_semana": "Miércoles",
+  "hora_inicio": "08:00:00",
+  "hora_fin": "09:00:00",
+  "aforo_maximo": 25,
+  "habilitada": true,
+  "fecha_creacion": "2026-10-16T12:25:08.123Z"
+ }
+},
+{
+ "model": "gimnasio.fechaingreso",
+ "pk": 2,
+ "fields": {
+  "config": 1,
+  "fecha": "2026-12-04",
+  "descripcion": "DIa",
+  "habilitada": false
+ }
+},
+{
+ "model": "gimnasio.maquina",
+ "pk": 2,
+ "fields": {
+  "public_id": "1b4acb9a-0b83-4db0-9909-c90b4cb6273d",
+  "nombre": "Bicicleta Ergométrica",
+  "categoria": "cardio",
+  "descripcion": "Monitoreo de frecuencia cardíaca y resistencia ajustable.",
+  "musculos": [
+   "Cuádriceps",
+   "Pantorrillas"
+  ],
+  "imagen": "maquinas/6307862ac350402a95a874c34829c86d_RGAsxue.jpg",
+  "estado": "Disponible"
+ }
+},
+{
+ "model": "gimnasio.maquina",
+ "pk": 3,
+ "fields": {
+  "public_id": "1b4acb9a-0b83-4db0-9909-c90b4cb6273d",
+  "nombre": "Elíptica Cross Trainer",
+  "categoria": "cardio",
+  "descripcion": "Bajo impacto articulatorio con movimiento fluido.",
+  "musculos": [
+   "Piernas",
+   "Brazos"
+  ],
+  "imagen": "maquinas/936bd34feeaf442aa672ef0ab95832a9_dxXwqWF.jpg",
+  "estado": "En Mantenimiento"
+ }
+},
+{
+ "model": "gimnasio.maquina",
+ "pk": 5,
+ "fields": {
+  "public_id": "1b4acb9a-0b83-4db0-9909-c90b4cb6273d",
+  "nombre": "Multiestación Multifuerza",
+  "categoria": "fuerza",
+  "descripcion": "Estación completa con poleas altas y bajas.",
+  "musculos": [
+   "Espalda",
+   "Brazos"
+  ],
+  "imagen": "maquinas/c0318aa28d8c4771a7c295cb99922db4_Qn8WLJ8.jpg",
+  "estado": "Disponible"
+ }
+},
+{
+ "model": "gimnasio.maquina",
+ "pk": 9,
+ "fields": {
+  "public_id": "a355b217-1ae5-4169-bf9a-f65abaf27bf8",
+  "nombre": "Caminadora Eléctrica",
+  "categoria": "cardio",
+  "descripcion": "Máquina para acondicionamiento físico categoría Cardio.",
+  "musculos": [],
+  "imagen": "maquinas/1fe324238d9e4b9fb3b0dce15ac4a2b8_lvbmFzq.jpg",
+  "estado": "Disponible"
+ }
+},
+{
+ "model": "gimnasio.machine",
+ "pk": 2,
+ "fields": {
+  "public_id": "c9e39b29-7e16-49bf-811a-aac0be672423",
+  "nombre": "Bicicleta Ergométrica",
+  "tipo": "Cardio",
+  "estado": "Disponible",
+  "imagen": "maquinas/6307862ac350402a95a874c34829c86d.jpg",
+  "descripcion": "Monitoreo de frecuencia cardíaca y resistencia ajustable.",
+  "fecha_adquisicion": null
+ }
+},
+{
+ "model": "gimnasio.machine",
+ "pk": 3,
+ "fields": {
+  "public_id": "c9e39b29-7e16-49bf-811a-aac0be672423",
+  "nombre": "Elíptica Cross Trainer",
+  "tipo": "Cardio",
+  "estado": "En Mantenimiento",
+  "imagen": "maquinas/936bd34feeaf442aa672ef0ab95832a9.jpg",
+  "descripcion": "Bajo impacto articulatorio con movimiento fluido.",
+  "fecha_adquisicion": null
+ }
+},
+{
+ "model": "gimnasio.machine",
+ "pk": 5,
+ "fields": {
+  "public_id": "c9e39b29-7e16-49bf-811a-aac0be672423",
+  "nombre": "Multiestación Multifuerza",
+  "tipo": "Fuerza",
+  "estado": "Disponible",
+  "imagen": "maquinas/c0318aa28d8c4771a7c295cb99922db4.jpg",
+  "descripcion": "Estación completa con poleas altas y bajas.",
+  "fecha_adquisicion": null
+ }
+},
+{
+ "model": "gimnasio.machine",
+ "pk": 9,
+ "fields": {
+  "public_id": "edf4abdc-3c12-49ba-9969-744fbdb826c8",
+  "nombre": "Caminadora Eléctrica",
+  "tipo": "Cardio",
+  "estado": "Disponible",
+  "imagen": "maquinas/1fe324238d9e4b9fb3b0dce15ac4a2b8.jpg",
+  "descripcion": "Máquina para acondicionamiento físico categoría Cardio.",
+  "fecha_adquisicion": "2026-05-27"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 5,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 5,
+  "elemento": 7,
+  "fecha_devolucion_prevista": "2026-05-27",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 10,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 10,
+  "elemento": 7,
+  "fecha_devolucion_prevista": "2026-05-27",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 13,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 13,
+  "elemento": 10,
+  "fecha_devolucion_prevista": "2026-06-03",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 18,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 18,
+  "elemento": 7,
+  "fecha_devolucion_prevista": "2026-06-03",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 20,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 20,
+  "elemento": 7,
+  "fecha_devolucion_prevista": "2026-06-03",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 21,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 21,
+  "elemento": 10,
+  "fecha_devolucion_prevista": "2026-06-03",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 26,
+ "fields": {
+  "public_id": "e507b347-0fce-435e-8e98-ebe870b88c86",
+  "prestamo": 26,
+  "elemento": 7,
+  "fecha_devolucion_prevista": "2026-06-03",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 31,
+ "fields": {
+  "public_id": "7d03849e-1143-46c9-98ed-1b2ebdc59fd4",
+  "prestamo": 33,
+  "elemento": 12,
+  "fecha_devolucion_prevista": "2026-10-16",
+  "estado": "Devuelto"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 34,
+ "fields": {
+  "public_id": "441dc56c-26e4-4d78-95b0-e2d2f9d5f7cc",
+  "prestamo": 36,
+  "elemento": 15,
+  "fecha_devolucion_prevista": "2026-10-10",
+  "estado": "Devuelto"
+ }
+},
+{
+ "model": "inventario.detalleprestamo",
+ "pk": 36,
+ "fields": {
+  "public_id": "7ff1efef-725f-4406-997a-a75db4797b9d",
+  "prestamo": 38,
+  "elemento": 17,
+  "fecha_devolucion_prevista": "2026-10-06",
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 2,
+ "fields": {
+  "public_id": "e17aac30-4d14-44b1-8b7d-3b01aa391738",
+  "prestamo": 33,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-10-16",
+  "hora_devolucion": "07:25:07.588",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": null,
+  "observaciones_devolucion": "Entrega sin novedades."
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 5,
+ "fields": {
+  "public_id": "5d9ee7f9-cf78-4e62-9651-2d0f44b6897b",
+  "prestamo": 36,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-10-16",
+  "hora_devolucion": "07:25:07.655",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": null,
+  "observaciones_devolucion": "Entrega sin novedades."
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 6,
+ "fields": {
+  "public_id": "7dc4cd7a-2a4c-4983-89ce-d64eea4d091b",
+  "prestamo": 38,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "07:58:49.044",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 7,
+ "fields": {
+  "public_id": "e01ba718-e9f8-45e4-9a76-207ebc46d266",
+  "prestamo": 15,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "08:04:38.602",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "Suciedad",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 8,
+ "fields": {
+  "public_id": "582c0822-e78f-49b2-b222-443fc318b21a",
+  "prestamo": 11,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "08:08:12.884",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "Pérdida",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 9,
+ "fields": {
+  "public_id": "dbcab2ff-e18c-4a9f-9d15-6ba321ee2e47",
+  "prestamo": 25,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "08:10:45.622",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Regular",
+  "tipo_novedad_devolucion": "Daño",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 10,
+ "fields": {
+  "public_id": "f4fea535-a8b2-4386-8fc3-aa85aa3cc84e",
+  "prestamo": 23,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "08:11:09.110",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 11,
+ "fields": {
+  "public_id": "9591a2ac-6828-4b81-9f95-e5b89fb87169",
+  "prestamo": 14,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-26",
+  "hora_devolucion": "11:32:57.486",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "inventario.devolucion",
+ "pk": 12,
+ "fields": {
+  "public_id": "e365938d-3ada-4440-9b6e-3b2c4417f1e8",
+  "prestamo": 41,
+  "cantidad_devuelta": 1,
+  "fecha_devolucion": "2026-11-27",
+  "hora_devolucion": "09:40:00.787",
+  "tiene_novedad": false,
+  "estado_elemento_devolucion": "Bueno",
+  "tipo_novedad_devolucion": "",
+  "observaciones_devolucion": ""
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$TVlKTjBkMDBicXpwYXdjWUNWcTlpSQ$eIcYUEQdH8tFVnApwFNUicJWOYTqsGxVuVUfbPfo2FM",
+  "last_login": "2026-12-11T11:43:00.631Z",
+  "is_superuser": true,
+  "username": "0000000000",
+  "is_staff": true,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:23.615Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Admin",
+  "last_name": "Principal",
+  "numero_documento": "0000000000",
+  "email": "admin_principal@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3000000000",
+  "genero": null,
+  "ficha": "N/A",
+  "programa_formacion": "ADSO",
+  "rol": "admin",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:23.615Z",
+  "fecha_actualizacion": "2026-11-18T14:08:25.618Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 0%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$9DVU2ldeAGztlMJlK6KtRT$i7FiwDwOsbZBwc4MQOqQC7rAIMA4+TCp1OPkvKTM+2s=",
+  "last_login": "2026-09-24T13:59:04.288Z",
+  "is_superuser": false,
+  "username": "10000001",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:23.891Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre1",
+  "last_name": "Apellido1",
+  "numero_documento": "10000001",
+  "email": "usuario1@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000001",
+  "genero": null,
+  "ficha": "267001",
+  "programa_formacion": "SANEAMIENTO",
+  "rol": "instructor",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:23.891Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$S5CFr0N7ndGDKcTwYS2KlX$uU1u9WdlieU8C8ryP2kAacRTaFwVttHejYSF2Tqe80I=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000002",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:24.161Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre2",
+  "last_name": "Apellido2",
+  "numero_documento": "10000002",
+  "email": "usuario2@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000002",
+  "genero": null,
+  "ficha": "267002",
+  "programa_formacion": "SST",
+  "rol": "instructor",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:24.161Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$B8CQWEPfQaytk4KNbXJ0q6$ldd4wotV/T6lFu+gvMNkbRvEr6jQu6p0FC51UWcSGuA=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000003",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:24.431Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre3",
+  "last_name": "Apellido3",
+  "numero_documento": "10000003",
+  "email": "usuario3@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000003",
+  "genero": null,
+  "ficha": "267003",
+  "programa_formacion": "MINERIA",
+  "rol": "instructor",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:24.431Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$MuV2oIhiWuEZjhYW22J3yc$t4EEPFHg8h6Ez1hg4YICCEVnXxk2UTESS1kgmvyinDA=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000004",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:24.699Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre4",
+  "last_name": "Apellido4",
+  "numero_documento": "10000004",
+  "email": "usuario4@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000004",
+  "genero": null,
+  "ficha": "267004",
+  "programa_formacion": "TOPOGRAFIA",
+  "rol": "instructor",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:24.699Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$Qr7cbbkBWZ9FxIV1Y7xaBC$HSNOmf0lPJK+YoFOPBvRJauWuKjmvAEf7w0sddxyyaU=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000005",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:24.968Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre5",
+  "last_name": "Apellido5",
+  "numero_documento": "10000005",
+  "email": "usuario5@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000005",
+  "genero": null,
+  "ficha": "267005",
+  "programa_formacion": "QUIMICA",
+  "rol": "instructor",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:24.968Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$1UvksNrw0XQUeGfuoGPVHf$KXSGfVK8rYyetzHvlNzkYFwaqolh0AN/kCAQYp0x08E=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000006",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:25.235Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre6",
+  "last_name": "Apellido6",
+  "numero_documento": "10000006",
+  "email": "usuario6@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000006",
+  "genero": null,
+  "ficha": "267006",
+  "programa_formacion": "TOPOGRAFIA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:25.235Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$4UHzRpGaR1DmFwIPwBrxdg$BgEuiAzGdgKTOOEZxrurlOtBBE0zzrX+TMkg+mcrhRk=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000007",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:25.509Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre7",
+  "last_name": "Apellido7",
+  "numero_documento": "10000007",
+  "email": "usuario7@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000007",
+  "genero": null,
+  "ficha": "267007",
+  "programa_formacion": "VIAL",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:25.509Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$zzA6hxM1KjACmVbbSFQX8H$JjY9HjqK5hALHe95F9vK7RCzsei8oZgz+V3qtus9fPU=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000008",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:25.780Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre8",
+  "last_name": "Apellido8",
+  "numero_documento": "10000008",
+  "email": "usuario8@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000008",
+  "genero": null,
+  "ficha": "267008",
+  "programa_formacion": "MANTENIMIENTO_EQUIPO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:25.780Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$tFe9yycKRKztKiHtIuzTzz$REwYBs2tsJvNIxZprrZqiGz45jKs/nXVXAl7pLfwVPE=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "10000009",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:26.057Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre9",
+  "last_name": "Apellido9",
+  "numero_documento": "10000009",
+  "email": "usuario9@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000009",
+  "genero": null,
+  "ficha": "267009",
+  "programa_formacion": "MAQUINARIA_PESADA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:26.057Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$FPD3SHe9udbCOJGkZZQzdw$l70I56Fm2RZswJUGAO7cV+nIK8usSsfqzbsMicOjqso=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "100000010",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:26.334Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre10",
+  "last_name": "Apellido10",
+  "numero_documento": "100000010",
+  "email": "usuario10@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000010",
+  "genero": null,
+  "ficha": "267010",
+  "programa_formacion": "SST",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:26.334Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$fAKW27Igdn8RHqthQK71cz$mvKhNGh6gQ3hbgf9V3ZRu+7LM9FU+KDAS8dTu3VQLm4=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "100000011",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:26.613Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre11",
+  "last_name": "Apellido11",
+  "numero_documento": "100000011",
+  "email": "usuario11@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000011",
+  "genero": null,
+  "ficha": "267011",
+  "programa_formacion": "MINERIA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:26.613Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$zWGtkvJog1FuTBRvfWlozE$XJ0hWc88F3e0CdiK2kLWDMwFSqkXE4OUGBcLyXPzYKM=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "100000012",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:26.886Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre12",
+  "last_name": "Apellido12",
+  "numero_documento": "100000012",
+  "email": "usuario12@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000012",
+  "genero": null,
+  "ficha": "267012",
+  "programa_formacion": "MAQUINARIA_PESADA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:26.886Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$2jrcIGMi722yxzb5GNyTQu$LJaUo1ETrRQsTJ4cbF6PwmyQzbLbVQoUZY/Pw1OcA8U=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "100000013",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:27.160Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre13",
+  "last_name": "Apellido13",
+  "numero_documento": "100000013",
+  "email": "usuario13@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000013",
+  "genero": null,
+  "ficha": "267013",
+  "programa_formacion": "ADSO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:27.160Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$akRtNzRJRGM1S0ZMZmZ0bWl5TVRUNg$zt0+fU5bid+EDAc5QfxlyJHAxASG/S6EoThQQrqLekM",
+  "last_login": "2026-11-26T15:42:41.239Z",
+  "is_superuser": false,
+  "username": "100000014",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-05-25T22:32:27.437Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "Nombre14",
+  "last_name": "Apellido14",
+  "numero_documento": "100000014",
+  "email": "usuario14@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3100000014",
+  "genero": null,
+  "ficha": "267014",
+  "programa_formacion": "ADSO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-05-25T22:32:27.437Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$afiLMjTtG474ynrKVJTOdB$dH6mbdEHTMc7zRXD19PNPg1QNVlrBYKmLrIefQI7Hmc=",
+  "last_login": "2026-06-01T12:45:19.828Z",
+  "is_superuser": false,
+  "username": "1057980485",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-06-01T12:45:17.691Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "David Felipe",
+  "last_name": "Chaparro Salcedo",
+  "numero_documento": "1057980485",
+  "email": "felipechaparro0131@gmail.com",
+  "tipo_documento": "CC",
+  "telefono": "3223127059",
+  "genero": null,
+  "ficha": "3196477",
+  "programa_formacion": "ADSO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-06-01T12:45:19.753Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 2,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "pbkdf2_sha256$1200000$rAm4KVIx4feUscEBKprD25$OsnTipqoBfIQJHZev+LJOiGvj6WOnZWbabvObVjpsm4=",
+  "last_login": "2026-06-12T15:35:39.806Z",
+  "is_superuser": false,
+  "username": "1111111111",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-06-12T15:35:38.876Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "KEVIN1    g",
+  "last_name": "VARGAS",
+  "numero_documento": "1111111111",
+  "email": "vargaskevin7.a@gmail.com",
+  "tipo_documento": "TI",
+  "telefono": "3123567999",
+  "genero": null,
+  "ficha": "3196477",
+  "programa_formacion": "TOPOGRAFIA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-06-12T15:35:39.711Z",
+  "fecha_actualizacion": "2026-10-15T13:00:46.196Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$VHliVzZEbkVCaHpjcWZTdTlyZXQ2SA$6scvwmir2ObOqNYUAJdQkPmOFnSciBrz8R1wLT2EFXc",
+  "last_login": "2026-11-27T14:29:23.875Z",
+  "is_superuser": false,
+  "username": "1145424355",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-06-12T15:38:37.668Z",
+  "public_id": "2e3f3221-d414-4fef-a8f9-777879793c5e",
+  "first_name": "KEVIN",
+  "last_name": "VARGAS",
+  "numero_documento": "1145424355",
+  "email": "kevinvargaskng@gmail.com",
+  "tipo_documento": "TI",
+  "telefono": "3123567999",
+  "genero": null,
+  "ficha": "3196477",
+  "programa_formacion": "ADSO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-06-12T15:38:38.975Z",
+  "fecha_actualizacion": "2026-11-18T13:22:01.786Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$QXFyeldEZ0FEYktJRWdNN0JkekZoTQ$coBNjKh+51OoHfD6uLS6s4KKJuEi5Q+Wxg+u1cQQnPw",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "100000015",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-10-16T12:25:06.013Z",
+  "public_id": "75ccbc5d-8cad-4f7f-8a47-a094e1cd3283",
+  "first_name": "Usuario15",
+  "last_name": "Sena15",
+  "numero_documento": "100000015",
+  "email": "usuario15@sena.edu.co",
+  "tipo_documento": "CC",
+  "telefono": "3101234515",
+  "genero": null,
+  "ficha": "267015",
+  "programa_formacion": "QUIMICA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-10-16T12:25:06.013Z",
+  "fecha_actualizacion": "2026-10-16T12:25:07.182Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$TENaS21iT1RXSVhBQnN1d3drM296dg$rNcszMOcQ2e4jOoRPpTQTUbb/tUPu8EVF1wiCuYZdHs",
+  "last_login": "2026-11-27T14:37:52.513Z",
+  "is_superuser": false,
+  "username": "1058353876",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-11-27T14:37:52.169Z",
+  "public_id": "24f43e3f-24d1-496b-ab73-a043d6af50dc",
+  "first_name": "Andres Felipe",
+  "last_name": "Sanchez Tinjaca",
+  "numero_documento": "1058353876",
+  "email": "andressanchez03313@gmail.com",
+  "tipo_documento": "CC",
+  "telefono": "3115625332",
+  "genero": "M",
+  "ficha": "3196477",
+  "programa_formacion": "ADSO",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-11-27T14:37:52.492Z",
+  "fecha_actualizacion": "2026-11-27T14:37:52.492Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.usuario",
+ "fields": {
+  "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$R1AyMVY3WThxWXFHRUZLNGRpM2xocA$wxhPYeHREwZSrnOZpFtEwdqQo3i6ASwWNDb42BmQGlA",
+  "last_login": "2026-11-30T12:57:30.752Z",
+  "is_superuser": false,
+  "username": "114524355",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-11-30T12:57:29.614Z",
+  "public_id": "a4dd11c2-4953-4cac-b43c-49aa2f538110",
+  "first_name": "Kevin",
+  "last_name": "Vargas",
+  "numero_documento": "114524355",
+  "email": "ygeereryer@gmail.com",
+  "tipo_documento": "TI",
+  "telefono": "3123567999",
+  "genero": "M",
+  "ficha": "3196477",
+  "programa_formacion": "TOPOGRAFIA",
+  "rol": "aprendiz",
+  "estado": "activo",
+  "fecha_registro": "2026-11-30T12:57:30.720Z",
+  "fecha_actualizacion": "2026-11-30T12:57:30.720Z",
+  "foto_perfil": "",
+  "foto_posicion": "50% 50%",
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 1,
+ "fields": {
+  "codigo": "ADSO",
+  "nombre": "Análisis y Desarrollo de Software (ADSO)",
+  "activo": false,
+  "creado": "2026-11-27T16:49:37.726Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 2,
+ "fields": {
+  "codigo": "MINERIA",
+  "nombre": "Supervisión de Procesos Mineros",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.736Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 3,
+ "fields": {
+  "codigo": "SST",
+  "nombre": "Gestión de la Seguridad y Salud en el Trabajo",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.741Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 4,
+ "fields": {
+  "codigo": "QUIMICA",
+  "nombre": "Química Aplicada a la Industria",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.748Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 5,
+ "fields": {
+  "codigo": "TOPOGRAFIA",
+  "nombre": "Levantamientos Topográficos y Georreferenciación",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.755Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 6,
+ "fields": {
+  "codigo": "VIAL",
+  "nombre": "Construcción de Infraestructura Vial",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.761Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 7,
+ "fields": {
+  "codigo": "SANEAMIENTO",
+  "nombre": "Sistemas de Agua y Saneamiento",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.773Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 8,
+ "fields": {
+  "codigo": "MAQUINARIA_PESADA",
+  "nombre": "Operación de Maquinaria Pesada para Excavación",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.781Z"
+ }
+},
+{
+ "model": "usuarios.programaformacion",
+ "pk": 9,
+ "fields": {
+  "codigo": "MANTENIMIENTO_EQUIPO",
+  "nombre": "Mantenimiento de Equipo Pesado",
+  "activo": true,
+  "creado": "2026-11-27T16:49:37.786Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 1,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000008"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 1 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.447Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 2,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 2 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.455Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 3,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 3 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.463Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 4,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 4 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.468Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 5,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 5 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.473Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 6,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000014"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 6 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.480Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 7,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 7 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.488Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 8,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 8 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.497Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 9,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000006"
+  ],
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 9 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.504Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 10,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000012"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 10 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": "hola",
+  "imagen": "",
+  "fecha": "2026-05-25T22:32:28.509Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 11,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 1 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.003Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 12,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000002"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 2 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.041Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 13,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000003"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 3 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.058Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 14,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000014"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 4 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.099Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 15,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000003"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 5 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.164Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 16,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 6 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.179Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 17,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000010"
+  ],
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 7 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.225Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 18,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "0000000000"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 8 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.240Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 19,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 9 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.255Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 20,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 10 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T12:36:13.271Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 21,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 1 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.170Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 22,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000011"
+  ],
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 2 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.278Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 23,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 3 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.291Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 24,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 4 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.305Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 25,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000010"
+  ],
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 5 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.316Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 26,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000003"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 6 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.325Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 27,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "10000003"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 7 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.335Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 28,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 8 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.457Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 29,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": null,
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 9 sobre las instalaciones.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.470Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 30,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "0000000000"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 10 sobre las instalaciones.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-06-01T13:06:01.483Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 31,
+ "fields": {
+  "public_id": "655fa5c5-3a26-4190-a2a8-6ebf85f2e3b7",
+  "usuario": [
+   "100000014"
+  ],
+  "tipo": "error",
+  "comentario": "ukhafihoaeiaefio",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "reportes_errores/lenovo.jpg",
+  "fecha": "2026-06-12T15:32:35.229Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 33,
+ "fields": {
+  "public_id": "32166935-7e4b-4a46-90d2-1ff3c0308d17",
+  "usuario": [
+   "10000001"
+  ],
+  "tipo": "error",
+  "comentario": "Probando reporte de error",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-09-24T13:59:04.509Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 34,
+ "fields": {
+  "public_id": "90ee1d54-ee13-49c2-b2e0-28bfe67b335b",
+  "usuario": [
+   "10000001"
+  ],
+  "tipo": "error",
+  "comentario": "Probando reporte normal",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-09-24T13:59:04.526Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 35,
+ "fields": {
+  "public_id": "5ee54ad8-61dd-4462-83b4-b8d1bd8ecf82",
+  "usuario": [
+   "10000002"
+  ],
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 1 sobre las instalaciones deportivas y su mantenimiento.",
+  "anonimo": false,
+  "respuesta": "Gracias por tu aporte. Se ha remitido al comité de bienestar.",
+  "imagen": "",
+  "fecha": "2026-10-16T12:25:08.619Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 36,
+ "fields": {
+  "public_id": "049994c9-fd20-488c-a334-7450226a4efb",
+  "usuario": null,
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 2 sobre las instalaciones deportivas y su mantenimiento.",
+  "anonimo": true,
+  "respuesta": "Gracias por tu aporte. Se ha remitido al comité de bienestar.",
+  "imagen": "",
+  "fecha": "2026-10-16T12:25:08.626Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 37,
+ "fields": {
+  "public_id": "4519ea15-b326-43c3-9b17-7baf2ea74501",
+  "usuario": [
+   "10000004"
+  ],
+  "tipo": "Mejora",
+  "comentario": "Sugerencia de prueba número 3 sobre las instalaciones deportivas y su mantenimiento.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-10-16T12:25:08.633Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 38,
+ "fields": {
+  "public_id": "da60474c-2f62-438c-92b2-dfcc42f8fb1b",
+  "usuario": null,
+  "tipo": "Queja",
+  "comentario": "Sugerencia de prueba número 4 sobre las instalaciones deportivas y su mantenimiento.",
+  "anonimo": true,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-10-16T12:25:08.640Z"
+ }
+},
+{
+ "model": "usuarios.sugerencia",
+ "pk": 39,
+ "fields": {
+  "public_id": "46fb0660-b125-46f0-b819-31c3c321d091",
+  "usuario": [
+   "10000006"
+  ],
+  "tipo": "Felicitación",
+  "comentario": "Sugerencia de prueba número 5 sobre las instalaciones deportivas y su mantenimiento.",
+  "anonimo": false,
+  "respuesta": null,
+  "imagen": "",
+  "fecha": "2026-10-16T12:25:08.646Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 1,
+ "fields": {
+  "public_id": "9db9d231-336d-448d-bdc5-37b7ec128109",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: trofeo deportivo dorado del sena centro minero | Estilo: Afiche Deportivo SENA | Formato: 1:1 (1024x1024)",
+  "ip_origen": null,
+  "fecha": "2026-09-21T12:44:48.741Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 2,
+ "fields": {
+  "public_id": "aaac637b-2401-4bb6-9d37-e73f71903db2",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Balón de baloncesto brillante en la cancha del SENA | Estilo: Fotorealista HD | Formato: 16:9 (1024x576)",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:01:40.756Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 3,
+ "fields": {
+  "public_id": "25a0f148-3e16-4c69-aa7c-3a79f0ff4894",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Balón de baloncesto brillante en la cancha del SENA | Estilo: Fotorealista HD | Formato: 16:9 (1024x576)",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:02:53.254Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 4,
+ "fields": {
+  "public_id": "169fae52-1742-40c6-8fc1-b002833b5bab",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: de voleibol | Estilo: Afiche Deportivo SENA | Formato: 9:16 (576x1024)",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:03:25.363Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 5,
+ "fields": {
+  "public_id": "c245e9a3-18c8-447b-943a-0bbf0ad860de",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: genrame una imagen con el logo del sena de los equipod inscritos diciendo equipos incritos y asi | Estilo: Afiche Deportivo SENA | Formato: 1:1 (1024x1024)",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:07:50.054Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 6,
+ "fields": {
+  "public_id": "45a5819e-3bef-4ec4-8177-a32a733e78cd",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche de partidos inaugurales de interfichas SENA Centro Minero",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:21:59.033Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 7,
+ "fields": {
+  "public_id": "c31fd7aa-3449-453b-a54c-c65ee5e895dd",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Afiche de partidos inaugurales SENA Centro Minero | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:34:25.526Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 8,
+ "fields": {
+  "public_id": "7b858e86-2574-4e43-b285-dd2ee0b39861",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche de partidos inaugurales SENA Centro Minero",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:35:46.153Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 9,
+ "fields": {
+  "public_id": "19d0d786-e79d-42fd-97c1-e6871e1173d4",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Tigre de bengala rugiendo en la jungla | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:37:13.288Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 10,
+ "fields": {
+  "public_id": "518baf10-c99a-482e-ba26-13c4719cbe5f",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Aguila real volando sobre montañas nevadas | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-21T13:42:58.180Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 11,
+ "fields": {
+  "public_id": "0315cab6-f8c8-4f7c-a871-f23d99d8a943",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche oficial para torneo interfichas de fútbol sala",
+  "ip_origen": null,
+  "fecha": "2026-09-21T14:12:29.358Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 12,
+ "fields": {
+  "public_id": "12dee5c2-3e4d-442b-8172-4503681fb887",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche oficial para torneo interfichas de fútbol sala",
+  "ip_origen": null,
+  "fecha": "2026-09-21T14:12:59.650Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 13,
+ "fields": {
+  "public_id": "4a461e2f-4ce1-4317-a307-3b5a70acb128",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Afiche oficial para torneo interfichas de fútbol sala | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-21T16:50:18.096Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 14,
+ "fields": {
+  "public_id": "a7b7957e-ffb3-40f1-bd92-ed6887f8a6a0",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche oficial para torneo interfichas de fútbol sala",
+  "ip_origen": null,
+  "fecha": "2026-09-21T16:50:18.313Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 15,
+ "fields": {
+  "public_id": "a5687ddd-d906-4700-bf3c-dd79c135f6b6",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Trofeo dorado deportivo institucional con escudo del SENA | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-22T12:05:36.688Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 16,
+ "fields": {
+  "public_id": "e5fb3ee3-4323-48e3-bc61-28d28a163c03",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Torneo de voleibol mixto interfichas con balón iluminado | Estilo: Ilustración 3D",
+  "ip_origen": null,
+  "fecha": "2026-09-22T12:07:00.922Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 17,
+ "fields": {
+  "public_id": "9fc39a11-977d-4a0b-9daf-33f9cea95381",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Afiche oficial para torneo interfichas de fútbol sala | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-09-28T12:23:10.412Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 18,
+ "fields": {
+  "public_id": "fabb7f09-466f-4903-9d3d-06a22a1bb4be",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Trofeo dorado deportivo institucional con escudo del SENA",
+  "ip_origen": null,
+  "fecha": "2026-10-14T12:55:55.653Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 19,
+ "fields": {
+  "public_id": "9f955604-74a1-4f5e-8654-1a623f29c4c0",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inventario",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Admin Principal.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.289Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 20,
+ "fields": {
+  "public_id": "cff9a691-572a-4424-8fe8-ed9eb0e0a518",
+  "usuario": [
+   "10000001"
+  ],
+  "modulo": "Gimnasio",
+  "accion": "APROBAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Nombre1 Apellido1.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.312Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 21,
+ "fields": {
+  "public_id": "130e35cd-3cce-40a3-ba4e-a917eecedfd1",
+  "usuario": [
+   "10000002"
+  ],
+  "modulo": "Torneos",
+  "accion": "CONSULTAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Nombre2 Apellido2.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.330Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 22,
+ "fields": {
+  "public_id": "8d6cd7a9-5273-4c87-af7c-cbb24b476ee9",
+  "usuario": [
+   "10000003"
+  ],
+  "modulo": "Gimnasio",
+  "accion": "CREAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Nombre3 Apellido3.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.348Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 23,
+ "fields": {
+  "public_id": "434728d7-1a78-4ca5-b5ad-9f357dc020e6",
+  "usuario": [
+   "10000004"
+  ],
+  "modulo": "Salud",
+  "accion": "CREAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Nombre4 Apellido4.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.366Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 24,
+ "fields": {
+  "public_id": "614a8eb6-067c-4890-aba5-30d31a957a94",
+  "usuario": [
+   "10000005"
+  ],
+  "modulo": "Salud",
+  "accion": "APROBAR",
+  "descripcion": "Operacion de registro o modificacion realizada por Nombre5 Apellido5.",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-10-16T12:25:07.382Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 25,
+ "fields": {
+  "public_id": "014fb646-d3a3-4fa1-acd9-b15921eba504",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Afiche Oficial SENA",
+  "descripcion": "Afiche Deportivo Oficial generado para: Afiche oficial para torneo interfichas de fútbol sala",
+  "ip_origen": null,
+  "fecha": "2026-11-26T13:11:34.894Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 26,
+ "fields": {
+  "public_id": "89a4c488-5ea9-4e0e-b895-0c7f8019d773",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "IA_ASISTENTE",
+  "accion": "Generación de Imagen con IA",
+  "descripcion": "Prompt: Mascota Tux del SENA Centro Minero con medalla de oro | Estilo: Fotorealista HD",
+  "ip_origen": null,
+  "fecha": "2026-11-26T13:14:59.407Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 27,
+ "fields": {
+  "public_id": "aefb6144-26a8-4907-8803-a3e864e35773",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Database",
+  "accion": "EXPORT_DB_BACKUP",
+  "descripcion": "Respaldo estructurado generado (372 registros)",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-11-27T14:30:21.006Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 28,
+ "fields": {
+  "public_id": "3a078f56-058f-48fe-ae01-18a2154392ff",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Database",
+  "accion": "EXPORT_DB_BACKUP",
+  "descripcion": "Respaldo estructurado generado (373 registros)",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-11-27T14:30:22.901Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 29,
+ "fields": {
+  "public_id": "e2557025-065c-450d-852c-1c423b5e6932",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Database",
+  "accion": "RESTORE_DB_BACKUP",
+  "descripcion": "Respaldo restaurado (372 registros)",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-11-27T14:32:08.456Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 30,
+ "fields": {
+  "public_id": "3beeea07-8697-49ff-96bf-bd77ecfbdec3",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Database",
+  "accion": "EXPORT_DB_BACKUP",
+  "descripcion": "Respaldo estructurado generado (380 registros)",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-11-27T16:14:21.775Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 31,
+ "fields": {
+  "public_id": "0fc02b44-4cb5-4300-984a-291de1bc59f0",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Database",
+  "accion": "RESTORE_DB_BACKUP",
+  "descripcion": "Respaldo restaurado (380 registros)",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-11-27T16:14:41.279Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 32,
+ "fields": {
+  "public_id": "31d60ce0-4d34-4550-b7d3-c1b28706cc32",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #134 (Argentina - Ficha: 2901004 vs Canadá - Ficha: 2901005 (grupo)) | Ruta: /interfichas/partido/134/resultado/\n- Fecha partido: \"2026-12-02\" → \"2026-12-02\"\n- Hora partido: \"13:00:00\" → \"13:00\"\n- Goles local: \"—\" → \"2\"\n- Goles visitante: \"—\" → \"2\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:27:46.779Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 33,
+ "fields": {
+  "public_id": "3811ca5d-ce18-4986-b1cd-31c6332360e8",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #136 (Francia - Ficha: 2901014 vs Colombia - Ficha: 2901015 (grupo)) | Ruta: /interfichas/partido/136/resultado/\n- Fecha partido: \"2026-12-03\" → \"2026-12-03\"\n- Hora partido: \"13:00:00\" → \"13:00\"\n- Goles local: \"—\" → \"1\"\n- Goles visitante: \"—\" → \"1\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:27:57.681Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 34,
+ "fields": {
+  "public_id": "8e0d3a8d-7ef8-459f-8cbd-69f483e8f8e8",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #133 (Paraguay - Ficha: 2901011 vs Uruguay - Ficha: 2901012 (grupo)) | Ruta: /interfichas/partido/133/resultado/\n- Fecha partido: \"2026-12-02\" → \"2026-12-02\"\n- Hora partido: \"09:30:00\" → \"09:30\"\n- Goles local: \"—\" → \"2\"\n- Goles visitante: \"—\" → \"1\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:28:09.873Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 35,
+ "fields": {
+  "public_id": "ece931ce-5060-439f-a393-07f29c19ed57",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #135 (Brasil - Ficha: 2901009 vs Noruega - Ficha: 2901010 (grupo)) | Ruta: /interfichas/partido/135/resultado/\n- Fecha partido: \"2026-12-03\" → \"2026-12-03\"\n- Hora partido: \"09:30:00\" → \"09:30\"\n- Goles local: \"—\" → \"2\"\n- Goles visitante: \"—\" → \"1\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:29:21.622Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 36,
+ "fields": {
+  "public_id": "4d3376a9-1055-44bb-bddb-1291c7ac2547",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #158 (Brasil - Ficha: 2901009 vs Noruega - Ficha: 2901010 (cuartos)) | Ruta: /interfichas/torneo/16/cuartos/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Cuartos de Final\"\n- Equipo local: \"Brasil - Ficha: 2901009\"\n- Equipo visitante: \"Noruega - Ficha: 2901010\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:34:02.406Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 37,
+ "fields": {
+  "public_id": "8904fda5-2f8b-420d-b1df-97bc925bbbf8",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #159 (Paraguay - Ficha: 2901011 vs Canadá - Ficha: 2901005 (cuartos)) | Ruta: /interfichas/torneo/16/cuartos/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Cuartos de Final\"\n- Equipo local: \"Paraguay - Ficha: 2901011\"\n- Equipo visitante: \"Canadá - Ficha: 2901005\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:34:02.422Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 38,
+ "fields": {
+  "public_id": "04a6d6b0-62fe-40ac-91e4-168b7674d134",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #160 (Alemania - Ficha: 2901002 vs Colombia - Ficha: 2901015 (cuartos)) | Ruta: /interfichas/torneo/16/cuartos/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Cuartos de Final\"\n- Equipo local: \"Alemania - Ficha: 2901002\"\n- Equipo visitante: \"Colombia - Ficha: 2901015\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:34:02.437Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 39,
+ "fields": {
+  "public_id": "6eeae691-18a4-4e79-8960-5e853eea8ed8",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #161 (Inglaterra - Ficha: 2901008 vs Argentina - Ficha: 2901004 (cuartos)) | Ruta: /interfichas/torneo/16/cuartos/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Cuartos de Final\"\n- Equipo local: \"Inglaterra - Ficha: 2901008\"\n- Equipo visitante: \"Argentina - Ficha: 2901004\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:34:02.449Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 40,
+ "fields": {
+  "public_id": "15432d51-ad60-43aa-aa36-095489063167",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #158 (Brasil - Ficha: 2901009 vs Noruega - Ficha: 2901010 (cuartos)) | Ruta: /interfichas/partido/158/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"09:30\"\n- Goles local: \"—\" → \"2\"\n- Goles visitante: \"—\" → \"2\"\n- Penales local: \"—\" → \"4\"\n- Penales visitante: \"—\" → \"3\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:44:19.275Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 41,
+ "fields": {
+  "public_id": "6a410097-9bf0-4fb3-93e1-ed2427261ebf",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #159 (Paraguay - Ficha: 2901011 vs Canadá - Ficha: 2901005 (cuartos)) | Ruta: /interfichas/partido/159/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"10:20\"\n- Goles local: \"—\" → \"8\"\n- Goles visitante: \"—\" → \"1\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:44:51.307Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 42,
+ "fields": {
+  "public_id": "bdc115ac-c48c-4f17-b89d-d6f96e6e0576",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #160 (Alemania - Ficha: 2901002 vs Colombia - Ficha: 2901015 (cuartos)) | Ruta: /interfichas/partido/160/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"11:10\"\n- Goles local: \"—\" → \"3\"\n- Goles visitante: \"—\" → \"0\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:45:47.803Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 43,
+ "fields": {
+  "public_id": "ac023cfb-62f4-44b1-92f0-2efc92b58419",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #161 (Inglaterra - Ficha: 2901008 vs Argentina - Ficha: 2901004 (cuartos)) | Ruta: /interfichas/partido/161/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"00:00\"\n- Goles local: \"—\" → \"1\"\n- Goles visitante: \"—\" → \"6\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:46:23.412Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 44,
+ "fields": {
+  "public_id": "abf42d44-0e65-454f-940d-aeb80b56339d",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #162 (Brasil - Ficha: 2901009 vs Argentina - Ficha: 2901004 (semifinal)) | Ruta: /interfichas/torneo/16/siguiente/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Semifinal\"\n- Equipo local: \"Brasil - Ficha: 2901009\"\n- Equipo visitante: \"Argentina - Ficha: 2901004\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:46:30.428Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 45,
+ "fields": {
+  "public_id": "7bfe245a-bcfe-4111-ba40-4fa8f71c706d",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #163 (Paraguay - Ficha: 2901011 vs Alemania - Ficha: 2901002 (semifinal)) | Ruta: /interfichas/torneo/16/siguiente/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Semifinal\"\n- Equipo local: \"Paraguay - Ficha: 2901011\"\n- Equipo visitante: \"Alemania - Ficha: 2901002\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:46:30.441Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 46,
+ "fields": {
+  "public_id": "de8e5e6f-ca9a-45ba-af77-8fb2895d2c47",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #162 (Brasil - Ficha: 2901009 vs Argentina - Ficha: 2901004 (semifinal)) | Ruta: /interfichas/partido/162/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"09:30\"\n- Goles local: \"—\" → \"0\"\n- Goles visitante: \"—\" → \"5\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:48:44.319Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 47,
+ "fields": {
+  "public_id": "f1ebda6d-0133-41c4-8470-a438840ec750",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "ACTUALIZAR",
+  "descripcion": "Partido interfichas #163 (Paraguay - Ficha: 2901011 vs Alemania - Ficha: 2901002 (semifinal)) | Ruta: /interfichas/partido/163/resultado/\n- Fecha partido: \"—\" → \"2026-12-11\"\n- Hora partido: \"—\" → \"10:20\"\n- Goles local: \"—\" → \"3\"\n- Goles visitante: \"—\" → \"2\"\n- Jugado: \"No\" → \"Sí\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:49:08.724Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 48,
+ "fields": {
+  "public_id": "ce2db6e9-b2c6-4664-ac95-078c71b0e47a",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #164 (Brasil - Ficha: 2901009 vs Alemania - Ficha: 2901002 (tercer_puesto)) | Ruta: /interfichas/torneo/16/siguiente/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Tercer y cuarto puesto\"\n- Equipo local: \"Brasil - Ficha: 2901009\"\n- Equipo visitante: \"Alemania - Ficha: 2901002\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Detalles de Sanciones: \"Partido por el tercer y cuarto puesto\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:49:12.629Z"
+ }
+},
+{
+ "model": "usuarios.historialaccion",
+ "pk": 49,
+ "fields": {
+  "public_id": "1825223d-7f38-4b7a-a16f-c68298b014ba",
+  "usuario": [
+   "0000000000"
+  ],
+  "modulo": "Inter-Fichas",
+  "accion": "CREAR",
+  "descripcion": "Partido interfichas #165 (Argentina - Ficha: 2901004 vs Paraguay - Ficha: 2901011 (final)) | Ruta: /interfichas/torneo/16/siguiente/\n- Torneo: \"Inter-fichas Futbol (Fútbol)\"\n- Fase: \"Final\"\n- Equipo local: \"Argentina - Ficha: 2901004\"\n- Equipo visitante: \"Paraguay - Ficha: 2901011\"\n- Marcador No Aplica (Ajedrez): \"No\"\n- Amarillas Local: \"0\"\n- Amarillas Visitante: \"0\"\n- Rojas Local: \"0\"\n- Rojas Visitante: \"0\"\n- Azules Local (Fútsal): \"0\"\n- Azules Visitante (Fútsal): \"0\"\n- Jugado: \"No\"",
+  "ip_origen": "127.0.0.1",
+  "fecha": "2026-12-11T12:49:12.648Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 1,
+ "fields": {
+  "public_id": "50bd0b63-2cd2-4e80-80b2-cae7a3be753b",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Balón Baloncesto",
+  "mensaje": "El usuario Nombre14 Apellido14 (100000014) ha registrado la devolución de 1 unidad(es) de 'Balón Baloncesto'. Estado: Bueno.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-10-15T11:38:14.946Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 2,
+ "fields": {
+  "public_id": "e406e607-79bd-42b2-9749-8814b34d5fb4",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Bienvenido a SportMax, Admin",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": true,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.302Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 3,
+ "fields": {
+  "public_id": "f172913c-8b73-4866-a8d2-fef8b82f303a",
+  "usuario": [
+   "10000001"
+  ],
+  "titulo": "Bienvenido a SportMax, Nombre1",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": false,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.319Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 4,
+ "fields": {
+  "public_id": "1d8e2dce-73ec-40cf-b9ee-01d4d8a7b7c5",
+  "usuario": [
+   "10000002"
+  ],
+  "titulo": "Bienvenido a SportMax, Nombre2",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": true,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.341Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 5,
+ "fields": {
+  "public_id": "a5b12f5f-bac3-43ca-bf03-3c62129bd02c",
+  "usuario": [
+   "10000003"
+  ],
+  "titulo": "Bienvenido a SportMax, Nombre3",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": true,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.357Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 6,
+ "fields": {
+  "public_id": "44da7807-d774-4aa9-b586-60f10518b31f",
+  "usuario": [
+   "10000004"
+  ],
+  "titulo": "Bienvenido a SportMax, Nombre4",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": true,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.374Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 7,
+ "fields": {
+  "public_id": "3e256f74-584b-47f9-ab48-61e497478d63",
+  "usuario": [
+   "10000005"
+  ],
+  "titulo": "Bienvenido a SportMax, Nombre5",
+  "mensaje": "Tu cuenta se encuentra activa en el sistema de gestion deportiva institucional.",
+  "tipo": "info",
+  "icono": "fa-bell",
+  "leida": false,
+  "enlace": "/perfil/",
+  "fecha_creacion": "2026-10-16T12:25:07.390Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 8,
+ "fields": {
+  "public_id": "a09a5743-a99b-42f5-af8f-f0aec3dc55e1",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Set de Pesas Mancuernas 10kg",
+  "mensaje": "El usuario Nombre7 Apellido7 (10000007) ha registrado la devolución de 1 unidad(es) de 'Set de Pesas Mancuernas 10kg'. Estado: Bueno.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-11-26T12:58:49.086Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 9,
+ "fields": {
+  "public_id": "c59513f7-4902-4172-9705-159a8b0ebc96",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Elemento no identificado",
+  "mensaje": "El usuario Nombre5 Apellido5 (10000005) ha registrado la devolución de 1 unidad(es) de 'Elemento no identificado'. Estado: Regular.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-11-26T13:10:45.638Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 10,
+ "fields": {
+  "public_id": "b6cf03dc-0d1b-4842-97d3-cf9984b7c892",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Elemento no identificado",
+  "mensaje": "El usuario Nombre8 Apellido8 (10000008) ha registrado la devolución de 1 unidad(es) de 'Elemento no identificado'. Estado: Bueno.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-11-26T13:11:09.126Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 11,
+ "fields": {
+  "public_id": "020e09a6-9594-4f14-be9e-3619a0c24b10",
+  "usuario": [
+   "1145424355"
+  ],
+  "titulo": "Registro de Sanción Disciplinaria",
+  "mensaje": "Se ha registrado una sanción (Perdida) del 27/11/2026 al 12/12/2026.",
+  "tipo": "danger",
+  "icono": "fa-gavel",
+  "leida": true,
+  "enlace": "/inventario/sanciones/",
+  "fecha_creacion": "2026-11-26T16:09:42.257Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 12,
+ "fields": {
+  "public_id": "29dc6c6e-dd18-4e45-9bff-849dffec4c7c",
+  "usuario": [
+   "1145424355"
+  ],
+  "titulo": "Sanción levantada / cerrada",
+  "mensaje": "Tu sanción disciplinaria (Perdida) ha sido cerrada por la administración.",
+  "tipo": "success",
+  "icono": "fa-check-circle",
+  "leida": true,
+  "enlace": "/inventario/sanciones/",
+  "fecha_creacion": "2026-11-26T16:09:47.569Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 13,
+ "fields": {
+  "public_id": "2ecd257f-8fed-4da2-baef-18bf710ef83b",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Elemento no identificado",
+  "mensaje": "El usuario Nombre1 Apellido1 (10000001) ha registrado la devolución de 1 unidad(es) de 'Elemento no identificado'. Estado: Bueno.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-11-26T16:32:57.500Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 14,
+ "fields": {
+  "public_id": "bd4ba69d-5c16-4752-84d0-ac0079455eeb",
+  "usuario": [
+   "10000004"
+  ],
+  "titulo": "Sanción levantada / cerrada",
+  "mensaje": "Tu sanción disciplinaria (Daño de material deportivo) ha sido cerrada por la administración.",
+  "tipo": "success",
+  "icono": "fa-check-circle",
+  "leida": false,
+  "enlace": "/inventario/sanciones/",
+  "fecha_creacion": "2026-11-26T16:36:38.783Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 15,
+ "fields": {
+  "public_id": "5a201837-2bff-4096-aa73-5d3c96920f68",
+  "usuario": [
+   "1145424355"
+  ],
+  "titulo": "Sanción levantada / cerrada",
+  "mensaje": "Tu sanción disciplinaria (Perdida) ha sido cerrada por la administración.",
+  "tipo": "success",
+  "icono": "fa-check-circle",
+  "leida": true,
+  "enlace": "/inventario/sanciones/",
+  "fecha_creacion": "2026-11-26T16:37:01.874Z"
+ }
+},
+{
+ "model": "usuarios.notificacion",
+ "pk": 16,
+ "fields": {
+  "public_id": "ad970031-5c10-4190-b82a-ec2bbeb70124",
+  "usuario": [
+   "0000000000"
+  ],
+  "titulo": "Devolución: Balón de Fútbol Golty N° 5",
+  "mensaje": "El usuario Andres Felipe Sanchez Tinjaca (1058353876) ha registrado la devolución de 1 unidad(es) de 'Balón de Fútbol Golty N° 5'. Estado: Bueno.",
+  "tipo": "info",
+  "icono": "fa-undo",
+  "leida": true,
+  "enlace": "/inventario/devoluciones/",
+  "fecha_creacion": "2026-11-27T14:40:00.833Z"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 1,
+ "fields": {
+  "public_id": "c291094a-b26d-42f8-901c-18a91c078156",
+  "usuario": [
+   "0000000000"
+  ],
+  "fecha_aceptacion": "2026-05-28T14:02:58.290Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 2,
+ "fields": {
+  "public_id": "c291094a-b26d-42f8-901c-18a91c078156",
+  "usuario": [
+   "100000014"
+  ],
+  "fecha_aceptacion": "2026-06-03T13:22:25.712Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 3,
+ "fields": {
+  "public_id": "16ec1adb-adba-485c-b280-ecbd3ad55865",
+  "usuario": [
+   "1145424355"
+  ],
+  "fecha_aceptacion": "2026-09-24T13:48:30.756Z",
+  "direccion_ip": null,
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 4,
+ "fields": {
+  "public_id": "40b8ab99-e614-4956-b3ad-f1309459f6b8",
+  "usuario": [
+   "10000001"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.254Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 5,
+ "fields": {
+  "public_id": "16cc3b85-685b-4b61-b080-aa295645ad4f",
+  "usuario": [
+   "10000002"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.262Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 6,
+ "fields": {
+  "public_id": "3fa357d5-a42b-43f1-816c-495420d22dfe",
+  "usuario": [
+   "10000003"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.269Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 7,
+ "fields": {
+  "public_id": "0e941dfc-f47a-4027-8afd-0439f6b8fce3",
+  "usuario": [
+   "10000004"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.275Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 8,
+ "fields": {
+  "public_id": "79f5aa10-e23d-4309-8398-2bd4b4e61e9b",
+  "usuario": [
+   "10000005"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.281Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 9,
+ "fields": {
+  "public_id": "33ff82b0-1d85-4194-aa46-c59904a6aac6",
+  "usuario": [
+   "10000006"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.287Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habeasdataconsent",
+ "pk": 10,
+ "fields": {
+  "public_id": "24f5c067-48eb-4054-be68-24e32a4bffb6",
+  "usuario": [
+   "10000007"
+  ],
+  "fecha_aceptacion": "2026-10-16T12:25:08.293Z",
+  "direccion_ip": "127.0.0.1",
+  "acepta": true,
+  "version_politica": "1.0"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 11,
+ "fields": {
+  "public_id": "46aec888-d84a-4275-8fd9-f515e89087aa",
+  "titulo": "Hidratación Diaria",
+  "categoria": "hidratacion",
+  "descripcion": "El agua es esencial para todas las funciones del organismo. Mantenerse bien hidratado mejora el rendimiento físico, la concentración mental, ayuda a regular la temperatura corporal y facilita la digestión y eliminación de toxinas.",
+  "consejos": "Toma al menos 2-3 litros de agua al día.\nLleva contigo siempre un termo de agua reutilizable a las aulas y gimnasio.\nBebe agua antes, durante y después de cualquier actividad física.\nNo esperes a tener sed para beber agua; la sed es un síntoma temprano de deshidratación.",
+  "imagen": "habitos/imagenes/hidratacion_optima.jpg",
+  "icono_css": "bi-droplet-half",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.857Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.485Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 12,
+ "fields": {
+  "public_id": "46aec888-d84a-4275-8fd9-f515e89087aa",
+  "titulo": "Higiene y Calidad del Sueño",
+  "categoria": "sueno",
+  "descripcion": "El sueño reparador de calidad es fundamental para la recuperación muscular, la consolidación de la memoria y la salud del sistema inmunitario. No dormir lo suficiente está asociado a menor productividad, fatiga crónica y mayor nivel de estrés.",
+  "consejos": "Duerme entre 7 y 8 horas continuas todas las noches.\nEstablece un horario fijo para acostarte y levantarte, incluso los fines de semana.\nMantén tu habitación completamente oscura, silenciosa y a una temperatura agradable.\nEvita usar teléfonos móviles, tabletas o computadores al menos 1 hora antes de dormir.",
+  "imagen": "habitos/imagenes/higiene_sueno.jpg",
+  "icono_css": "bi-moon-stars",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.864Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.506Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 13,
+ "fields": {
+  "public_id": "46aec888-d84a-4275-8fd9-f515e89087aa",
+  "titulo": "Nutrición Balanceada",
+  "categoria": "alimentacion",
+  "descripcion": "Una alimentación saludable proporciona los nutrientes necesarios para el correcto funcionamiento de nuestro cuerpo. Priorizar alimentos frescos y naturales nos protege contra enfermedades crónicas no transmisibles y mejora la vitalidad.",
+  "consejos": "Asegúrate de incluir una porción de proteína magra, verduras y frutas en tus comidas principales.\nReduce al mínimo el consumo de alimentos ultraprocesados, gaseosas y azúcares añadidos.\nPlanifica tus porciones diarias según tu nivel de entrenamiento y actividad física.",
+  "imagen": "habitos/imagenes/alimentacion_consciente.jpg",
+  "icono_css": "bi-egg-fried",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.870Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.479Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 14,
+ "fields": {
+  "public_id": "46aec888-d84a-4275-8fd9-f515e89087aa",
+  "titulo": "Salud Mental y Manejo de Estrés",
+  "categoria": "mental",
+  "descripcion": "La salud mental es tan importante como la física. Aprender a gestionar el estrés académico y laboral previene trastornos como la ansiedad y el agotamiento mental (burnout), mejorando nuestras relaciones y bienestar general.",
+  "consejos": "Dedica al menos 10 minutos al día a respirar profundamente o realizar meditación guiada.\nMantén un equilibrio saludable entre el tiempo de estudio, la actividad deportiva y el ocio.\nHabla abiertamente sobre tus emociones con amigos, familiares o psicólogos si te sientes abrumado.",
+  "imagen": "habitos/imagenes/salud_emocional.jpg",
+  "icono_css": "bi-emoji-smile",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.875Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.491Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 15,
+ "fields": {
+  "public_id": "fe5ce87e-5557-4537-91f3-1f0dd4c4e401",
+  "titulo": "Hidratación Óptima",
+  "categoria": "hidratacion",
+  "descripcion": "Beber agua a lo largo del día mantiene el rendimiento físico y mental.",
+  "consejos": "2 a 3 litros al día\nLlevar termo propio",
+  "imagen": "habitos/imagenes/hidratacion_optima.jpg",
+  "icono_css": "bi-heart-pulse",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.304Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.488Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 16,
+ "fields": {
+  "public_id": "8ae2ca02-8377-4496-a868-279613be6cad",
+  "titulo": "Higiene del Sueño",
+  "categoria": "sueno",
+  "descripcion": "Dormir de 7 a 8 horas diarias para reparar fibras musculares.",
+  "consejos": "Horario fijo\nSin pantallas 1h antes",
+  "imagen": "habitos/imagenes/higiene_sueno.jpg",
+  "icono_css": "bi-heart-pulse",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.310Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.499Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 17,
+ "fields": {
+  "public_id": "10172ab1-642f-4abb-b304-8697dd769400",
+  "titulo": "Pausas Activas",
+  "categoria": "ejercicio",
+  "descripcion": "Estiramientos breves durante las jornadas académicas.",
+  "consejos": "Cada 2 horas\nEstirar cuello y espalda",
+  "imagen": "habitos/imagenes/pausas_activas.jpg",
+  "icono_css": "bi-heart-pulse",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.317Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.482Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 18,
+ "fields": {
+  "public_id": "d94aecab-c613-451f-b13b-05cc70121cea",
+  "titulo": "Alimentación Consciente",
+  "categoria": "alimentacion",
+  "descripcion": "Incluir porciones adecuadas de vegetales, proteínas y carbohidratos.",
+  "consejos": "5 porciones de frutas/verduras\nReducir azúcares",
+  "imagen": "habitos/imagenes/alimentacion_consciente.jpg",
+  "icono_css": "bi-heart-pulse",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.324Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.473Z"
+ }
+},
+{
+ "model": "habitos_saludables.habitosaludable",
+ "pk": 19,
+ "fields": {
+  "public_id": "e6ba6e22-0a4e-487b-8973-65c169c8a031",
+  "titulo": "Salud y Gestión Emocional",
+  "categoria": "mental",
+  "descripcion": "Prácticas de respiración y descanso activo frente al estrés.",
+  "consejos": "Técnicas de respiración diafragmática\nEsparcimiento",
+  "imagen": "habitos/imagenes/salud_emocional.jpg",
+  "icono_css": "bi-heart-pulse",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.332Z",
+  "fecha_actualizacion": "2026-11-27T03:29:45.496Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 6,
+ "fields": {
+  "public_id": "b7f54fa9-5dd9-4019-b40d-47c68f7fd8fb",
+  "nombre": "Rutina de Cardio y Quema de Grasa",
+  "nivel": "principiante",
+  "objetivo": "cardio",
+  "descripcion": "Rutina dinámica diseñada para activar el metabolismo, mejorar la resistencia cardiovascular y promover el gasto calórico de forma sencilla sin equipamiento.",
+  "duracion_minutos": 20,
+  "ejercicios": "Jumping Jacks (3 series de 30 segundos)\nSentadillas libres con el peso corporal (3 series de 15 repeticiones)\nRodillas al pecho / Skip medio (3 series de 30 segundos)\nFlexiones de rodillas / Escaladores (3 series de 20 segundos)\nDescanso de 1 minuto entre cada serie completa.",
+  "imagen": "rutinas/imagenes/cardio_hiit_minero.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.881Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 7,
+ "fields": {
+  "public_id": "b7f54fa9-5dd9-4019-b40d-47c68f7fd8fb",
+  "nombre": "Rutina de Calistenia y Fuerza Corporal",
+  "nivel": "intermedio",
+  "objetivo": "fuerza",
+  "descripcion": "Rutina enfocada en desarrollar fuerza funcional y tono muscular utilizando únicamente la resistencia del propio peso del cuerpo.",
+  "duracion_minutos": 30,
+  "ejercicios": "Flexiones de pecho estándar / Push-ups (4 series de 12 repeticiones)\nSentadillas con salto / Jump Squats (4 series de 15 repeticiones)\nZancadas alternadas hacia atrás (4 series de 10 repeticiones por pierna)\nFondos en silla o banco / Tricep Dips (4 series de 12 repeticiones)\nPlancha abdominal clásica (4 series de 45 segundos).",
+  "imagen": "rutinas/imagenes/fuerza_tren_superior.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.887Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 8,
+ "fields": {
+  "public_id": "b7f54fa9-5dd9-4019-b40d-47c68f7fd8fb",
+  "nombre": "Rutina de Flexibilidad y Postura",
+  "nivel": "principiante",
+  "objetivo": "flexibilidad",
+  "descripcion": "Rutina de estiramientos orientada a aliviar tensiones musculares acumuladas por estar sentado durante las clases, mejorando la postura y la movilidad articular.",
+  "duracion_minutos": 15,
+  "ejercicios": "Estiramiento de isquiotibiales sentado (2 series de 30 segundos)\nEstiramiento de flexores de cadera en zancada (2 series de 30 segundos por lado)\nEstiramiento de pecho y hombros contra pared (2 series de 30 segundos)\nPostura del niño / Child's pose (Estiramiento lumbar - mantener 2 minutos)\nRotaciones espinales tumbado (1 minuto por cada lado).",
+  "imagen": "rutinas/imagenes/acondicionamiento_general.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.892Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 9,
+ "fields": {
+  "public_id": "4dad97a3-a07b-4e7e-b008-1ba520fa1336",
+  "nombre": "Acondicionamiento General",
+  "nivel": "principiante",
+  "objetivo": "bienestar",
+  "descripcion": "Rutina ideal para aprendices que inician actividad física.",
+  "duracion_minutos": 35,
+  "ejercicios": "10 Sentadillas\n10 Flexiones inclinadas\n30s Plancha",
+  "imagen": "rutinas/imagenes/acondicionamiento_general.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.381Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 10,
+ "fields": {
+  "public_id": "3e7bcda9-9831-483b-92fa-2834ba5f4521",
+  "nombre": "Fuerza Tren Superior",
+  "nivel": "intermedio",
+  "objetivo": "fuerza",
+  "descripcion": "Desarrollo de fuerza en pectorales, hombros y brazos.",
+  "duracion_minutos": 45,
+  "ejercicios": "15 Flexiones de pecho\n12 Fondos en banca\n12 Dominadas asistidas",
+  "imagen": "rutinas/imagenes/fuerza_tren_superior.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.389Z"
+ }
+},
+{
+ "model": "habitos_saludables.rutinafisica",
+ "pk": 11,
+ "fields": {
+  "public_id": "fda0512e-b210-486f-bc5c-7ca5640d3c53",
+  "nombre": "Cardio HIIT Minero",
+  "nivel": "avanzado",
+  "objetivo": "cardio",
+  "descripcion": "Entrenamiento de intervalos de alta intensidad para resistencia.",
+  "duracion_minutos": 30,
+  "ejercicios": "40s Burpees\n20s Descanso\n40s Jumping Jacks\n20s Descanso",
+  "imagen": "rutinas/imagenes/cardio_hiit_minero.jpg",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.398Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 1,
+ "fields": {
+  "public_id": "69795613-1ae6-4606-b709-59ecc56b9dc0",
+  "nombre": "Agua",
+  "categoria": "agua",
+  "nivel_piramide": 1,
+  "beneficios": "Hidratación esencial para el cuerpo",
+  "cantidad_recomendada": "2 a 3 litros diarios",
+  "ejemplos": "Agua natural",
+  "imagen": "nutricion/imagenes/agua_natural.jpg",
+  "color_tarjeta": "#2196F3",
+  "activo": true,
+  "fecha_creacion": "2026-06-03T14:06:55.778Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 2,
+ "fields": {
+  "public_id": "69795613-1ae6-4606-b709-59ecc56b9dc0",
+  "nombre": "Cereales y Tubérculos",
+  "categoria": "cereales",
+  "nivel_piramide": 1,
+  "beneficios": "Principal fuente de energía",
+  "cantidad_recomendada": "4 a 6 porciones diarias",
+  "ejemplos": "Avena, Arroz, Papa",
+  "imagen": "nutricion/imagenes/cereales_integrales.jpg",
+  "color_tarjeta": "#FFC107",
+  "activo": true,
+  "fecha_creacion": "2026-06-03T14:06:55.788Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 3,
+ "fields": {
+  "public_id": "69795613-1ae6-4606-b709-59ecc56b9dc0",
+  "nombre": "Frutas y Verduras",
+  "categoria": "frutas",
+  "nivel_piramide": 2,
+  "beneficios": "Aportan vitaminas y minerales",
+  "cantidad_recomendada": "Al menos 5 porciones diarias",
+  "ejemplos": "Manzana, Brócoli, Zanahoria",
+  "imagen": "nutricion/imagenes/frutas_vegetales.jpg",
+  "color_tarjeta": "#4CAF50",
+  "activo": true,
+  "fecha_creacion": "2026-06-03T14:06:55.795Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 4,
+ "fields": {
+  "public_id": "69795613-1ae6-4606-b709-59ecc56b9dc0",
+  "nombre": "Proteínas y Lácteos",
+  "categoria": "proteinas",
+  "nivel_piramide": 3,
+  "beneficios": "Construcción y reparación de tejidos",
+  "cantidad_recomendada": "2 a 3 porciones diarias",
+  "ejemplos": "Pollo, Pescado, Huevos, Queso",
+  "imagen": "nutricion/imagenes/proteinas_magras.jpg",
+  "color_tarjeta": "#F44336",
+  "activo": true,
+  "fecha_creacion": "2026-06-03T14:06:55.801Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 5,
+ "fields": {
+  "public_id": "69795613-1ae6-4606-b709-59ecc56b9dc0",
+  "nombre": "Grasas y Azúcares",
+  "categoria": "azucares",
+  "nivel_piramide": 5,
+  "beneficios": "Consumo ocasional",
+  "cantidad_recomendada": "Consumo muy moderado",
+  "ejemplos": "Dulces, Mantequilla, Postres",
+  "imagen": "nutricion/imagenes/grasas_saludables.jpg",
+  "color_tarjeta": "#9C27B0",
+  "activo": true,
+  "fecha_creacion": "2026-06-03T14:06:55.807Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 6,
+ "fields": {
+  "public_id": "b4b9e0e1-a6a4-4ba5-abe2-c5fd73cc5ebd",
+  "nombre": "Agua Natural",
+  "categoria": "agua",
+  "nivel_piramide": 1,
+  "beneficios": "Base fundamental de hidratación celular.",
+  "cantidad_recomendada": "2 a 3 litros al día",
+  "ejemplos": "Agua pura, infusiones sin azúcar",
+  "imagen": "nutricion/imagenes/agua_natural.jpg",
+  "color_tarjeta": "#0284c7",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.344Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 7,
+ "fields": {
+  "public_id": "1ef64ca2-231d-47d7-ba57-4dfd50dccb9a",
+  "nombre": "Cereales Integrales",
+  "categoria": "cereales",
+  "nivel_piramide": 1,
+  "beneficios": "Energía de liberación prolongada.",
+  "cantidad_recomendada": "4 a 6 porciones diarias",
+  "ejemplos": "Avena en hojuelas, arroz integral, quinua",
+  "imagen": "nutricion/imagenes/cereales_integrales.jpg",
+  "color_tarjeta": "#0284c7",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.351Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 8,
+ "fields": {
+  "public_id": "918a1bc1-d8ba-4da2-97e3-0492fa777b21",
+  "nombre": "Frutas y Vegetales",
+  "categoria": "frutas",
+  "nivel_piramide": 2,
+  "beneficios": "Aporte de micronutrientes, fibra y antioxidantes.",
+  "cantidad_recomendada": "5 porciones al día",
+  "ejemplos": "Manzanas, naranjas, espinacas, zanahorias",
+  "imagen": "nutricion/imagenes/frutas_vegetales.jpg",
+  "color_tarjeta": "#0284c7",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.356Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 9,
+ "fields": {
+  "public_id": "1c48a6a0-8609-423a-8e70-aae170790fd2",
+  "nombre": "Proteínas Magras",
+  "categoria": "proteinas",
+  "nivel_piramide": 3,
+  "beneficios": "Construcción y recuperación de tejido muscular.",
+  "cantidad_recomendada": "2 a 3 porciones al día",
+  "ejemplos": "Pechuga de pollo, huevos, pescado, legumbres",
+  "imagen": "nutricion/imagenes/proteinas_magras.jpg",
+  "color_tarjeta": "#0284c7",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.363Z"
+ }
+},
+{
+ "model": "habitos_saludables.piramidenutricional",
+ "pk": 10,
+ "fields": {
+  "public_id": "52c14ae6-7832-42e0-884f-624372a44143",
+  "nombre": "Grasas Saludables",
+  "categoria": "grasas",
+  "nivel_piramide": 4,
+  "beneficios": "Salud cardiovascular y hormonal.",
+  "cantidad_recomendada": "1 a 2 porciones al día",
+  "ejemplos": "Aguacate, frutos secos, aceite de oliva",
+  "imagen": "nutricion/imagenes/grasas_saludables.jpg",
+  "color_tarjeta": "#0284c7",
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.368Z"
+ }
+},
+{
+ "model": "habitos_saludables.materialapoyo",
+ "pk": 1,
+ "fields": {
+  "public_id": "de4d26ee-fb31-4915-add8-cf0c2ad1bdce",
+  "titulo": "Guía de Nutrición Deportiva SENA",
+  "descripcion": "Manual técnico con recomendaciones nutricionales específicas para aprendices deportistas.",
+  "tipo_contenido": "pdf",
+  "archivo": "materiales/archivos/Guia_Nutricion_Deportiva_SENA.pdf",
+  "url_video": null,
+  "imagen_portada": "",
+  "autor": "SENA",
+  "fecha_publicacion": "2026-07-03",
+  "descargas": 0,
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.921Z"
+ }
+},
+{
+ "model": "habitos_saludables.materialapoyo",
+ "pk": 2,
+ "fields": {
+  "public_id": "de4d26ee-fb31-4915-add8-cf0c2ad1bdce",
+  "titulo": "Manual de Higiene del Sueño",
+  "descripcion": "Documento con consejos prácticos para optimizar el descanso nocturno y rendir mejor en la formación.",
+  "tipo_contenido": "pdf",
+  "archivo": "materiales/archivos/Manual_Higiene_del_Sueno_SENA.pdf",
+  "url_video": null,
+  "imagen_portada": "",
+  "autor": "SENA",
+  "fecha_publicacion": "2026-07-03",
+  "descargas": 0,
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.927Z"
+ }
+},
+{
+ "model": "habitos_saludables.materialapoyo",
+ "pk": 3,
+ "fields": {
+  "public_id": "de4d26ee-fb31-4915-add8-cf0c2ad1bdce",
+  "titulo": "Infografía de Pausas Activas",
+  "descripcion": "Ejercicios de estiramiento y movilidad rápida recomendados durante las horas de estudio.",
+  "tipo_contenido": "pdf",
+  "archivo": "materiales/archivos/Infografia_Pausas_Activas_SENA.pdf",
+  "url_video": null,
+  "imagen_portada": "",
+  "autor": "SENA",
+  "fecha_publicacion": "2026-07-03",
+  "descargas": 0,
+  "activo": true,
+  "fecha_creacion": "2026-07-03T15:37:44.934Z"
+ }
+},
+{
+ "model": "habitos_saludables.materialapoyo",
+ "pk": 4,
+ "fields": {
+  "public_id": "ed90a864-37f3-4ab8-9336-b0c16fa2c07a",
+  "titulo": "Guía Institucional de Nutrición y Actividad Física SENA",
+  "descripcion": "Manual completo de buenas prácticas nutricionales para aprendices.",
+  "tipo_contenido": "pdf",
+  "archivo": "materiales/archivos/Guia_Nutricion_Deportiva_SENA.pdf",
+  "url_video": null,
+  "imagen_portada": "",
+  "autor": "Bienestar al Aprendiz SENA",
+  "fecha_publicacion": "2026-10-16",
+  "descargas": 0,
+  "activo": true,
+  "fecha_creacion": "2026-10-16T12:25:08.610Z"
+ }
+},
+{
+ "model": "habitos_saludables.materialapoyo",
+ "pk": 5,
+ "fields": {
+  "public_id": "4100a927-89b8-4bc3-84e8-9d63e42e2dbf",
+  "titulo": "Manual Integral de Hábitos Saludables y Bienestar SENA",
+  "descripcion": "Manual completo del Centro Nacional Minero para el bienestar físico, mental y deportivo de los aprendices.",
+  "tipo_contenido": "pdf",
+  "archivo": "materiales/archivos/Manual_Integral_Habitos_Saludables_SENA.pdf",
+  "url_video": null,
+  "imagen_portada": "",
+  "autor": "SENA",
+  "fecha_publicacion": "2026-11-26",
+  "descargas": 0,
+  "activo": true,
+  "fecha_creacion": "2026-11-27T03:29:45.461Z"
+ }
+},
+{
+ "model": "habitos_saludables.seguimientosalud",
+ "pk": 1,
+ "fields": {
+  "public_id": "ec029897-4eb3-4056-b283-2a1c69378615",
+  "usuario": [
+   "10000001"
+  ],
+  "fecha_evaluacion": "2026-10-11",
+  "peso_kg": "70.50",
+  "estatura_cm": "172.00",
+  "imc": "23.83",
+  "presion_sistolica": 118,
+  "presion_diastolica": 76,
+  "frecuencia_cardiaca": 69,
+  "nivel_actividad": "moderado",
+  "horas_sueno": "7.5",
+  "vasos_agua": 8,
+  "observaciones": "Evaluación preventiva regular en el área de bienestar.",
+  "fecha_creacion": "2026-10-16T12:25:08.434Z"
+ }
+},
+{
+ "model": "habitos_saludables.seguimientosalud",
+ "pk": 2,
+ "fields": {
+  "public_id": "7f0bd701-9db8-4e7c-a825-ca67781bc964",
+  "usuario": [
+   "10000002"
+  ],
+  "fecha_evaluacion": "2026-10-06",
+  "peso_kg": "73.00",
+  "estatura_cm": "172.00",
+  "imc": "24.68",
+  "presion_sistolica": 118,
+  "presion_diastolica": 76,
+  "frecuencia_cardiaca": 70,
+  "nivel_actividad": "moderado",
+  "horas_sueno": "7.5",
+  "vasos_agua": 8,
+  "observaciones": "Evaluación preventiva regular en el área de bienestar.",
+  "fecha_creacion": "2026-10-16T12:25:08.484Z"
+ }
+},
+{
+ "model": "habitos_saludables.seguimientosalud",
+ "pk": 3,
+ "fields": {
+  "public_id": "0c16cc63-015b-4b6a-a409-071c16b06490",
+  "usuario": [
+   "10000003"
+  ],
+  "fecha_evaluacion": "2026-10-01",
+  "peso_kg": "75.50",
+  "estatura_cm": "172.00",
+  "imc": "25.52",
+  "presion_sistolica": 118,
+  "presion_diastolica": 76,
+  "frecuencia_cardiaca": 71,
+  "nivel_actividad": "moderado",
+  "horas_sueno": "7.5",
+  "vasos_agua": 8,
+  "observaciones": "Evaluación preventiva regular en el área de bienestar.",
+  "fecha_creacion": "2026-10-16T12:25:08.516Z"
+ }
+},
+{
+ "model": "habitos_saludables.seguimientosalud",
+ "pk": 4,
+ "fields": {
+  "public_id": "eae23838-a908-4f4c-98fa-254ecb9838b5",
+  "usuario": [
+   "10000004"
+  ],
+  "fecha_evaluacion": "2026-09-26",
+  "peso_kg": "78.00",
+  "estatura_cm": "172.00",
+  "imc": "26.37",
+  "presion_sistolica": 118,
+  "presion_diastolica": 76,
+  "frecuencia_cardiaca": 72,
+  "nivel_actividad": "moderado",
+  "horas_sueno": "7.5",
+  "vasos_agua": 8,
+  "observaciones": "Evaluación preventiva regular en el área de bienestar.",
+  "fecha_creacion": "2026-10-16T12:25:08.542Z"
+ }
+},
+{
+ "model": "habitos_saludables.seguimientosalud",
+ "pk": 5,
+ "fields": {
+  "public_id": "2958d541-112f-4fc8-9173-f84b8d5c13c3",
+  "usuario": [
+   "10000005"
+  ],
+  "fecha_evaluacion": "2026-09-21",
+  "peso_kg": "80.50",
+  "estatura_cm": "172.00",
+  "imc": "27.21",
+  "presion_sistolica": 118,
+  "presion_diastolica": 76,
+  "frecuencia_cardiaca": 73,
+  "nivel_actividad": "moderado",
+  "horas_sueno": "7.5",
+  "vasos_agua": 8,
+  "observaciones": "Evaluación preventiva regular en el área de bienestar.",
+  "fecha_creacion": "2026-10-16T12:25:08.572Z"
+ }
+},
+{
+ "model": "habitos_saludables.recetasaludable",
+ "pk": 1,
+ "fields": {
+  "public_id": "3cf9830a-9856-439f-842d-bce4dc657430",
+  "titulo": "Bowl Energético de Avena y Frutas",
+  "descripcion": "Avena en hojuelas cocida con leche descremada, rodajas de banano y frutos secos.",
+  "ingredientes": "Avena 50g\nLeche 200ml\n1 Banano\nNueces 15g",
+  "preparacion": "1. Cocinar la avena.\n2. Servir y decorar con fruta.",
+  "tiempo_preparacion_min": 10,
+  "porciones": 1,
+  "calorias_por_porcion": 380,
+  "proteinas_g": null,
+  "carbohidratos_g": null,
+  "grasas_g": null,
+  "categoria": "desayuno",
+  "objetivo": "mantenimiento",
+  "imagen": "",
+  "autor": [
+   "0000000000"
+  ],
+  "activa": true,
+  "fecha_creacion": "2026-10-16T12:25:08.407Z",
+  "fecha_actualizacion": "2026-10-16T12:25:08.407Z"
+ }
+},
+{
+ "model": "habitos_saludables.recetasaludable",
+ "pk": 2,
+ "fields": {
+  "public_id": "6ba0d7bd-8347-4616-a68e-ce46cb6a0308",
+  "titulo": "Pechuga a la Plancha con Ensalada Tricolor",
+  "descripcion": "Pechuga de pollo sazonada con finas hierbas acompañada de vegetales frescos.",
+  "ingredientes": "Pechuga de pollo 180g\nLechuga\nTomate\nZanahoria rayada",
+  "preparacion": "1. Asar la pechuga a fuego medio.\n2. Mezclar vegetales y aderezar con limón.",
+  "tiempo_preparacion_min": 25,
+  "porciones": 1,
+  "calorias_por_porcion": 420,
+  "proteinas_g": null,
+  "carbohidratos_g": null,
+  "grasas_g": null,
+  "categoria": "almuerzo",
+  "objetivo": "ganancia_muscular",
+  "imagen": "",
+  "autor": [
+   "0000000000"
+  ],
+  "activa": true,
+  "fecha_creacion": "2026-10-16T12:25:08.415Z",
+  "fecha_actualizacion": "2026-10-16T12:25:08.415Z"
+ }
+},
+{
+ "model": "habitos_saludables.recetasaludable",
+ "pk": 3,
+ "fields": {
+  "public_id": "dd1cde47-16dc-40ef-9bd7-037abbacaff9",
+  "titulo": "Batido Verde Revitalizante",
+  "descripcion": "Batido natural rico en minerales y antioxidantes para media tarde.",
+  "ingredientes": "Espinaca 1 taza\nManzana verde 1 unidad\nAgua 250ml",
+  "preparacion": "1. Licuar todos los ingredientes por 2 minutos.\n2. Servir frío.",
+  "tiempo_preparacion_min": 5,
+  "porciones": 1,
+  "calorias_por_porcion": 120,
+  "proteinas_g": null,
+  "carbohidratos_g": null,
+  "grasas_g": null,
+  "categoria": "bebida",
+  "objetivo": "bienestar",
+  "imagen": "",
+  "autor": [
+   "0000000000"
+  ],
+  "activa": true,
+  "fecha_creacion": "2026-10-16T12:25:08.423Z",
+  "fecha_actualizacion": "2026-10-16T12:25:08.423Z"
+ }
+},
+{
+ "model": "habitos_saludables.registrohabitousuario",
+ "pk": 1,
+ "fields": {
+  "public_id": "944f47d0-890b-4d17-bb93-50ab517eff45",
+  "usuario": [
+   "10000001"
+  ],
+  "habito": 15,
+  "fecha": "2026-10-16",
+  "completado": true,
+  "nota": "Meta de 2.5 litros completada."
+ }
+},
+{
+ "model": "habitos_saludables.registrohabitousuario",
+ "pk": 2,
+ "fields": {
+  "public_id": "463bdf2d-937e-4deb-93a9-425975ce7b47",
+  "usuario": [
+   "10000002"
+  ],
+  "habito": 15,
+  "fecha": "2026-10-16",
+  "completado": true,
+  "nota": "Meta de 2.5 litros completada."
+ }
+},
+{
+ "model": "habitos_saludables.registrohabitousuario",
+ "pk": 3,
+ "fields": {
+  "public_id": "c1a2ce48-5273-4eb8-9f04-dbf6d6441b60",
+  "usuario": [
+   "10000003"
+  ],
+  "habito": 15,
+  "fecha": "2026-10-16",
+  "completado": true,
+  "nota": "Meta de 2.5 litros completada."
+ }
+},
+{
+ "model": "habitos_saludables.registrohabitousuario",
+ "pk": 4,
+ "fields": {
+  "public_id": "6f660f69-98b8-4373-a7f1-aadf39676dd8",
+  "usuario": [
+   "10000004"
+  ],
+  "habito": 15,
+  "fecha": "2026-10-16",
+  "completado": true,
+  "nota": "Meta de 2.5 litros completada."
+ }
+},
+{
+ "model": "habitos_saludables.registrohabitousuario",
+ "pk": 5,
+ "fields": {
+  "public_id": "e40cf7ca-2507-4948-ad26-fc0ee52d8a64",
+  "usuario": [
+   "10000005"
+  ],
+  "habito": 15,
+  "fecha": "2026-10-16",
+  "completado": true,
+  "nota": "Meta de 2.5 litros completada."
+ }
+},
+{
+ "model": "habitos_saludables.registrosueno",
+ "pk": 1,
+ "fields": {
+  "public_id": "829e6085-4379-413f-8005-1e9d691d8fc7",
+  "usuario": [
+   "10000001"
+  ],
+  "fecha": "2026-10-16",
+  "horas": "7.5",
+  "calidad": 4,
+  "nota": "Descanso reparador."
+ }
+},
+{
+ "model": "habitos_saludables.registrosueno",
+ "pk": 2,
+ "fields": {
+  "public_id": "c97b6671-1983-438c-8b8e-01c87516a837",
+  "usuario": [
+   "10000002"
+  ],
+  "fecha": "2026-10-16",
+  "horas": "7.5",
+  "calidad": 4,
+  "nota": "Descanso reparador."
+ }
+},
+{
+ "model": "habitos_saludables.registrosueno",
+ "pk": 3,
+ "fields": {
+  "public_id": "62972e50-f47e-4088-a577-322e1b14bf52",
+  "usuario": [
+   "10000003"
+  ],
+  "fecha": "2026-10-16",
+  "horas": "7.5",
+  "calidad": 4,
+  "nota": "Descanso reparador."
+ }
+},
+{
+ "model": "habitos_saludables.registrosueno",
+ "pk": 4,
+ "fields": {
+  "public_id": "8edf6b5c-dbcf-4f8d-afe1-32dc88d877ef",
+  "usuario": [
+   "10000004"
+  ],
+  "fecha": "2026-10-16",
+  "horas": "7.5",
+  "calidad": 4,
+  "nota": "Descanso reparador."
+ }
+},
+{
+ "model": "habitos_saludables.registrosueno",
+ "pk": 5,
+ "fields": {
+  "public_id": "07c6fc01-18f4-41f0-aaa6-c0c35a53337b",
+  "usuario": [
+   "10000005"
+  ],
+  "fecha": "2026-10-16",
+  "horas": "7.5",
+  "calidad": 4,
+  "nota": "Descanso reparador."
+ }
+},
+{
+ "model": "habitos_saludables.registrosesionrutina",
+ "pk": 1,
+ "fields": {
+  "public_id": "725277d4-5c16-4ebb-971c-2749a8f4c9a6",
+  "usuario": [
+   "10000001"
+  ],
+  "rutina": 9,
+  "fecha": "2026-10-16",
+  "duracion_real_min": 35,
+  "completado": true,
+  "nivel_esfuerzo": 3,
+  "notas": "",
+  "fecha_registro": "2026-10-16T12:25:08.468Z"
+ }
+},
+{
+ "model": "habitos_saludables.registrosesionrutina",
+ "pk": 2,
+ "fields": {
+  "public_id": "3895e05d-ff4e-4b09-bf44-f4a7cce0d2b1",
+  "usuario": [
+   "10000002"
+  ],
+  "rutina": 9,
+  "fecha": "2026-10-16",
+  "duracion_real_min": 35,
+  "completado": true,
+  "nivel_esfuerzo": 3,
+  "notas": "",
+  "fecha_registro": "2026-10-16T12:25:08.507Z"
+ }
+},
+{
+ "model": "habitos_saludables.registrosesionrutina",
+ "pk": 3,
+ "fields": {
+  "public_id": "9f5dfa8e-0f3d-48b3-b203-748cf439284a",
+  "usuario": [
+   "10000003"
+  ],
+  "rutina": 9,
+  "fecha": "2026-10-16",
+  "duracion_real_min": 35,
+  "completado": true,
+  "nivel_esfuerzo": 3,
+  "notas": "",
+  "fecha_registro": "2026-10-16T12:25:08.535Z"
+ }
+},
+{
+ "model": "habitos_saludables.registrosesionrutina",
+ "pk": 4,
+ "fields": {
+  "public_id": "efcf4f72-85c3-4b04-af3b-83ebd7c867da",
+  "usuario": [
+   "10000004"
+  ],
+  "rutina": 9,
+  "fecha": "2026-10-16",
+  "duracion_real_min": 35,
+  "completado": true,
+  "nivel_esfuerzo": 3,
+  "notas": "",
+  "fecha_registro": "2026-10-16T12:25:08.563Z"
+ }
+},
+{
+ "model": "habitos_saludables.registrosesionrutina",
+ "pk": 5,
+ "fields": {
+  "public_id": "5c069e85-ff8d-4e76-aeb5-06b9a4565f32",
+  "usuario": [
+   "10000005"
+  ],
+  "rutina": 9,
+  "fecha": "2026-10-16",
+  "duracion_real_min": 35,
+  "completado": true,
+  "nivel_esfuerzo": 3,
+  "notas": "",
+  "fecha_registro": "2026-10-16T12:25:08.598Z"
+ }
+},
+{
+ "model": "inventario.sancion",
+ "pk": 1,
+ "fields": {
+  "public_id": "2168dafe-1dea-4c0d-84c4-59f7f362eb36",
+  "usuario": [
+   "10000004"
+  ],
+  "devolucion": null,
+  "tipo_sancion": "Daño de material deportivo",
+  "fecha_inicio_sancion": "2026-10-16",
+  "fecha_fin_sancion": "2026-10-31",
+  "estado_sancion": "Cerrada",
+  "descripcion_sancion": "Sancion temporal por entrega de elemento con daño."
+ }
+},
+{
+ "model": "inventario.sancion",
+ "pk": 2,
+ "fields": {
+  "public_id": "926e0702-fcab-4c4c-9ec5-288011ff0357",
+  "usuario": [
+   "10000002"
+  ],
+  "devolucion": null,
+  "tipo_sancion": "Mora de entrega resuelta",
+  "fecha_inicio_sancion": "2026-09-16",
+  "fecha_fin_sancion": "2026-10-01",
+  "estado_sancion": "Cerrada",
+  "descripcion_sancion": "Sancion previa ya cumplida satisfactoriamente."
+ }
+},
+{
+ "model": "inventario.sancion",
+ "pk": 3,
+ "fields": {
+  "public_id": "44070c95-fd4a-4f7d-8510-cb5ae9410b16",
+  "usuario": [
+   "1145424355"
+  ],
+  "devolucion": null,
+  "tipo_sancion": "Perdida",
+  "fecha_inicio_sancion": "2026-11-27",
+  "fecha_fin_sancion": "2026-12-12",
+  "estado_sancion": "Activa",
+  "descripcion_sancion": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 1,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000010"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.230",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 2,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000004"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.244",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 3,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000001"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.261",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 4,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "0000000000"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.271",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 5,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.285",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 6,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000007"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.302",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 7,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000007"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.311",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 8,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.325",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 9,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000010"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.342",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 10,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000005"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-05-25",
+  "hora_prestamo": "17:32:28.351",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 11,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000011"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:11.527",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 12,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000005"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:11.773",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 13,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000013"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:11.812",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 14,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000001"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:11.845",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 15,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:11.878",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 16,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000009"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:12.067",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 17,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000001"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:12.098",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 18,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000005"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:12.261",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 19,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000007"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:12.300",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 20,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000012"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "07:36:12.338",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 21,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000007"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.171",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 22,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000013"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.575",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 23,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000008"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.610",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 24,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "100000010"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.633",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 25,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000005"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.661",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 26,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000008"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.682",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 27,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.806",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 28,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.828",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 29,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000006"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.850",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 30,
+ "fields": {
+  "public_id": "a4475f88-371a-442c-b00a-8f97bb8f44cd",
+  "usuario": [
+   "10000008"
+  ],
+  "elemento": null,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": null,
+  "fecha_prestamo": "2026-06-01",
+  "hora_prestamo": "08:06:00.872",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 33,
+ "fields": {
+  "public_id": "79bb2623-bae6-4274-960b-92585c622bac",
+  "usuario": [
+   "10000002"
+  ],
+  "elemento": 12,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": "2026-10-16",
+  "fecha_prestamo": "2026-10-14",
+  "hora_prestamo": "07:25:07.568",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": "Prestamo de prueba #1 para practica deportiva."
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 36,
+ "fields": {
+  "public_id": "34c98fe0-a753-4bc0-9bcb-b71131499703",
+  "usuario": [
+   "10000005"
+  ],
+  "elemento": 15,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": "2026-10-10",
+  "fecha_prestamo": "2026-10-08",
+  "hora_prestamo": "07:25:07.644",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": "Prestamo de prueba #4 para practica deportiva."
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 38,
+ "fields": {
+  "public_id": "2e722496-2997-4e81-87b0-33e65f7c7c54",
+  "usuario": [
+   "10000007"
+  ],
+  "elemento": 17,
+  "cantidad_prestada": 1,
+  "fecha_devolucion": "2026-10-06",
+  "fecha_prestamo": "2026-10-04",
+  "hora_prestamo": "07:25:07.669",
+  "dias_prestamo": 2,
+  "estado_prestamo": "Devuelto",
+  "observacion_prestamo": "Prestamo de prueba #6 para practica deportiva."
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 40,
+ "fields": {
+  "public_id": "a23fbd26-bafa-42a0-be64-b30a78eb1205",
+  "usuario": [
+   "1145424355"
+  ],
+  "elemento": 9,
+  "cantidad_prestada": 3,
+  "fecha_devolucion": "2026-11-27",
+  "fecha_prestamo": "2026-11-26",
+  "hora_prestamo": "22:08:14.275",
+  "dias_prestamo": 1,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": ""
+ }
+},
+{
+ "model": "inventario.prestamo",
+ "pk": 41,
+ "fields": {
+  "public_id": "9b320de4-2992-4d52-806b-4aca76ff9f40",
+  "usuario": [
+   "1058353876"
+  ],
+  "elemento": 12,
+  "cantidad_prestada": 4,
+  "fecha_devolucion": "2026-12-04",
+  "fecha_prestamo": "2026-11-27",
+  "hora_prestamo": "09:39:12.224",
+  "dias_prestamo": 7,
+  "estado_prestamo": "Activo",
+  "observacion_prestamo": "Uso personal"
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 7,
+ "fields": {
+  "public_id": "cbed817d-b5c0-4d8f-b34b-2f78b8ecd2ba",
+  "tipo_maquina": "Net de Voleibol",
+  "cantidad_total": 20,
+  "estado_general": "Regular",
+  "fecha_adquisicion": "2025-08-31",
+  "descripcion": "Elemento deportivo de tipo Net de Voleibol en excelentes condiciones para el uso de los aprendices.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "otro",
+  "ubicacion": "Bodega principal",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 9,
+ "fields": {
+  "public_id": "cbed817d-b5c0-4d8f-b34b-2f78b8ecd2ba",
+  "tipo_maquina": "Cinta Métrica",
+  "cantidad_total": 4,
+  "estado_general": "Bueno",
+  "fecha_adquisicion": "2025-12-15",
+  "descripcion": "Elemento deportivo de tipo Cinta Métrica en excelentes condiciones para el uso de los aprendices.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "otro",
+  "ubicacion": "Bodega principal",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 10,
+ "fields": {
+  "public_id": "cbed817d-b5c0-4d8f-b34b-2f78b8ecd2ba",
+  "tipo_maquina": "Set de Ajedrez",
+  "cantidad_total": 11,
+  "estado_general": "Bueno",
+  "fecha_adquisicion": "2025-11-27",
+  "descripcion": "Elemento deportivo de tipo Set de Ajedrez en excelentes condiciones para el uso de los aprendices.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "otro",
+  "ubicacion": "Bodega principal",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 12,
+ "fields": {
+  "public_id": "646b33cc-427a-425a-806a-989147f0d1d2",
+  "tipo_maquina": "Balón de Fútbol Golty N° 5",
+  "cantidad_total": 12,
+  "estado_general": "Buen estado",
+  "fecha_adquisicion": "2026-07-02",
+  "descripcion": "Implemento deportivo oficial: Balón de Fútbol Golty N° 5. Apto para entrenamientos y torneos interfichas.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "balones",
+  "ubicacion": "Estante A1",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 15,
+ "fields": {
+  "public_id": "90499e1c-baf5-41b2-bfae-701dc1da387c",
+  "tipo_maquina": "Set de Raquetas y Pelotas Ping Pong",
+  "cantidad_total": 8,
+  "estado_general": "Buen estado",
+  "fecha_adquisicion": "2026-06-24",
+  "descripcion": "Implemento deportivo oficial: Set de Raquetas y Pelotas Ping Pong. Apto para entrenamientos y torneos interfichas.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "raquetas",
+  "ubicacion": "Gaveta B1",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 17,
+ "fields": {
+  "public_id": "ba8795e6-4d5f-4dd9-8728-a9f78f7732e7",
+  "tipo_maquina": "Set de Pesas Mancuernas 10kg",
+  "cantidad_total": 7,
+  "estado_general": "Buen estado",
+  "fecha_adquisicion": "2026-04-17",
+  "descripcion": "Implemento deportivo oficial: Set de Pesas Mancuernas 10kg. Apto para entrenamientos y torneos interfichas.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "pesas",
+  "ubicacion": "Rack de Fuerza",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 19,
+ "fields": {
+  "public_id": "7c922d05-f95e-48c0-b73c-66e1f0eafa3a",
+  "tipo_maquina": "Cronómetro Digital Deportivo",
+  "cantidad_total": 8,
+  "estado_general": "Buen estado",
+  "fecha_adquisicion": "2026-06-04",
+  "descripcion": "Implemento deportivo oficial: Cronómetro Digital Deportivo. Apto para entrenamientos y torneos interfichas.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "medicion",
+  "ubicacion": "Gaveta C2",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "inventario.elementodeportivo",
+ "pk": 21,
+ "fields": {
+  "public_id": "d5da3e24-73e4-4d37-9373-455d31a9c3b1",
+  "tipo_maquina": "Red de Voleibol Reglamentaria",
+  "cantidad_total": 3,
+  "estado_general": "Buen estado",
+  "fecha_adquisicion": "2026-09-09",
+  "descripcion": "Implemento deportivo oficial: Red de Voleibol Reglamentaria. Apto para entrenamientos y torneos interfichas.",
+  "imagen": "",
+  "habilitado": true,
+  "categoria": "redes",
+  "ubicacion": "Estante E1",
+  "usuario_responsable": [
+   "0000000000"
+  ]
+ }
+},
+{
+ "model": "gimnasio.gimnasioconfig",
+ "pk": 1,
+ "fields": {
+  "public_id": "0d708fc1-b01c-480a-9fd7-22d9b855b989",
+  "estado": "abierta",
+  "apertura_manual": true,
+  "dias_habilitados": [
+   "lunes",
+   "martes",
+   "miercoles",
+   "jueves",
+   "viernes"
+  ],
+  "horario_apertura": "07:00:00",
+  "horario_cierre": "17:00:00",
+  "capacidad_maxima": 35,
+  "actualizado_por": [
+   "0000000000"
+  ],
+  "actualizado_en": "2026-11-27T13:58:44.820Z"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 1,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000011"
+  ],
+  "fecha_entrada": "2026-05-26",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-26",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 2,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000001"
+  ],
+  "fecha_entrada": "2026-05-27",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-27",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 3,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000012"
+  ],
+  "fecha_entrada": "2026-05-28",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-28",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 4,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000013"
+  ],
+  "fecha_entrada": "2026-05-29",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-29",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 5,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000003"
+  ],
+  "fecha_entrada": "2026-05-30",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-30",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 6,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000013"
+  ],
+  "fecha_entrada": "2026-05-31",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-05-31",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 7,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000006"
+  ],
+  "fecha_entrada": "2026-06-01",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-01",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 8,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "0000000000"
+  ],
+  "fecha_entrada": "2026-06-02",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-02",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 9,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000003"
+  ],
+  "fecha_entrada": "2026-06-03",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-03",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 10,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000001"
+  ],
+  "fecha_entrada": "2026-06-04",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-04",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 11,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000001"
+  ],
+  "fecha_entrada": "2026-06-02",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-02",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 12,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000006"
+  ],
+  "fecha_entrada": "2026-06-03",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-03",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 13,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000005"
+  ],
+  "fecha_entrada": "2026-06-04",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-04",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 14,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000002"
+  ],
+  "fecha_entrada": "2026-06-05",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-05",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 15,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000004"
+  ],
+  "fecha_entrada": "2026-06-06",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-06",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 16,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000006"
+  ],
+  "fecha_entrada": "2026-06-07",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-07",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 17,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000009"
+  ],
+  "fecha_entrada": "2026-06-08",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-08",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 18,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000011"
+  ],
+  "fecha_entrada": "2026-06-09",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-09",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 19,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000010"
+  ],
+  "fecha_entrada": "2026-06-10",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-10",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 20,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000014"
+  ],
+  "fecha_entrada": "2026-06-11",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-11",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 21,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000010"
+  ],
+  "fecha_entrada": "2026-06-02",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-02",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 22,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000012"
+  ],
+  "fecha_entrada": "2026-06-03",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-03",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 23,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000006"
+  ],
+  "fecha_entrada": "2026-06-04",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-04",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 24,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000009"
+  ],
+  "fecha_entrada": "2026-06-05",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-05",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 25,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000009"
+  ],
+  "fecha_entrada": "2026-06-06",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-06",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 26,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000009"
+  ],
+  "fecha_entrada": "2026-06-07",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-07",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 27,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "100000010"
+  ],
+  "fecha_entrada": "2026-06-08",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-08",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 28,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "10000002"
+  ],
+  "fecha_entrada": "2026-06-10",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-10",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 29,
+ "fields": {
+  "public_id": "8773abdd-1c3e-44df-8cfd-a6ba89c06647",
+  "usuario_solicitante": [
+   "0000000000"
+  ],
+  "fecha_entrada": "2026-06-11",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-06-11",
+  "franja_horaria": null,
+  "estado": "Pendiente"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 52,
+ "fields": {
+  "public_id": "5e8246ca-1de5-4318-a73e-d653a5dec025",
+  "usuario_solicitante": [
+   "10000001"
+  ],
+  "fecha_entrada": "2026-10-17",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-10-17",
+  "franja_horaria": 2,
+  "estado": "Activa"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 53,
+ "fields": {
+  "public_id": "144f18d0-69b1-4ec3-ab32-3c24ccdb04db",
+  "usuario_solicitante": [
+   "10000002"
+  ],
+  "fecha_entrada": "2026-10-18",
+  "hora_entrada": "08:00:00",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:00:00",
+  "fecha_salida": "2026-10-18",
+  "franja_horaria": 3,
+  "estado": "Cancelada"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 59,
+ "fields": {
+  "public_id": "c2e78473-d736-4b08-9967-f244845b1789",
+  "usuario_solicitante": [
+   "1145424355"
+  ],
+  "fecha_entrada": "2026-11-27",
+  "hora_entrada": "08:59:11.645",
+  "tiempo_permanencia": 60,
+  "hora_salida": "09:59:11.645",
+  "fecha_salida": "2026-11-27",
+  "franja_horaria": null,
+  "estado": "Activa"
+ }
+},
+{
+ "model": "gimnasio.reserva",
+ "pk": 60,
+ "fields": {
+  "public_id": "25ef4713-abeb-41bb-a1a4-75cfe6c59e01",
+  "usuario_solicitante": [
+   "1145424355"
+  ],
+  "fecha_entrada": "2026-11-27",
+  "hora_entrada": "09:24:09.600",
+  "tiempo_permanencia": 60,
+  "hora_salida": "10:24:09.600",
+  "fecha_salida": "2026-11-27",
+  "franja_horaria": null,
+  "estado": "Activa"
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 146,
+ "fields": {
+  "public_id": "b6b153d2-daba-4d0d-8a89-8527b658e63d",
+  "ficha": 2901001,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Portugal",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 147,
+ "fields": {
+  "public_id": "907bf301-b953-4893-88ae-910c0647a451",
+  "ficha": 2901002,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Alemania",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 148,
+ "fields": {
+  "public_id": "4b2b5b02-f1f2-4ff3-9f66-5b94ff2a00ec",
+  "ficha": 2901003,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Bélgica",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 149,
+ "fields": {
+  "public_id": "f80fe505-0ebd-425c-8689-e187ac06f41b",
+  "ficha": 2901004,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Argentina",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 150,
+ "fields": {
+  "public_id": "47587259-dde3-4a13-88de-2ac09bce2255",
+  "ficha": 2901005,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Canadá",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 151,
+ "fields": {
+  "public_id": "a4bf65a9-55b9-40d6-a163-6b792ccf12ab",
+  "ficha": 2901006,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Japón",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 152,
+ "fields": {
+  "public_id": "885a6e01-eaf3-4144-96bf-55d7f8a049ee",
+  "ficha": 2901007,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Italia",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 153,
+ "fields": {
+  "public_id": "db847d2a-7490-4f51-afaf-b41742e53e6b",
+  "ficha": 2901008,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Inglaterra",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 154,
+ "fields": {
+  "public_id": "2833cf92-0e46-43c2-ae2d-de3083665011",
+  "ficha": 2901009,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Brasil",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 155,
+ "fields": {
+  "public_id": "acf1a9f8-23f0-4d6b-a6c8-2ab6af45bb87",
+  "ficha": 2901010,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Noruega",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 156,
+ "fields": {
+  "public_id": "a0380c1a-9c3b-4ed5-9862-800bf01b86bc",
+  "ficha": 2901011,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Paraguay",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 157,
+ "fields": {
+  "public_id": "3d2b3f8a-96ab-48f7-883e-a9fab1c7cc6a",
+  "ficha": 2901012,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Uruguay",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 158,
+ "fields": {
+  "public_id": "63fef34e-2edb-494a-8b99-d92ed4c8fd67",
+  "ficha": 2901013,
+  "programa": "Formación SENA",
+  "nombre_equipo": "España",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 159,
+ "fields": {
+  "public_id": "9298985a-cf6e-449b-aac3-1997aef4ffd8",
+  "ficha": 2901014,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Francia",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 160,
+ "fields": {
+  "public_id": "aa4a65a6-d00c-47c1-a48b-a08b401bbb47",
+  "ficha": 2901015,
+  "programa": "Formación SENA",
+  "nombre_equipo": "Colombia",
+  "capitan": "Por definir",
+  "torneo": 16,
+  "disciplina": 1,
+  "usuario_registra": null,
+  "fecha_inscripcion": "2026-11-09",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 199,
+ "fields": {
+  "public_id": "deb75e66-0c95-4777-82fe-7a18182882a2",
+  "ficha": 3196477,
+  "programa": "Operación de Maquinaria Pesada para Excavación",
+  "nombre_equipo": "nn",
+  "capitan": "Kevin",
+  "torneo": 69,
+  "disciplina": 3,
+  "usuario_registra": [
+   "0000000000"
+  ],
+  "fecha_inscripcion": "2026-11-27",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+},
+{
+ "model": "interfichas.equipointerfichas",
+ "pk": 200,
+ "fields": {
+  "public_id": "8477bd88-174e-4b12-af9c-0763369a1d55",
+  "ficha": 3196477,
+  "programa": "Análisis y Desarrollo de Software (ADSO)",
+  "nombre_equipo": "ADSO",
+  "capitan": "Kevin Vargas",
+  "torneo": 70,
+  "disciplina": 4,
+  "usuario_registra": [
+   "0000000000"
+  ],
+  "fecha_inscripcion": "2026-11-27",
+  "estado": "Inscrito",
+  "escudo": ""
+ }
+}
+]

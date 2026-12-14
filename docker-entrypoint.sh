@@ -26,6 +26,15 @@ fi
 echo ">> Aplicando migraciones..."
 python manage.py migrate --noinput
 
+# Primera vez (base vacía): carga los datos iniciales exportados de tu base de datos.
+if [ -f /app/seed/datos_iniciales.json ]; then
+    USUARIOS=$(python -c "import os,django; os.environ.setdefault('DJANGO_SETTINGS_MODULE','core.settings'); django.setup(); from usuarios.models import Usuario; print(Usuario.objects.count())")
+    if [ "$USUARIOS" = "0" ]; then
+        echo ">> Base vacía: cargando datos iniciales..."
+        python manage.py loaddata /app/seed/datos_iniciales.json
+    fi
+fi
+
 echo ">> Recolectando archivos estáticos..."
 python manage.py collectstatic --noinput
 
