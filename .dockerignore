@@ -1,39 +1,22 @@
-# Secretos y entornos locales (NUNCA dentro de la imagen)
+.git
+.github
+.vscode
+.venv
+.venv312
+.python
+.uv-cache
+venv
+env
+ENV
+__pycache__/
+*.pyc
+db.sqlite3
+db.sqlite3-journal
 .env
 .env.*
 !.env.example
-.venv
-venv/
-env/
-
-# Control de versiones e IDE
-.git
-.github
-.gitignore
-.gitattributes
-.vscode/
-.idea/
-
-# Datos locales y temporales
-db.sqlite3
-db.sqlite3-journal
+staticfiles/
 logs/
 scratch/
 docs/
-media/
-staticfiles/
-*.log
-*.pkl
-*.joblib
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-
-# Node / SO
-node_modules/
-Thumbs.db
 .DS_Store
