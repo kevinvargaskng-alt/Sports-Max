@@ -1,23 +1,95 @@
 from django import forms
 from django.contrib.auth.forms import PasswordResetForm
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
-from django.contrib.auth import get_user_model
+from django.urls import reverse
+import secrets
 import re
 
 from core.security.validators import validate_email_strict, validate_text_safe
-from .models import Usuario
+from core.validators import normalizar_espacios
+from .models import ProgramaFormacion, Usuario
 
 
 class ValidatingPasswordResetForm(PasswordResetForm):
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        User = get_user_model()
-        if not User.objects.filter(email__iexact=email, is_active=True).exists():
-            raise ValidationError(
-                "El correo electrónico ingresado no se encuentra registrado en el sistema."
+    """Permite cualquier dominio y conserva la respuesta genérica de Django.
+
+    Django envía el enlace solo cuando encuentra una cuenta activa asociada al
+    correo, sin revelar si un correo está registrado.
+    """
+
+    def __init__(self, *args, request=None, local_email_mode=False, **kwargs):
+        self.request = request
+        self.local_email_mode = local_email_mode
+        super().__init__(*args, **kwargs)
+        if self.local_email_mode:
+            self.fields['numero_documento'] = forms.RegexField(
+                regex=r'^\d{7,10}$',
+                label='Número de documento',
+                max_length=10,
+                error_messages={
+                    'required': 'Ingresa tu número de documento.',
+                    'invalid': 'Ingresa un documento válido de 7 a 10 dígitos.',
+                },
             )
-        return email
+            self.fields['authorization_code'] = forms.CharField(
+                label='Código de autorización',
+                max_length=128,
+                strip=True,
+                widget=forms.PasswordInput(attrs={
+                    'autocomplete': 'one-time-code',
+                    'placeholder': 'Solicítalo al administrador',
+                }),
+                error_messages={'required': 'Ingresa el código de autorización.'},
+            )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if self.local_email_mode:
+            expected_code = settings.LOCAL_PASSWORD_RESET_AUTH_CODE
+            provided_code = cleaned_data.get('authorization_code', '')
+            if not expected_code:
+                self.add_error(
+                    'authorization_code',
+                    'La recuperación local no está habilitada. Comunícate con el administrador.',
+                )
+            elif provided_code and not secrets.compare_digest(provided_code, expected_code):
+                self.add_error('authorization_code', 'El código de autorización no es válido.')
+        return cleaned_data
+
+    def get_users(self, email):
+        users = super().get_users(email)
+        if not self.local_email_mode:
+            return users
+        document = self.cleaned_data.get('numero_documento', '')
+        return (
+            user for user in users
+            if secrets.compare_digest(
+                str(user.numero_documento), str(document)
+            )
+        )
+
+    def send_mail(self, subject_template_name, email_template_name, context,
+                  from_email, to_email, html_email_template_name=None):
+        if (
+            settings.DEBUG
+            and self.local_email_mode
+            and self.request is not None
+        ):
+            path = reverse(
+                'password_reset_confirm',
+                kwargs={'uidb64': context['uid'], 'token': context['token']},
+            )
+            self.request.session['local_password_reset_link'] = (
+                self.request.build_absolute_uri(path)
+            )
+            return
+
+        return super().send_mail(
+            subject_template_name, email_template_name, context,
+            from_email, to_email, html_email_template_name,
+        )
 
 
 class LoginForm(forms.Form):
@@ -110,7 +182,7 @@ class RegistroUsuarioForm(forms.Form):
         }
     )
     programa_formacion = forms.ChoiceField(
-        choices=Usuario.PROGRAMA_CHOICES,
+        choices=(),
         required=True,
         error_messages={
             'required': 'Selecciona tu programa de formación.',
@@ -147,10 +219,16 @@ class RegistroUsuarioForm(forms.Form):
             'max_length': 'La contraseña no puede superar los 128 caracteres.'
         }
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['programa_formacion'].choices = [('', 'Selecciona un programa')] + list(
+            ProgramaFormacion.objects.filter(activo=True).values_list('codigo', 'nombre')
+        )
     confirmar_contrasena = forms.CharField(
         min_length=8,
         max_length=128,
-        required=False,
+        required=True,
         widget=forms.PasswordInput
     )
 
@@ -163,18 +241,18 @@ class RegistroUsuarioForm(forms.Form):
         return doc
 
     def clean_nombres(self):
-        nombres = self.cleaned_data.get('nombres', '').strip()
-        if not re.match(r'^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\'-]+$', nombres):
-            raise ValidationError("Este campo solo permite letras y un máximo de 100 caracteres.")
+        nombres = normalizar_espacios(self.cleaned_data.get('nombres', ''))
+        if not re.fullmatch(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*', nombres):
+            raise ValidationError("El nombre solo puede contener letras y espacios.")
         try:
             return validate_text_safe(nombres, 'nombres', max_length=100).title()
         except ValidationError as e:
             raise ValidationError(str(e.message if hasattr(e, 'message') else e))
 
     def clean_apellidos(self):
-        apellidos = self.cleaned_data.get('apellidos', '').strip()
-        if not re.match(r'^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\'-]+$', apellidos):
-            raise ValidationError("Este campo solo permite letras y un máximo de 100 caracteres.")
+        apellidos = normalizar_espacios(self.cleaned_data.get('apellidos', ''))
+        if not re.fullmatch(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*', apellidos):
+            raise ValidationError("Los apellidos solo pueden contener letras y espacios.")
         try:
             return validate_text_safe(apellidos, 'apellidos', max_length=100).title()
         except ValidationError as e:
@@ -182,8 +260,8 @@ class RegistroUsuarioForm(forms.Form):
 
     def clean_telefono(self):
         tel = self.cleaned_data.get('telefono', '').strip()
-        if not re.match(r'^\d{10}$', tel):
-            raise ValidationError("El teléfono debe contener exactamente 10 dígitos numéricos.")
+        if not re.fullmatch(r'3\d{9}', tel):
+            raise ValidationError("El teléfono debe tener 10 dígitos y comenzar por 3.")
         return tel
 
     def clean_ficha(self):

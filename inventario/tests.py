@@ -313,4 +313,51 @@ class TestInventarioQAQC(TestCase):
         self.assertEqual(resp_neg.status_code, 302)
         self.assertFalse(Prestamo.objects.filter(usuario=self.aprendiz, cantidad_prestada__lte=0).exists())
 
+    def test_busqueda_y_filtrado_inventario(self):
+        """Prueba que el buscador y los filtros de inventario respondan correctamente."""
+        self.client.login(username="aprendiz_qa", password="Password123*")
+
+        # Elementos adicionales para comprobar filtros
+        ElementoDeportivo.objects.create(
+            tipo_maquina="Mancuerna Hexagonal 10kg",
+            cantidad_total=0,
+            estado_general="Buen estado",
+            categoria="pesas",
+            descripcion="Mancuerna de hierro engomada."
+        )
+        ElementoDeportivo.objects.create(
+            tipo_maquina="Red de Voleibol Oficial",
+            cantidad_total=2,
+            estado_general="Regular",
+            categoria="redes",
+            descripcion="Red reglamentaria con cable de acero."
+        )
+
+        # 1. Búsqueda por texto (q)
+        resp_q = self.client.get('/inventario/?q=Mancuerna', HTTP_HOST='localhost')
+        self.assertEqual(resp_q.status_code, 200)
+        self.assertIn('elementos', resp_q.context)
+        tipos_q = [e.tipo_maquina for e in resp_q.context['elementos']]
+        self.assertIn("Mancuerna Hexagonal 10kg", tipos_q)
+        self.assertNotIn("Red de Voleibol Oficial", tipos_q)
+
+        # 2. Filtrado por categoría
+        resp_cat = self.client.get('/inventario/?categoria=redes', HTTP_HOST='localhost')
+        self.assertEqual(resp_cat.status_code, 200)
+        tipos_cat = [e.tipo_maquina for e in resp_cat.context['elementos']]
+        self.assertIn("Red de Voleibol Oficial", tipos_cat)
+        self.assertNotIn("Mancuerna Hexagonal 10kg", tipos_cat)
+
+        # 3. Filtrado por disponibilidad
+        resp_disp = self.client.get('/inventario/?disponibilidad=agotado', HTTP_HOST='localhost')
+        self.assertEqual(resp_disp.status_code, 200)
+        tipos_disp = [e.tipo_maquina for e in resp_disp.context['elementos']]
+        self.assertIn("Mancuerna Hexagonal 10kg", tipos_disp)
+
+        # 4. Ordenamiento por stock descendente
+        resp_orden = self.client.get('/inventario/?orden=stock_desc', HTTP_HOST='localhost')
+        self.assertEqual(resp_orden.status_code, 200)
+        elem_orden = list(resp_orden.context['elementos'])
+        self.assertGreaterEqual(elem_orden[0].cantidad_total, elem_orden[-1].cantidad_total)
+
 

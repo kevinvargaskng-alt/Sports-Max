@@ -34,7 +34,7 @@ def populate():
                 'Bebe agua antes, durante y después de cualquier actividad física.\n'
                 'No esperes a tener sed para beber agua; la sed es un síntoma temprano de deshidratación.'
             ),
-            'imagen': 'habitos/imagenes/hydration.png',
+            'imagen': 'habitos/imagenes/hidratacion_optima.jpg',
             'icono_css': 'bi-droplet-half'
         },
         {
@@ -51,7 +51,7 @@ def populate():
                 'Mantén tu habitación completamente oscura, silenciosa y a una temperatura agradable.\n'
                 'Evita usar teléfonos móviles, tabletas o computadores al menos 1 hora antes de dormir.'
             ),
-            'imagen': 'habitos/imagenes/sleep.png',
+            'imagen': 'habitos/imagenes/higiene_sueno.jpg',
             'icono_css': 'bi-moon-stars'
         },
         {
@@ -67,7 +67,7 @@ def populate():
                 'Reduce al mínimo el consumo de alimentos ultraprocesados, gaseosas y azúcares añadidos.\n'
                 'Planifica tus porciones diarias según tu nivel de entrenamiento y actividad física.'
             ),
-            'imagen': 'habitos/imagenes/nutrition.png',
+            'imagen': 'habitos/imagenes/alimentacion_consciente.jpg',
             'icono_css': 'bi-egg-fried'
         },
         {
@@ -158,18 +158,28 @@ def populate():
             'titulo': 'Guía de Nutrición Deportiva SENA',
             'tipo_contenido': 'pdf',
             'descripcion': 'Manual técnico con recomendaciones nutricionales específicas para aprendices deportistas.',
+            'archivo': 'materiales/archivos/Guia_Nutricion_Deportiva_SENA.pdf',
             'activo': True
         },
         {
             'titulo': 'Manual de Higiene del Sueño',
             'tipo_contenido': 'pdf',
             'descripcion': 'Documento con consejos prácticos para optimizar el descanso nocturno y rendir mejor en la formación.',
+            'archivo': 'materiales/archivos/Manual_Higiene_del_Sueno_SENA.pdf',
             'activo': True
         },
         {
             'titulo': 'Infografía de Pausas Activas',
-            'tipo_contenido': 'infografia',
+            'tipo_contenido': 'pdf',
             'descripcion': 'Ejercicios de estiramiento y movilidad rápida recomendados durante las horas de estudio.',
+            'archivo': 'materiales/archivos/Infografia_Pausas_Activas_SENA.pdf',
+            'activo': True
+        },
+        {
+            'titulo': 'Manual Integral de Hábitos Saludables y Bienestar SENA',
+            'tipo_contenido': 'pdf',
+            'descripcion': 'Directrices institucionales del Centro Nacional Minero para el bienestar físico, mental y deportivo.',
+            'archivo': 'materiales/archivos/Manual_Integral_Habitos_Saludables_SENA.pdf',
             'activo': True
         }
     ]

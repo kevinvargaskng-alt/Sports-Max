@@ -20,12 +20,31 @@ if not SECRET_KEY:
         "get_random_secret_key; print(get_random_secret_key())\""
     )
 
+# Clave independiente para cifrar los respaldos JSON descargables.
+# Se genera con: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+BACKUP_ENCRYPTION_KEY = os.environ.get('BACKUP_ENCRYPTION_KEY', '').strip()
+
 # DEBUG controlado por variable de entorno (default: False = seguro)
 DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-# ALLOWED_HOSTS desde .env — NUNCA usar '*' en producción
+# ALLOWED_HOSTS desde variable de entorno (.env local o panel de la nube).
+#   · Pruebas rápidas en la nube : ALLOWED_HOSTS=*
+#   · Producción (recomendado)   : ALLOWED_HOSTS=proyecto2026.onrender.com
 _allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 ALLOWED_HOSTS = [h.strip() for h in _allowed_hosts_env.split(',') if h.strip()]
+
+# Render inyecta automáticamente su dominio público en esta variable.
+_render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if _render_host and '*' not in ALLOWED_HOSTS and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
+
+# Orígenes HTTPS confiables para formularios POST (login, registro, etc.)
+#   Ej.: CSRF_TRUSTED_ORIGINS=https://proyecto2026.onrender.com
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()
+]
+if _render_host:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{_render_host}')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -57,6 +76,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# WhiteNoise: sirve CSS/JS/imágenes estáticas en la nube (gunicorn no los sirve).
+# Va justo debajo de SecurityMiddleware. Se activa solo si el paquete está instalado,
+# así el entorno local sigue funcionando aunque aún no hayas hecho pip install.
+import importlib.util
+USE_WHITENOISE = importlib.util.find_spec('whitenoise') is not None
+if USE_WHITENOISE:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+
 ROOT_URLCONF = 'core.urls'
 
 TEMPLATES = [
@@ -78,7 +105,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core.wsgi.application'
 
 # ═══════════════════════════════════════════════════════════
-#  BASE DE DATOS (dinámica: MySQL/PostgreSQL/SQLite)
+#  BASE DE DATOS (MySQL Workbench / Local / Nube)
 # ═══════════════════════════════════════════════════════════
 DB_ENGINE = os.environ.get('DB_ENGINE', 'django.db.backends.mysql')
 DB_NAME = os.environ.get('DB_NAME')
@@ -145,6 +172,14 @@ USE_TZ = True
 # ═══════════════════════════════════════════════════════════
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')   # destino de collectstatic
+
+if USE_WHITENOISE:
+    STORAGES = {
+        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+        # Compresión sin "manifest": evita errores si algún CSS referencia un archivo ausente
+        'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+    }
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -194,13 +229,18 @@ if not DEBUG:
 # ═══════════════════════════════════════════════════════════
 #  EMAIL
 # ═══════════════════════════════════════════════════════════
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend'
+).strip()
+LOCAL_PASSWORD_RESET_AUTH_CODE = os.environ.get(
+    'LOCAL_PASSWORD_RESET_AUTH_CODE', ''
+).strip()
 
 # ═══════════════════════════════════════════════════════════
 #  MESSAGES

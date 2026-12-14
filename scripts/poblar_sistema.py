@@ -158,22 +158,22 @@ def poblar_datos():
     # ─────────────────────────────────────────────────────────────
     print("[-] Poblando Inventario de Elementos Deportivos...")
     elementos_info = [
-        ("Balón de Fútbol Golty N° 5", "balones", "Estante A1", 15),
-        ("Balón de Baloncesto Molten", "balones", "Estante A2", 10),
-        ("Balón de Voleibol Mikasa", "balones", "Estante A3", 12),
-        ("Set de Raquetas y Pelotas Ping Pong", "raquetas", "Gaveta B1", 8),
-        ("Colchoneta Gimnasia Alta Densidad", "colchonetas", "Zona Colchonetas", 20),
-        ("Set de Pesas Mancuernas 10kg", "pesas", "Rack de Fuerza", 6),
-        ("Cinta Métrica Profesional 50m", "medicion", "Gaveta C1", 4),
-        ("Cronómetro Digital Deportivo", "medicion", "Gaveta C2", 8),
-        ("Juego de Ajedrez Profesional con Tablero", "juegos_mesa", "Armario D1", 10),
-        ("Red de Voleibol Reglamentaria", "redes", "Estante E1", 3),
+        ("Balón de Fútbol Golty N° 5", "balones", "Estante A1", 15, "elementos_deportivos/balon_futbol_golty.jpg"),
+        ("Balón de Baloncesto Molten", "balones", "Estante A2", 10, "elementos_deportivos/balon_baloncesto_molten.jpg"),
+        ("Balón de Voleibol Mikasa", "balones", "Estante A3", 12, "elementos_deportivos/balon_voleibol_mikasa.jpg"),
+        ("Set de Raquetas y Pelotas Ping Pong", "raquetas", "Gaveta B1", 8, "elementos_deportivos/raquetas_ping_pong.jpg"),
+        ("Colchoneta Gimnasia Alta Densidad", "colchonetas", "Zona Colchonetas", 20, "elementos_deportivos/colchoneta_gimnasia.jpg"),
+        ("Set de Pesas Mancuernas 10kg", "pesas", "Rack de Fuerza", 6, "elementos_deportivos/pesas_mancuernas_10kg.jpg"),
+        ("Cinta Métrica Profesional 50m", "medicion", "Gaveta C1", 4, "elementos_deportivos/cinta_metrica_50m.jpg"),
+        ("Cronómetro Digital Deportivo", "medicion", "Gaveta C2", 8, "elementos_deportivos/cronometro_digital.jpg"),
+        ("Juego de Ajedrez Profesional con Tablero", "juegos_mesa", "Armario D1", 10, "elementos_deportivos/ajedrez_profesional.jpg"),
+        ("Red de Voleibol Reglamentaria", "redes", "Estante E1", 3, "elementos_deportivos/red_voleibol.jpg"),
     ]
     elementos_objs = []
     usuarios_staff = [u for u in usuarios_creados if u.is_staff]
     hoy = timezone.localdate()
 
-    for nom, cat, ubi, cant in elementos_info:
+    for nom, cat, ubi, cant, img_rel in elementos_info:
         # Fecha de adquisición: válida, menor o igual a hoy y como máximo 1 año atrás
         dias_adq = random.randint(10, 300)
         fecha_adq = hoy - timedelta(days=dias_adq)
@@ -186,10 +186,14 @@ def poblar_datos():
                 'ubicacion': ubi,
                 'habilitado': True,
                 'fecha_adquisicion': fecha_adq,
+                'imagen': img_rel,
                 'descripcion': f'Implemento deportivo oficial: {nom}. Apto para entrenamientos y torneos interfichas.',
                 'usuario_responsable': random.choice(usuarios_staff) if usuarios_staff else admin_user
             }
         )
+        if not e.imagen:
+            e.imagen = img_rel
+            e.save(update_fields=['imagen'])
         elementos_objs.append(e)
     print(f"[OK] {len(elementos_objs)} Elementos deportivos en inventario listos.")
 
@@ -400,31 +404,40 @@ def poblar_datos():
 
     # Máquinas
     maquinas_lista = [
-        ("Caminadora Eléctrica Pro", "cardio", "Cardio", "Disponible"),
-        ("Bicicleta Estática Profesional", "cardio", "Cardio", "Disponible"),
-        ("Prensa de Piernas 45 Grados", "fuerza", "Fuerza", "Disponible"),
-        ("Press de Pecho Plano", "fuerza", "Fuerza", "Disponible"),
-        ("Multiestación Multifuerza 8 Puestos", "funcional", "Funcional", "Disponible"),
-        ("Elíptica Magnética", "cardio", "Cardio", "En Mantenimiento"),
+        ("Caminadora Eléctrica Pro", "cardio", "Cardio", "Disponible", "maquinas/caminadora.jpg"),
+        ("Bicicleta Estática Profesional", "cardio", "Cardio", "Disponible", "maquinas/bicicleta.jpg"),
+        ("Prensa de Piernas 45 Grados", "fuerza", "Fuerza", "Disponible", "maquinas/prensa_piernas.jpg"),
+        ("Press de Pecho Plano", "fuerza", "Fuerza", "Disponible", "maquinas/press_banca.jpg"),
+        ("Multiestación Multifuerza 8 Puestos", "funcional", "Funcional", "Disponible", "maquinas/multifuerza.jpg"),
+        ("Elíptica Magnética", "cardio", "Cardio", "En Mantenimiento", "maquinas/eliptica.jpg"),
     ]
-    for nom_m, cat_m, tip_m, est_m in maquinas_lista:
-        Maquina.objects.get_or_create(
+    for nom_m, cat_m, tip_m, est_m, img_m in maquinas_lista:
+        m_obj, _ = Maquina.objects.get_or_create(
             nombre=nom_m,
             defaults={
                 'categoria': cat_m,
                 'estado': 'disponible' if est_m == 'Disponible' else 'mantenimiento',
+                'imagen': img_m,
                 'descripcion': f'Equipo biomecánico para entrenamiento de {cat_m}.'
             }
         )
-        Machine.objects.get_or_create(
+        if not m_obj.imagen:
+            m_obj.imagen = img_m
+            m_obj.save(update_fields=['imagen'])
+
+        mc_obj, _ = Machine.objects.get_or_create(
             nombre=nom_m,
             defaults={
                 'tipo': tip_m,
                 'estado': est_m,
+                'imagen': img_m,
                 'descripcion': f'Máquina para acondicionamiento físico categoría {tip_m}.',
                 'fecha_adquisicion': hoy - timedelta(days=random.randint(20, 280))
             }
         )
+        if not mc_obj.imagen:
+            mc_obj.imagen = img_m
+            mc_obj.save(update_fields=['imagen'])
 
     # Reservas de gimnasio
     for idx, u in enumerate(aprendices[:6], 1):
@@ -461,35 +474,39 @@ def poblar_datos():
 
     # Hábitos
     habitos = [
-        ("Hidratación Óptima", "hidratacion", "Beber agua a lo largo del día mantiene el rendimiento físico y mental.", "2 a 3 litros al día\nLlevar termo propio"),
-        ("Higiene del Sueño", "sueno", "Dormir de 7 a 8 horas diarias para reparar fibras musculares.", "Horario fijo\nSin pantallas 1h antes"),
-        ("Pausas Activas", "ejercicio", "Estiramientos breves durante las jornadas académicas.", "Cada 2 horas\nEstirar cuello y espalda"),
-        ("Alimentación Consciente", "alimentacion", "Incluir porciones adecuadas de vegetales, proteínas y carbohidratos.", "5 porciones de frutas/verduras\nReducir azúcares"),
-        ("Salud y Gestión Emocional", "mental", "Prácticas de respiración y descanso activo frente al estrés.", "Técnicas de respiración diafragmática\nEsparcimiento"),
+        ("Hidratación Óptima", "hidratacion", "Beber agua a lo largo del día mantiene el rendimiento físico y mental.", "2 a 3 litros al día\nLlevar termo propio", "habitos/imagenes/hidratacion_optima.jpg", "tint"),
+        ("Higiene del Sueño", "sueno", "Dormir de 7 a 8 horas diarias para reparar fibras musculares.", "Horario fijo\nSin pantallas 1h antes", "habitos/imagenes/higiene_sueno.jpg", "bed"),
+        ("Pausas Activas", "ejercicio", "Estiramientos breves durante las jornadas académicas.", "Cada 2 horas\nEstirar cuello y espalda", "habitos/imagenes/pausas_activas.jpg", "running"),
+        ("Alimentación Consciente", "alimentacion", "Incluir porciones adecuadas de vegetales, proteínas y carbohidratos.", "5 porciones de frutas/verduras\nReducir azúcares", "habitos/imagenes/alimentacion_consciente.jpg", "apple-alt"),
+        ("Salud y Gestión Emocional", "mental", "Prácticas de respiración y descanso activo frente al estrés.", "Técnicas de respiración diafragmática\nEsparcimiento", "habitos/imagenes/salud_emocional.jpg", "spa"),
     ]
     habitos_objs = []
-    for tit, cat, desc, cons in habitos:
+    for tit, cat, desc, cons, img_h, ico_h in habitos:
         h, _ = HabitoSaludable.objects.get_or_create(
             titulo=tit,
             defaults={
                 'categoria': cat,
                 'descripcion': desc,
                 'consejos': cons,
-                'icono_css': 'bi-heart-pulse'
+                'imagen': img_h,
+                'icono_css': ico_h
             }
         )
+        if not h.imagen:
+            h.imagen = img_h
+            h.save(update_fields=['imagen'])
         habitos_objs.append(h)
 
     # Pirámide Nutricional
     piramide_items = [
-        ("Agua Natural", "agua", 1, "Base fundamental de hidratación celular.", "2 a 3 litros al día", "Agua pura, infusiones sin azúcar"),
-        ("Cereales Integrales", "cereales", 1, "Energía de liberación prolongada.", "4 a 6 porciones diarias", "Avena en hojuelas, arroz integral, quinua"),
-        ("Frutas y Vegetales", "frutas", 2, "Aporte de micronutrientes, fibra y antioxidantes.", "5 porciones al día", "Manzanas, naranjas, espinacas, zanahorias"),
-        ("Proteínas Magras", "proteinas", 3, "Construcción y recuperación de tejido muscular.", "2 a 3 porciones al día", "Pechuga de pollo, huevos, pescado, legumbres"),
-        ("Grasas Saludables", "grasas", 4, "Salud cardiovascular y hormonal.", "1 a 2 porciones al día", "Aguacate, frutos secos, aceite de oliva"),
+        ("Agua Natural", "agua", 1, "Base fundamental de hidratación celular.", "2 a 3 litros al día", "Agua pura, infusiones sin azúcar", "nutricion/imagenes/agua_natural.jpg"),
+        ("Cereales Integrales", "cereales", 1, "Energía de liberación prolongada.", "4 a 6 porciones diarias", "Avena en hojuelas, arroz integral, quinua", "nutricion/imagenes/cereales_integrales.jpg"),
+        ("Frutas y Vegetales", "frutas", 2, "Aporte de micronutrientes, fibra y antioxidantes.", "5 porciones al día", "Manzanas, naranjas, espinacas, zanahorias", "nutricion/imagenes/frutas_vegetales.jpg"),
+        ("Proteínas Magras", "proteinas", 3, "Construcción y recuperación de tejido muscular.", "2 a 3 porciones al día", "Pechuga de pollo, huevos, pescado, legumbres", "nutricion/imagenes/proteinas_magras.jpg"),
+        ("Grasas Saludables", "grasas", 4, "Salud cardiovascular y hormonal.", "1 a 2 porciones al día", "Aguacate, frutos secos, aceite de oliva", "nutricion/imagenes/grasas_saludables.jpg"),
     ]
-    for nom, cat, niv, ben, cant, ej in piramide_items:
-        PiramideNutricional.objects.get_or_create(
+    for nom, cat, niv, ben, cant, ej, img_p in piramide_items:
+        p_obj, _ = PiramideNutricional.objects.get_or_create(
             nombre=nom,
             defaults={
                 'categoria': cat,
@@ -497,18 +514,23 @@ def poblar_datos():
                 'beneficios': ben,
                 'cantidad_recomendada': cant,
                 'ejemplos': ej,
-                'color_tarjeta': '#0284c7'
+                'imagen': img_p,
+                'color_tarjeta': '#39A900'
             }
         )
+        if not p_obj.imagen:
+            p_obj.imagen = img_p
+            p_obj.color_tarjeta = '#39A900'
+            p_obj.save(update_fields=['imagen', 'color_tarjeta'])
 
     # Rutinas Físicas
     rutinas = [
-        ("Acondicionamiento General", "principiante", "bienestar", "Rutina ideal para aprendices que inician actividad física.", 35, "10 Sentadillas\n10 Flexiones inclinadas\n30s Plancha"),
-        ("Fuerza Tren Superior", "intermedio", "fuerza", "Desarrollo de fuerza en pectorales, hombros y brazos.", 45, "15 Flexiones de pecho\n12 Fondos en banca\n12 Dominadas asistidas"),
-        ("Cardio HIIT Minero", "avanzado", "cardio", "Entrenamiento de intervalos de alta intensidad para resistencia.", 30, "40s Burpees\n20s Descanso\n40s Jumping Jacks\n20s Descanso"),
+        ("Acondicionamiento General", "principiante", "bienestar", "Rutina ideal para aprendices que inician actividad física.", 35, "10 Sentadillas\n10 Flexiones inclinadas\n30s Plancha", "rutinas/imagenes/acondicionamiento_general.jpg"),
+        ("Fuerza Tren Superior", "intermedio", "fuerza", "Desarrollo de fuerza en pectorales, hombros y brazos.", 45, "15 Flexiones de pecho\n12 Fondos en banca\n12 Dominadas asistidas", "rutinas/imagenes/fuerza_tren_superior.jpg"),
+        ("Cardio HIIT Minero", "avanzado", "cardio", "Entrenamiento de intervalos de alta intensidad para resistencia.", 30, "40s Burpees\n20s Descanso\n40s Jumping Jacks\n20s Descanso", "rutinas/imagenes/cardio_hiit_minero.jpg"),
     ]
     rutinas_objs = []
-    for nom, niv, obj, desc, dur, ejerc in rutinas:
+    for nom, niv, obj, desc, dur, ejerc, img_r in rutinas:
         r, _ = RutinaFisica.objects.get_or_create(
             nombre=nom,
             defaults={
@@ -516,9 +538,13 @@ def poblar_datos():
                 'objetivo': obj,
                 'descripcion': desc,
                 'duracion_minutos': dur,
-                'ejercicios': ejerc
+                'ejercicios': ejerc,
+                'imagen': img_r
             }
         )
+        if not r.imagen:
+            r.imagen = img_r
+            r.save(update_fields=['imagen'])
         rutinas_objs.append(r)
 
     # Recetas Saludables

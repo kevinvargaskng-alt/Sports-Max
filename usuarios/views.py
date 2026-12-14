@@ -1,27 +1,87 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.views import PasswordResetDoneView, PasswordResetView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.password_validation import validate_password
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.core.exceptions import ValidationError
+from django.conf import settings
 from django.utils import timezone
+from django.utils.text import slugify
 
 # ── Módulos de seguridad ──────────────────────────────────────
-from core.security.audit import log_login_attempt, log_admin_action, log_suspicious_request
+from core.security.audit import log_login_attempt, log_logout_event, log_admin_action, log_suspicious_request
+from core.security.audit_signals import suspend_audit
 from core.security.sanitizers import sanitize_html, sanitize_input
 from core.security.validators import validate_email_strict, validate_text_safe
+from core.validators import existe_nombre_duplicado
+from core.validators import validar_letras, normalizar_espacios
 from core.security.file_upload import validate_uploaded_file
 from core.security.decorators import role_required, allowed_fields
 
 # Importaciones de modelos de otras apps
-from .models import Usuario, Sugerencia, Notificacion
-from .forms import LoginForm, RegistroUsuarioForm
+from .models import Usuario, Sugerencia, Notificacion, ProgramaFormacion
+from .forms import LoginForm, RegistroUsuarioForm, ValidatingPasswordResetForm
+from .backup_crypto import (
+    BackupEncryptionError,
+    backup_encryption_is_configured,
+    decrypt_backup_if_needed,
+    encrypt_backup_json,
+)
 from inventario.models import Prestamo
 from gimnasio.models import Reserva, GimnasioConfig
 from interfichas.models import EquipoInterfichas, TorneoInterfichas
+
+
+class LocalAwarePasswordResetView(PasswordResetView):
+    """Exige autorización extra y entrega el enlace en el navegador local."""
+    form_class = ValidatingPasswordResetForm
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['request'] = self.request
+        kwargs['local_email_mode'] = (
+            settings.DEBUG
+            and self.request.method == 'POST'
+            and self.request.POST.get('local_recovery') == '1'
+        )
+        return kwargs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['local_email_mode'] = (
+            settings.DEBUG
+            and self.request.method == 'POST'
+            and self.request.POST.get('local_recovery') == '1'
+        )
+        return context
+
+    def form_valid(self, form):
+        # No reutilizar un enlace anterior si esta solicitud no encuentra usuario.
+        self.request.session.pop('local_password_reset_link', None)
+        self.request.session.pop('local_password_reset_mode', None)
+        if form.local_email_mode:
+            self.request.session['local_password_reset_mode'] = True
+        return super().form_valid(form)
+
+
+class LocalAwarePasswordResetDoneView(PasswordResetDoneView):
+    """Consume el enlace local una sola vez y lo entrega a su navegador."""
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if settings.DEBUG and self.request.session.pop('local_password_reset_mode', False):
+            context['local_email_mode'] = True
+            context['local_reset_link'] = self.request.session.pop(
+                'local_password_reset_link', None
+            )
+        else:
+            context['local_email_mode'] = False
+        return context
 
 
 def login_view(request):
@@ -225,11 +285,11 @@ def desbloquear_cuenta_view(request):
     except ValidationError:
         return JsonResponse({'status': 'error', 'message': 'Formato de correo electrónico inválido.', 'errors': {'email': 'Correo inválido.'}}, status=400)
 
-    if not re.match(r'^\d{10}$', telefono):
+    if not re.fullmatch(r'3\d{9}', telefono):
         return JsonResponse({
             'status': 'error',
-            'message': 'El teléfono debe contener exactamente 10 dígitos numéricos.',
-            'errors': {'telefono': 'El teléfono debe contener exactamente 10 dígitos numéricos.'}
+            'message': 'El teléfono debe tener 10 dígitos y comenzar por 3.',
+            'errors': {'telefono': 'El teléfono debe tener 10 dígitos y comenzar por 3.'}
         }, status=400)
 
     try:
@@ -428,6 +488,8 @@ def marcar_notificaciones_leidas(request):
 
 
 def logout_view(request):
+    if request.user.is_authenticated:
+        log_logout_event(request, request.user)
     logout(request)
     return redirect('home')
 
@@ -476,14 +538,12 @@ def perfil_view(request):
         if 'comentario' in request.POST:
             tipo = request.POST.get('tipo', 'otro')
             comentario = request.POST.get('comentario')
-            anonimo_flag = request.POST.get('anonimo') == 'on'
-            sugerencia_usuario = None if anonimo_flag else usuario
 
             sugerencia = Sugerencia.objects.create(
-                usuario=sugerencia_usuario,
+                usuario=usuario,
                 tipo=tipo,
                 comentario=sanitize_html(sanitize_input(comentario, max_length=2000)),
-                anonimo=anonimo_flag,
+                anonimo=False,
                 imagen=validate_uploaded_file(request.FILES.get('imagen_error'), allowed_types='image') if request.FILES.get('imagen_error') else None
             )
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
@@ -540,11 +600,11 @@ def perfil_view(request):
 
         usuario.email = email
 
-        # 2. Validación de Teléfono / Celular (Estricto: exactamente 10 dígitos)
+        # 2. Validación de celular colombiano: diez dígitos que empiezan por 3.
         if celular:
             import re
-            if not re.match(r'^\d{10}$', celular):
-                msg = 'El teléfono debe contener exactamente 10 dígitos numéricos.'
+            if not re.fullmatch(r'3\d{9}', celular):
+                msg = 'El teléfono debe tener 10 dígitos y comenzar por 3.'
                 if is_ajax:
                     return JsonResponse({'status': 'error', 'message': msg, 'errors': {'celular': msg}}, status=400)
                 messages.error(request, msg)
@@ -718,18 +778,26 @@ def admin_editar_usuario(request, user_id):
     if not request.user.is_staff:
         return redirect('perfil')
     u = get_object_or_404(Usuario, pk=user_id)
-    u.first_name = validate_text_safe(
-        request.POST.get('first_name', u.first_name).strip(), 'nombre', max_length=100
-    ).title()
-    u.last_name = validate_text_safe(
-        request.POST.get('last_name', u.last_name).strip(), 'apellidos', max_length=100
-    ).title()
-    new_email = request.POST.get('email', u.email).strip()
+    try:
+        first_name = validar_letras(normalizar_espacios(
+            request.POST.get('first_name', u.first_name)))
+        last_name = validar_letras(normalizar_espacios(
+            request.POST.get('last_name', u.last_name)))
+        if len(first_name) > 150 or len(last_name) > 150:
+            raise ValidationError('Los nombres y apellidos no pueden superar 150 caracteres.')
+        u.first_name = first_name.title()
+        u.last_name = last_name.title()
+    except ValidationError as exc:
+        messages.error(request, exc.messages[0])
+        return redirect('gestionar_usuarios')
+    new_email = request.POST.get('email', u.email).strip().lower()
     try:
         validate_email_strict(new_email)
+        if Usuario.objects.filter(email__iexact=new_email).exclude(pk=u.pk).exists():
+            raise ValidationError('Este correo electrónico ya está registrado.')
         u.email = new_email
-    except ValidationError:
-        messages.error(request, 'Correo electrónico inválido.')
+    except ValidationError as exc:
+        messages.error(request, exc.messages[0])
         return redirect('gestionar_usuarios')
     u.save()
     log_admin_action(request, 'EDITAR_USUARIO', 'Usuario', str(user_id),
@@ -832,9 +900,17 @@ def gestionar_usuarios_view(request):
     total_activos = qs.filter(is_active=True).count()
     total_bloqueados = qs.filter(is_active=False).count()
 
+    paginador = Paginator(qs, 10)
+    pagina_usuarios = paginador.get_page(request.GET.get('page'))
+    parametros_paginacion = request.GET.copy()
+    parametros_paginacion.pop('page', None)
+    parametros_paginacion.pop('export', None)
+
     contexto = {
         'usuario': request.user,
-        'todos_usuarios': qs,
+        'todos_usuarios': pagina_usuarios.object_list,
+        'pagina_usuarios': pagina_usuarios,
+        'parametros_paginacion': parametros_paginacion.urlencode(),
         'total_usuarios': total_usuarios,
         'total_activos': total_activos,
         'total_bloqueados': total_bloqueados,
@@ -851,9 +927,102 @@ def gestionar_usuarios_view(request):
     return render(request, 'usuarios/gestionar_usuarios.html', contexto)
 
 
+@login_required(login_url='home')
+def gestionar_backups_view(request):
+    """Módulo independiente para gestión y restauración de copias de seguridad (solo administradores)."""
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'No tienes permisos para acceder al módulo de copias de seguridad.')
+        return redirect('perfil')
+
+    from usuarios.models import HistorialAccion
+    respaldos_qs = (
+        HistorialAccion.objects
+        .filter(accion__in=['EXPORT_DB_BACKUP', 'RESTORE_DB_BACKUP'])
+        .select_related('usuario')
+        .order_by('-fecha')
+    )
+    total_exportaciones = respaldos_qs.filter(accion='EXPORT_DB_BACKUP').count()
+    total_restauraciones = respaldos_qs.filter(accion='RESTORE_DB_BACKUP').count()
+
+    contexto = {
+        'usuario': request.user,
+        'historial_respaldos': respaldos_qs[:500],
+        'total_exportaciones': total_exportaciones,
+        'total_restauraciones': total_restauraciones,
+        'backup_encryption_configured': backup_encryption_is_configured(),
+    }
+    return render(request, 'usuarios/gestionar_backups.html', contexto)
+
+
+@login_required(login_url='home')
+def gestionar_programas_formacion_view(request):
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'Solo el personal administrador puede gestionar los programas.')
+        return redirect('perfil')
+
+    if request.method == 'POST':
+        action = request.POST.get('action', 'create')
+        program_id = request.POST.get('programa_id')
+        programa = get_object_or_404(ProgramaFormacion, pk=program_id) if program_id else None
+
+        if action == 'toggle' and programa:
+            programa.activo = not programa.activo
+            programa.save(update_fields=['activo'])
+            estado = 'activado' if programa.activo else 'inactivado'
+            messages.success(request, f'Programa «{programa.nombre}» {estado}.')
+        elif action == 'delete' and programa:
+            if Usuario.objects.filter(programa_formacion=programa.codigo).exists():
+                messages.error(request, 'No se puede eliminar: hay aprendices asignados. Inactiva el programa para ocultarlo de nuevos registros.')
+            else:
+                nombre = programa.nombre
+                programa.delete()
+                messages.success(request, f'Programa «{nombre}» eliminado.')
+        elif action in ('create', 'update'):
+            nombre = normalizar_espacios(request.POST.get('nombre', ''))
+            if not nombre or len(nombre) > 180:
+                messages.error(request, 'Escribe un nombre de programa de hasta 180 caracteres.')
+            elif existe_nombre_duplicado(
+                ProgramaFormacion.objects.all(), 'nombre', nombre,
+                excluir_pk=programa.pk if programa else None,
+            ):
+                messages.error(request, 'Ese programa ya está registrado.')
+            elif action == 'update' and not programa:
+                messages.error(request, 'No se encontró el programa que intentas editar.')
+            elif action == 'update':
+                programa.nombre = nombre
+                programa.save(update_fields=['nombre'])
+                messages.success(request, f'Programa actualizado: «{nombre}».')
+            else:
+                base_codigo = slugify(nombre)[:25].strip('-') or 'programa'
+                codigo = base_codigo
+                consecutivo = 2
+                while ProgramaFormacion.objects.filter(codigo=codigo).exists():
+                    sufijo = f'-{consecutivo}'
+                    codigo = f'{base_codigo[:25 - len(sufijo)]}{sufijo}'
+                    consecutivo += 1
+                ProgramaFormacion.objects.create(codigo=codigo, nombre=nombre)
+                messages.success(request, f'Programa «{nombre}» guardado. Ya aparece en el registro de aprendices.')
+        else:
+            messages.error(request, 'La acción solicitada no es válida.')
+        return redirect('gestionar_programas_formacion')
+
+    filtro_estado = request.GET.get('estado', 'todos')
+    programas = ProgramaFormacion.objects.all()
+    if filtro_estado == 'activos':
+        programas = programas.filter(activo=True)
+    elif filtro_estado == 'inactivos':
+        programas = programas.filter(activo=False)
+
+    return render(request, 'usuarios/gestionar_programas_formacion.html', {
+        'programas': programas,
+        'total_programas': ProgramaFormacion.objects.count(),
+        'filtro_estado': filtro_estado,
+    })
+
+
 @login_required
 def export_database_backup(request):
-    """Genera y descarga un respaldo completo de la base de datos bajo un esquema estricto con metadatos."""
+    """Genera y descarga un respaldo completo de la base de datos bajo un esquema estricto con metadatos y claves naturales."""
     if not request.user.is_staff:
         from django.http import HttpResponseForbidden
         return HttpResponseForbidden("Acceso denegado: Se requieren privilegios de administrador.")
@@ -865,7 +1034,15 @@ def export_database_backup(request):
 
     output = io.StringIO()
     try:
-        management.call_command('dumpdata', stdout=output, indent=2, exclude=['contenttypes', 'auth.Permission'])
+        # Exportamos con claves naturales para asegurar portabilidad e integridad relacional completa
+        management.call_command(
+            'dumpdata',
+            stdout=output,
+            indent=2,
+            natural_foreign=True,
+            natural_primary=True,
+            exclude=['contenttypes', 'auth.Permission', 'sessions']
+        )
         raw_json = output.getvalue()
         raw_data = json.loads(raw_json) if raw_json.strip() else []
 
@@ -880,18 +1057,24 @@ def export_database_backup(request):
             "data": raw_data
         }
         formatted_json = json.dumps(backup_dict, indent=2, ensure_ascii=False)
+        encrypted_json = encrypt_backup_json(formatted_json)
         log_admin_action(request, 'EXPORT_DB_BACKUP', 'Database', '', f'Respaldo estructurado generado ({len(raw_data)} registros)')
-        response = HttpResponse(formatted_json, content_type='application/json; charset=utf-8')
-        response['Content-Disposition'] = f'attachment; filename="respaldo_sportmax_{timezone.localdate().strftime("%Y%m%d")}.json"'
+
+        timestamp_str = timezone.localtime().strftime("%Y%m%d_%H%M%S")
+        response = HttpResponse(encrypted_json, content_type='application/json; charset=utf-8')
+        response['Content-Disposition'] = f'attachment; filename="respaldo_sportmax_{timestamp_str}.json"'
         return response
+    except BackupEncryptionError as e:
+        messages.error(request, str(e))
+        return redirect('gestionar_backups')
     except Exception as e:
         messages.error(request, f'Error al generar el respaldo de la base de datos: {e}')
-        return redirect('perfil')
+        return redirect('gestionar_backups')
 
 
 @login_required
 def restore_database_backup(request):
-    """Restaura la base de datos a partir de un archivo JSON subido bajo el esquema estructurado."""
+    """Restaura la base de datos a partir de un archivo JSON subido bajo el esquema estructurado o fixture Django."""
     if not request.user.is_staff:
         from django.http import HttpResponseForbidden
         return HttpResponseForbidden("Acceso denegado: Se requieren privilegios de administrador.")
@@ -900,52 +1083,476 @@ def restore_database_backup(request):
         backup_file = request.FILES['backup_file']
         if not backup_file.name.endswith('.json'):
             messages.error(request, "Formato de archivo inválido. Debe ser un archivo .json")
-            return redirect('gestionar_usuarios')
+            return redirect('gestionar_backups')
 
+        import io
         import tempfile
         import os
         import json
         from django.core import management
+        from django.db import connection
 
         temp_path = None
         try:
             content_bytes = backup_file.read()
-            content_str = content_bytes.decode('utf-8')
+            # Soportar UTF-8 estándar y UTF-8 con BOM (guardados en Windows)
+            content_str = content_bytes.decode('utf-8-sig')
             parsed = json.loads(content_str)
+            parsed = decrypt_backup_if_needed(parsed)
 
-            # Verificar si viene bajo el esquema estructurado con metadatos
-            if isinstance(parsed, dict) and 'data' in parsed:
-                records = parsed['data']
+            # Verificar si viene bajo el esquema estructurado con metadatos o formato lista directa
+            if isinstance(parsed, dict):
+                if 'data' in parsed and isinstance(parsed['data'], list):
+                    records = parsed['data']
+                elif 'objects' in parsed and isinstance(parsed['objects'], list):
+                    records = parsed['objects']
+                elif 'records' in parsed and isinstance(parsed['records'], list):
+                    records = parsed['records']
+                else:
+                    messages.error(request, "El archivo JSON no tiene un formato compatible. Debe contener una lista de registros en 'data' o ser un fixture estándar de Django.")
+                    return redirect('gestionar_backups')
             elif isinstance(parsed, list):
                 records = parsed
             else:
-                messages.error(request, "El archivo JSON no tiene una estructura de respaldo compatible (debe contener el esquema {'version', 'timestamp', 'entity', 'data': [...]}).")
-                return redirect('gestionar_usuarios')
+                messages.error(request, "El archivo JSON no tiene una estructura de respaldo compatible (debe ser un objeto con lista de datos o un array de registros).")
+                return redirect('gestionar_backups')
 
-            if not isinstance(records, list):
-                messages.error(request, "Los datos del respaldo deben ser una lista de registros.")
-                return redirect('gestionar_usuarios')
+            if not records:
+                messages.warning(request, "El archivo de respaldo está vacío (0 registros a restaurar).")
+                return redirect('gestionar_backups')
 
             with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.json', encoding='utf-8') as temp_file:
                 json.dump(records, temp_file, indent=2, ensure_ascii=False)
                 temp_path = temp_file.name
 
-            # Cargar los datos a la base de datos
-            management.call_command('loaddata', temp_path)
+            # Desactivar temporalmente restricciones de claves foráneas para permitir
+            # restauración en cualquier orden sin violar dependencias entre modelos
+            try:
+                with connection.cursor() as cursor:
+                    if connection.vendor == 'mysql':
+                        cursor.execute('SET FOREIGN_KEY_CHECKS = 0;')
+                    elif connection.vendor == 'sqlite':
+                        cursor.execute('PRAGMA foreign_keys = OFF;')
+            except Exception:
+                pass  # Si el usuario de la BD no tiene permisos globales de FK, continuar con loaddata normal
+
+            load_output = io.StringIO()
+            try:
+                with suspend_audit():
+                    management.call_command('loaddata', temp_path, stdout=load_output)
+            finally:
+                # Siempre reactivar restricciones de integridad referencial
+                try:
+                    with connection.cursor() as cursor:
+                        if connection.vendor == 'mysql':
+                            cursor.execute('SET FOREIGN_KEY_CHECKS = 1;')
+                        elif connection.vendor == 'sqlite':
+                            cursor.execute('PRAGMA foreign_keys = ON;')
+                except Exception:
+                    pass
+
+            resumen_carga = load_output.getvalue().strip() or f'{len(records)} registros procesados'
             log_admin_action(request, 'RESTORE_DB_BACKUP', 'Database', '', f'Respaldo restaurado ({len(records)} registros)')
-            messages.success(request, f'Base de datos restaurada exitosamente desde el respaldo JSON ({len(records)} registros procesados).')
+            messages.success(request, f'¡Base de datos restaurada exitosamente! ({resumen_carga}).')
+        except BackupEncryptionError as e:
+            messages.error(request, str(e))
         except Exception as e:
             messages.error(request, f'Error al restaurar la base de datos: {e}')
         finally:
             if temp_path and os.path.exists(temp_path):
-                os.unlink(temp_path)
+                try:
+                    os.unlink(temp_path)
+                except OSError:
+                    pass
     else:
         messages.error(request, "No se ha proporcionado ningún archivo para restaurar.")
 
-    return redirect('gestionar_usuarios')
+    return redirect('gestionar_backups')
 
 @login_required(login_url='home')
 def manual_usuario_view(request):
     """Vista para mostrar el manual de usuario en HTML."""
     return render(request, 'usuarios/manual.html', {'usuario': request.user})
+
+
+def _clasificar_accion_auditoria(accion, modulo=''):
+    """Clasifica una acción de HistorialAccion en categoría visual, etiqueta, icono y color."""
+    act = (accion or '').upper()
+    mod = (modulo or '').strip()
+
+    if act == 'CREAR' or act.startswith('CREAR_') or 'CREATE' in act:
+        return {
+            'categoria': 'creacion',
+            'etiqueta': 'Creación',
+            'badge_class': 'bg-success',
+            'icono': 'fa-plus-circle',
+        }
+    if act == 'ELIMINAR' or act.startswith('ELIMINAR_') or 'DELETE' in act or 'BORRAR' in act:
+        return {
+            'categoria': 'eliminacion',
+            'etiqueta': 'Eliminación',
+            'badge_class': 'bg-danger',
+            'icono': 'fa-trash-alt',
+        }
+    if act in ('EXPORT_DB_BACKUP', 'RESTORE_DB_BACKUP') or mod == 'Database':
+        etiqueta = 'Copia de seguridad' if act == 'EXPORT_DB_BACKUP' else (
+            'Restauración BD' if act == 'RESTORE_DB_BACKUP' else accion
+        )
+        return {
+            'categoria': 'respaldos',
+            'etiqueta': etiqueta,
+            'badge_class': 'bg-warning text-dark',
+            'icono': 'fa-database',
+        }
+    if act == 'INICIO_SESION':
+        return {
+            'categoria': 'seguridad',
+            'etiqueta': 'Inicio de sesión',
+            'badge_class': 'bg-info text-dark',
+            'icono': 'fa-sign-in-alt',
+        }
+    if act == 'CIERRE_SESION':
+        return {
+            'categoria': 'seguridad',
+            'etiqueta': 'Cierre de sesión',
+            'badge_class': 'bg-secondary',
+            'icono': 'fa-sign-out-alt',
+        }
+    if act == 'LOGIN_FALLIDO':
+        return {
+            'categoria': 'seguridad',
+            'etiqueta': 'Login fallido',
+            'badge_class': 'bg-danger',
+            'icono': 'fa-shield-exclamation',
+        }
+    if act == 'ACTUALIZAR' or act.startswith('ACTUALIZAR_') or act.startswith('EDITAR') or act.startswith('CAMBIAR'):
+        etiqueta = 'Actualización' if act == 'ACTUALIZAR' else accion.replace('_', ' ').title()
+        return {
+            'categoria': 'actualizacion',
+            'etiqueta': etiqueta,
+            'badge_class': 'bg-primary',
+            'icono': 'fa-pen-to-square',
+        }
+    return {
+        'categoria': 'otros',
+        'etiqueta': (accion or 'Evento').replace('_', ' ').title(),
+        'badge_class': 'bg-secondary',
+        'icono': 'fa-bolt',
+    }
+
+
+def _icono_modulo_auditoria(modulo):
+    """Retorna el icono FontAwesome y clase de color por módulo."""
+    mapa = {
+        'Usuarios': ('fa-users', 'text-info'),
+        'Usuario': ('fa-user', 'text-info'),
+        'Gimnasio': ('fa-dumbbell', 'text-success'),
+        'Inventario': ('fa-boxes', 'text-warning'),
+        'Inter-Fichas': ('fa-trophy', 'text-warning'),
+        'Hábitos Saludables': ('fa-heartbeat', 'text-danger'),
+        'Autenticación': ('fa-key', 'text-info'),
+        'Database': ('fa-database', 'text-warning'),
+        'Inicio': ('fa-home', 'text-primary'),
+    }
+    return mapa.get((modulo or '').strip(), ('fa-layer-group', 'text-secondary'))
+
+
+def _parsear_registro_auditoria(registro):
+    """Convierte un objeto HistorialAccion en estructura lista para la tabla y modal de detalle."""
+    import re
+    raw_desc = (registro.descripcion or '').strip()
+    lines = [ln.strip() for ln in raw_desc.splitlines() if ln.strip()]
+    header_line = lines[0] if lines else 'Sin detalle registrado'
+    ruta = ''
+    resumen = header_line
+    if ' | Ruta: ' in header_line:
+        resumen, ruta = header_line.split(' | Ruta: ', 1)
+        resumen = resumen.strip()
+        ruta = ruta.strip()
+
+    cambios_diff = []
+    campos_detalle = []
+    for ln in lines[1:]:
+        if ln.startswith('- '):
+            body = ln[2:]
+            m_diff = re.match(r'^([^:]+):\s*"(.*)"\s*→\s*"(.*)"$', body)
+            if m_diff:
+                cambios_diff.append({
+                    'campo': m_diff.group(1).strip(),
+                    'antes': m_diff.group(2),
+                    'despues': m_diff.group(3),
+                })
+                continue
+            m_val = re.match(r'^([^:]+):\s*"(.*)"$', body)
+            if m_val:
+                campos_detalle.append({
+                    'campo': m_val.group(1).strip(),
+                    'valor': m_val.group(2),
+                })
+                continue
+        campos_detalle.append({'campo': 'Detalle', 'valor': ln})
+
+    meta = _clasificar_accion_auditoria(registro.accion, registro.modulo)
+    mod_icon, mod_color = _icono_modulo_auditoria(registro.modulo)
+    u = registro.usuario
+    if u:
+        rol_label = (
+            'Superadmin' if u.is_superuser else
+            'Administrador' if (u.is_staff or u.rol == 'admin') else
+            (u.rol or 'aprendiz').capitalize()
+        )
+        autor = {
+            'existe': True,
+            'nombre': u.get_full_name().strip() or u.username,
+            'username': u.username,
+            'documento': u.numero_documento or '—',
+            'email': u.email or '—',
+            'ficha': u.ficha or '—',
+            'rol': rol_label,
+            'es_admin': bool(u.is_staff or u.is_superuser or u.rol == 'admin'),
+            'iniciales': u.iniciales,
+            'foto_url': u.foto_perfil.url if u.foto_perfil else '',
+            'foto_posicion': u.foto_posicion or '50% 50%',
+        }
+    else:
+        autor = {
+            'existe': False,
+            'nombre': 'Sistema / Anónimo',
+            'username': 'sistema',
+            'documento': '—',
+            'email': '—',
+            'ficha': '—',
+            'rol': 'Sistema',
+            'es_admin': False,
+            'iniciales': 'SY',
+            'foto_url': '',
+            'foto_posicion': '50% 50%',
+        }
+
+    fecha_local = timezone.localtime(registro.fecha)
+    return {
+        'id': registro.id,
+        'public_id': str(registro.public_id),
+        'fecha_str': fecha_local.strftime('%d/%m/%Y %H:%M:%S'),
+        'fecha_corta': fecha_local.strftime('%d/%m/%Y'),
+        'hora_corta': fecha_local.strftime('%H:%M:%S'),
+        'modulo': registro.modulo or 'General',
+        'modulo_icono': mod_icon,
+        'modulo_color': mod_color,
+        'accion': registro.accion,
+        'categoria': meta['categoria'],
+        'etiqueta': meta['etiqueta'],
+        'badge_class': meta['badge_class'],
+        'icono': meta['icono'],
+        'resumen': resumen,
+        'ruta': ruta,
+        'ip': registro.ip_origen or '—',
+        'autor': autor,
+        'cambios_diff': cambios_diff,
+        'campos_detalle': campos_detalle,
+        'total_campos': len(cambios_diff) or len(campos_detalle),
+        'descripcion_completa': raw_desc,
+    }
+
+
+@login_required(login_url='home')
+def auditoria_sistema_view(request):
+    """
+    Panel de Auditoría del Sistema (solo administradores):
+    Muestra cada cambio registrado en todos los módulos (creaciones, modificaciones
+    campo por campo, eliminaciones, inicios/cierres de sesión y respaldos), con
+    información de perfil del usuario responsable, filtros avanzados y exportación CSV.
+    """
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'No tienes permisos para acceder al módulo de auditoría del sistema.')
+        return redirect('perfil')
+
+    import csv
+    from datetime import timedelta
+    from django.db.models import Q
+    from django.http import HttpResponse
+    from .models import HistorialAccion
+
+    hoy = timezone.localdate()
+    qs = HistorialAccion.objects.select_related('usuario').order_by('-fecha', '-id')
+
+    # 1. Filtros de fecha / periodo
+    periodo = request.GET.get('periodo', 'todos').strip()
+    fecha_inicio = request.GET.get('fecha_inicio', '').strip()
+    fecha_fin = request.GET.get('fecha_fin', '').strip()
+
+    if periodo == 'hoy':
+        qs = qs.filter(fecha__date=hoy)
+    elif periodo in ('recientes', '7d'):
+        qs = qs.filter(fecha__date__gte=hoy - timedelta(days=7))
+    elif periodo == '30d':
+        qs = qs.filter(fecha__date__gte=hoy - timedelta(days=30))
+    elif periodo == 'rango':
+        if fecha_inicio:
+            qs = qs.filter(fecha__date__gte=fecha_inicio)
+        if fecha_fin:
+            qs = qs.filter(fecha__date__lte=fecha_fin)
+
+    # 2. Filtros por módulo, tipo de cambio, usuario y búsqueda libre
+    modulo = request.GET.get('modulo', '').strip()
+    tipo = request.GET.get('tipo', '').strip().lower()
+    usuario_filtro = request.GET.get('usuario', '').strip()
+    q = request.GET.get('q', '').strip()
+
+    if modulo:
+        qs = qs.filter(modulo__iexact=modulo)
+
+    if tipo == 'creacion':
+        qs = qs.filter(Q(accion__iexact='CREAR') | Q(accion__istartswith='CREAR_'))
+    elif tipo == 'actualizacion':
+        qs = qs.filter(
+            Q(accion__iexact='ACTUALIZAR') |
+            Q(accion__istartswith='ACTUALIZAR_') |
+            Q(accion__istartswith='EDITAR') |
+            Q(accion__istartswith='CAMBIAR')
+        )
+    elif tipo == 'eliminacion':
+        qs = qs.filter(
+            Q(accion__iexact='ELIMINAR') |
+            Q(accion__istartswith='ELIMINAR_') |
+            Q(accion__icontains='BORRAR') |
+            Q(accion__icontains='DELETE')
+        )
+    elif tipo == 'seguridad':
+        qs = qs.filter(
+            Q(accion__in=['INICIO_SESION', 'LOGIN_FALLIDO', 'CIERRE_SESION']) |
+            Q(modulo__iexact='Autenticación')
+        )
+    elif tipo == 'respaldos':
+        qs = qs.filter(
+            Q(accion__in=['EXPORT_DB_BACKUP', 'RESTORE_DB_BACKUP']) |
+            Q(modulo__iexact='Database')
+        )
+
+    if usuario_filtro:
+        if usuario_filtro == '__sistema__':
+            qs = qs.filter(usuario__isnull=True)
+        elif usuario_filtro.isdigit():
+            qs = qs.filter(usuario_id=int(usuario_filtro))
+
+    if q:
+        qs = qs.filter(
+            Q(descripcion__icontains=q) |
+            Q(accion__icontains=q) |
+            Q(modulo__icontains=q) |
+            Q(ip_origen__icontains=q) |
+            Q(usuario__first_name__icontains=q) |
+            Q(usuario__last_name__icontains=q) |
+            Q(usuario__username__icontains=q) |
+            Q(usuario__numero_documento__icontains=q)
+        )
+
+    # 3. Exportación CSV (Excel UTF-8 con BOM)
+    if request.GET.get('export') == 'csv':
+        response = HttpResponse(content_type='text/csv; charset=utf-8')
+        response['Content-Disposition'] = (
+            f'attachment; filename="auditoria_sistema_sportmax_{hoy.strftime("%Y%m%d")}.csv"'
+        )
+        response.write('\ufeff')
+        writer = csv.writer(response, delimiter=';')
+        writer.writerow([
+            'ID', 'Fecha y Hora', 'Usuario', 'Documento', 'Rol',
+            'Módulo', 'Acción', 'Detalle del Cambio', 'IP de Origen'
+        ])
+        for reg in qs[:5000]:
+            u = reg.usuario
+            nombre_u = (u.get_full_name().strip() or u.username) if u else 'Sistema / Anónimo'
+            doc_u = u.numero_documento if u else '—'
+            rol_u = (
+                'Superadmin' if (u and u.is_superuser) else
+                'Administrador' if (u and (u.is_staff or u.rol == 'admin')) else
+                (u.rol.capitalize() if u and u.rol else 'Sistema')
+            )
+            writer.writerow([
+                reg.id,
+                timezone.localtime(reg.fecha).strftime('%d/%m/%Y %H:%M:%S'),
+                nombre_u,
+                doc_u,
+                rol_u,
+                reg.modulo,
+                reg.accion,
+                (reg.descripcion or '').replace('\n', ' | '),
+                reg.ip_origen or '—',
+            ])
+        return response
+
+    # 4. KPIs sobre el conjunto filtrado
+    total_eventos = qs.count()
+    total_creaciones = qs.filter(Q(accion__iexact='CREAR') | Q(accion__istartswith='CREAR_')).count()
+    total_actualizaciones = qs.filter(
+        Q(accion__iexact='ACTUALIZAR') |
+        Q(accion__istartswith='ACTUALIZAR_') |
+        Q(accion__istartswith='EDITAR') |
+        Q(accion__istartswith='CAMBIAR')
+    ).count()
+    total_eliminaciones = qs.filter(
+        Q(accion__iexact='ELIMINAR') |
+        Q(accion__istartswith='ELIMINAR_') |
+        Q(accion__icontains='BORRAR') |
+        Q(accion__icontains='DELETE')
+    ).count()
+    total_seguridad = qs.filter(
+        Q(accion__in=['INICIO_SESION', 'LOGIN_FALLIDO', 'CIERRE_SESION']) |
+        Q(modulo__iexact='Autenticación')
+    ).count()
+
+    # 5. Paginación
+    paginador = Paginator(qs, 20)
+    pagina_auditoria = paginador.get_page(request.GET.get('page'))
+    registros_parseados = [_parsear_registro_auditoria(r) for r in pagina_auditoria.object_list]
+    registros_mapa = {str(item['id']): item for item in registros_parseados}
+
+    parametros_paginacion = request.GET.copy()
+    parametros_paginacion.pop('page', None)
+    parametros_paginacion.pop('export', None)
+
+    # Listas dinámicas para los selectores de filtro
+    modulos_base = [
+        'Usuarios', 'Gimnasio', 'Inventario', 'Inter-Fichas',
+        'Hábitos Saludables', 'Autenticación', 'Database',
+    ]
+    modulos_bd = list(
+        HistorialAccion.objects.exclude(modulo='')
+        .values_list('modulo', flat=True)
+        .distinct()
+        .order_by('modulo')
+    )
+    modulos_disponibles = sorted(set(modulos_base + modulos_bd))
+
+    usuarios_con_actividad = (
+        Usuario.objects.filter(historial_acciones__isnull=False)
+        .distinct()
+        .order_by('first_name', 'last_name', 'username')
+    )
+
+    contexto = {
+        'usuario': request.user,
+        'registros_auditoria': registros_parseados,
+        'registros_mapa': registros_mapa,
+        'pagina_auditoria': pagina_auditoria,
+        'parametros_paginacion': parametros_paginacion.urlencode(),
+        'total_eventos': total_eventos,
+        'total_creaciones': total_creaciones,
+        'total_actualizaciones': total_actualizaciones,
+        'total_eliminaciones': total_eliminaciones,
+        'total_seguridad': total_seguridad,
+        'modulos_disponibles': modulos_disponibles,
+        'usuarios_con_actividad': usuarios_con_actividad,
+        'filtros': {
+            'periodo': periodo,
+            'fecha_inicio': fecha_inicio,
+            'fecha_fin': fecha_fin,
+            'modulo': modulo,
+            'tipo': tipo,
+            'usuario': usuario_filtro,
+            'q': q,
+        },
+    }
+    return render(request, 'usuarios/auditoria_sistema.html', contexto)
+
 

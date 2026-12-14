@@ -9,17 +9,17 @@
 
 {% block content %}
 
-<!-- TICKER -->
-<div class="ticker-bar" aria-hidden="true">
+<!-- AVISOS Y ACCESOS RÁPIDOS -->
+<div class="ticker-bar" aria-label="Avisos de Sports-Max">
   <div class="ticker-inner">
-    <span>Torneo Inter-Fichas en curso <b class="ticker-sep">•</b> Inscripciones Baloncesto abiertas <b class="ticker-sep">•</b> Voleibol mixto — próxima fecha: Sábado <b class="ticker-sep">•</b> Reserva el gimnasio ahora <b class="ticker-sep">•</b></span>
-    <span>Torneo Inter-Fichas en curso <b class="ticker-sep">•</b> Inscripciones Baloncesto abiertas <b class="ticker-sep">•</b> Voleibol mixto — próxima fecha: Sábado <b class="ticker-sep">•</b> Reserva el gimnasio ahora <b class="ticker-sep">•</b></span>
+    <span>Consulta los torneos <b class="ticker-sep">•</b> Revisa la disponibilidad del gimnasio <b class="ticker-sep">•</b> Explora los implementos deportivos <b class="ticker-sep">•</b> Descubre hábitos saludables <b class="ticker-sep">•</b></span>
+    <span aria-hidden="true">Consulta los torneos <b class="ticker-sep">•</b> Revisa la disponibilidad del gimnasio <b class="ticker-sep">•</b> Explora los implementos deportivos <b class="ticker-sep">•</b> Descubre hábitos saludables <b class="ticker-sep">•</b></span>
   </div>
 </div>
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero-bg" style="background-image: url('{% static 'img/hero_bg.png' %}'); background-size: cover; background-position: center; opacity: 0.65;"></div>
+  <div class="hero-bg" style="background-image: url('{% static 'img/hero_bg.png' %}'); background-size: cover; background-position: center;"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">
@@ -49,6 +49,12 @@
           <a href="{% url 'gestionar_usuarios' %}" class="btn-outline-sport">
             <i class="fas fa-users-cog me-2"></i> Gestionar Usuarios
           </a>
+          <a href="{% url 'auditoria_sistema' %}" class="btn-outline-sport">
+            <i class="fas fa-clipboard-list me-2"></i> Auditoría del Sistema
+          </a>
+          <a href="{% url 'gestionar_backups' %}" class="btn-outline-sport">
+            <i class="fas fa-database me-2"></i> Copias de Seguridad
+          </a>
         </div>
       {% else %}
         <div class="d-flex align-items-center gap-3 flex-wrap">
@@ -64,34 +70,32 @@
   </div>
 </header>
 
-<!-- COUNTDOWN -->
-<div class="countdown-strip">
-  <div>
-    <div class="countdown-label">Próximo evento</div>
-    <div class="countdown-title">Final Torneo Inter-Fichas 2025</div>
+<!-- PRÓXIMO EVENTO -->
+<section class="countdown-strip" aria-labelledby="next-event-title">
+  <div class="countdown-event-copy">
+    <div class="countdown-label"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Agenda deportiva</div>
+    {% if proximo_evento %}
+      <h2 class="countdown-title" id="next-event-title">{{ proximo_evento.nombre }}</h2>
+      <p class="countdown-meta"><i class="far fa-clock" aria-hidden="true"></i> {{ proximo_evento.fecha_legible }}{% if proximo_evento.lugar %}<span aria-hidden="true"> · </span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ proximo_evento.lugar }}{% endif %}</p>
+    {% else %}
+      <h2 class="countdown-title" id="next-event-title">Tu próxima actividad empieza aquí</h2>
+      <p class="countdown-meta">Explora los torneos para consultar fechas y actividades programadas.</p>
+    {% endif %}
   </div>
-  <div class="countdown-units">
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-days">00</span>
-      <span class="countdown-unit">días</span>
+  {% if proximo_evento %}
+    <div class="countdown-units" data-countdown="{{ proximo_evento.fecha_iso }}" aria-label="Tiempo restante para el próximo evento">
+      <div class="countdown-box"><span class="countdown-num" data-unit="days">—</span><span class="countdown-unit">días</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="hours">—</span><span class="countdown-unit">horas</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="minutes">—</span><span class="countdown-unit">min</span></div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-box"><span class="countdown-num" data-unit="seconds">—</span><span class="countdown-unit">seg</span></div>
     </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-hours">00</span>
-      <span class="countdown-unit">horas</span>
-    </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-mins">00</span>
-      <span class="countdown-unit">min</span>
-    </div>
-    <div class="countdown-sep">:</div>
-    <div class="countdown-box">
-      <span class="countdown-num" id="cd-secs">00</span>
-      <span class="countdown-unit">seg</span>
-    </div>
-  </div>
-</div>
+  {% else %}
+    <a class="countdown-cta" href="{% url 'interfichas' %}">Ver torneos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  {% endif %}
+</section>
 
 <!-- STATS BAR -->
 <div class="stats-bar">
@@ -167,27 +171,27 @@
   <div class="services-grid">
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-trophy"></i></div>
-      <div class="service-title">Torneos Inter-Fichas</div>
-      <p class="service-desc">Inscribe tu equipo de formación, consulta fechas y sigue la tabla de posiciones en tiempo real.</p>
-      <a href="#" class="service-link">Ver tabla <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Torneos Inter-Fichas</h3>
+      <p class="service-desc">Consulta los torneos disponibles, revisa sus equipos y encuentra información de los partidos.</p>
+      <a href="{% url 'interfichas' %}" class="service-link" aria-label="Explorar torneos Inter-Fichas">Explorar torneos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
-      <div class="service-title">Reserva Gimnasio</div>
-      <p class="service-desc">Sistema inteligente de turnos. Elige tu horario favorito y entrena en nuestras instalaciones.</p>
-      <a href="#" class="service-link">Reservar turno <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Gimnasio</h3>
+      <p class="service-desc">Consulta la disponibilidad del gimnasio y gestiona tus reservas de entrenamiento.</p>
+      <a href="{% url 'gimnasio' %}" class="service-link" aria-label="Consultar y reservar en el gimnasio">Consultar disponibilidad <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-chart-line"></i></div>
-      <div class="service-title">Estadísticas personales</div>
-      <p class="service-desc">Revisa tu historial deportivo, partidos jugados, goles y participación por temporada.</p>
-      <a href="#" class="service-link">Ver estadísticas <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Préstamo de implementos</h3>
+      <p class="service-desc">Explora el inventario deportivo y consulta los implementos disponibles para préstamo.</p>
+      <a href="{% url 'inventario' %}" class="service-link" aria-label="Consultar inventario deportivo">Consultar inventario <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="service-card">
       <div class="service-icon"><i class="fas fa-bell"></i></div>
-      <div class="service-title">Notificaciones de partidos</div>
-      <p class="service-desc">Recibe alertas de tus próximos partidos, cambios de horario y resultados en tiempo real.</p>
-      <a href="#" class="service-link">Activar alertas <i class="fas fa-arrow-right"></i></a>
+      <h3 class="service-title">Hábitos saludables</h3>
+      <p class="service-desc">Accede a rutinas, consejos de bienestar y herramientas para seguir tu progreso.</p>
+      <a href="{% url 'habitos:inicio' %}" class="service-link" aria-label="Explorar hábitos saludables">Explorar bienestar <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -250,11 +254,16 @@
 <div class="modal fade" id="modalForm" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content custom-modal">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bolder text-white fs-4 ini-u-36">
+      <div class="modal-header border-0 pb-2 d-flex align-items-center justify-content-between">
+        <h5 class="modal-title fw-bolder text-white fs-4 ini-u-36 mb-0">
           <i class="fas fa-shield-alt me-2 ini-u-37"></i>Acceso al sistema
         </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="auth-theme-toggle-btn" data-smax-theme-toggle="true" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cambiar Modo Claro / Oscuro" aria-label="Cambiar Modo Claro / Oscuro">
+            <i class="fas fa-moon smax-theme-sync-icon"></i>
+          </button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
       </div>
       <div class="modal-body pt-2">
         <ul class="nav nav-pills nav-fill mb-4 gap-2" id="authTabs" role="tablist">
@@ -299,6 +308,11 @@
               </div>
               <div id="loginAlert" class="alert d-none" role="alert"></div>
               <button type="submit" class="btn w-100 py-3 mt-2 fw-bold text-uppercase text-white ini-u-46">Ingresar al sistema</button>
+              <div class="text-center mt-3">
+                <small class="text-white-50" style="font-size: 0.75rem;">
+                  Al ingresar aceptas nuestra <a href="{% url 'politica_privacidad' %}" target="_blank" class="text-success text-decoration-underline">Política de Datos (Habeas Data)</a> y los <a href="{% url 'terminos_condiciones' %}" target="_blank" class="text-success text-decoration-underline">Términos de Uso</a>.
+                </small>
+              </div>
             </form>
           </div>
 
@@ -378,7 +392,7 @@
                   <label class="form-label fw-semibold text-white small text-uppercase ini-u-54">Nombres <span class="text-danger">*</span></label>
                   <div class="input-group has-validation">
                     <span class="input-group-text bg-transparent custom-input ini-u-55"><i class="fas fa-user text-white-50"></i></span>
-                    <input type="text" class="form-control custom-input text-capitalize" name="nombres" id="id_nombres" required minlength="2" maxlength="100" placeholder="Tus nombres" autocomplete="given-name">
+                    <input type="text" class="form-control custom-input text-capitalize" name="nombres" id="id_nombres" required minlength="2" maxlength="100" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+( [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*" inputmode="text" placeholder="Tus nombres" autocomplete="given-name">
                     <div class="invalid-feedback text-danger small mt-1" id="err_nombres"></div>
                   </div>
                 </div>
@@ -386,7 +400,7 @@
                   <label class="form-label fw-semibold text-white small text-uppercase ini-u-57">Apellidos <span class="text-danger">*</span></label>
                   <div class="input-group has-validation">
                     <span class="input-group-text bg-transparent custom-input ini-u-58"><i class="fas fa-user text-white-50"></i></span>
-                    <input type="text" class="form-control custom-input text-capitalize" name="apellidos" id="id_apellidos" required minlength="2" maxlength="100" placeholder="Tus apellidos" autocomplete="family-name">
+                    <input type="text" class="form-control custom-input text-capitalize" name="apellidos" id="id_apellidos" required minlength="2" maxlength="100" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+( [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*" inputmode="text" placeholder="Tus apellidos" autocomplete="family-name">
                     <div class="invalid-feedback text-danger small mt-1" id="err_apellidos"></div>
                   </div>
                 </div>
@@ -408,7 +422,7 @@
                   <label class="form-label fw-semibold text-white small text-uppercase ini-u-63">Teléfono <span class="text-danger">*</span></label>
                   <div class="input-group has-validation">
                     <span class="input-group-text bg-transparent custom-input ini-u-64"><i class="fas fa-phone text-white-50"></i></span>
-                    <input type="text" class="form-control custom-input" name="telefono" id="id_telefono" required minlength="10" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 3101234567" autocomplete="tel">
+                    <input type="tel" class="form-control custom-input" name="telefono" id="id_telefono" required minlength="10" maxlength="10" pattern="3[0-9]{9}" inputmode="numeric" placeholder="Ej: 3101234567" autocomplete="tel">
                     <div class="invalid-feedback text-danger small mt-1" id="err_telefono"></div>
                   </div>
                 </div>
@@ -418,15 +432,9 @@
                     <span class="input-group-text bg-transparent custom-input ini-u-67"><i class="fas fa-graduation-cap text-white-50"></i></span>
                     <select class="form-select custom-input" name="programa_formacion" id="id_programa_formacion" required>
                       <option value="" selected disabled>-- Selecciona tu programa --</option>
-                      <option value="ADSO">Análisis y Desarrollo de Software (ADSO)</option>
-                      <option value="MINERIA">Supervisión de Procesos Mineros</option>
-                      <option value="SST">Gestión de la Seguridad y Salud en el Trabajo</option>
-                      <option value="QUIMICA">Química Aplicada a la Industria</option>
-                      <option value="TOPOGRAFIA">Levantamientos Topográficos y Georreferenciación</option>
-                      <option value="VIAL">Construcción de Infraestructura Vial</option>
-                      <option value="SANEAMIENTO">Sistemas de Agua y Saneamiento</option>
-                      <option value="MAQUINARIA_PESADA">Operación de Maquinaria Pesada para Excavación</option>
-                      <option value="MANTENIMIENTO_EQUIPO">Mantenimiento de Equipo Pesado</option>
+                      {% for programa in programas_formacion %}
+                      <option value="{{ programa.codigo }}">{{ programa.nombre }}</option>
+                      {% endfor %}
                     </select>
                     <div class="invalid-feedback text-danger small mt-1" id="err_programa_formacion"></div>
                   </div>
@@ -450,8 +458,8 @@
                 <div class="col-md-6">
                   <div class="d-flex justify-content-between align-items-center mb-1">
                     <label class="form-label fw-semibold text-white small text-uppercase ini-u-75 mb-0">Contraseña <span class="text-danger">*</span></label>
-                    <button type="button" class="btn btn-link text-decoration-none btn-sm p-0 mb-0" id="btnSugerirClave" style="font-size: 0.72rem; color: #1a5fb4; font-weight: 700;">
-                      <i class="fas fa-magic"></i> Sugerir clave
+                    <button type="button" class="btn btn-link text-decoration-none btn-sm p-0 mb-0 btn-sugerir-clave" id="btnSugerirClave">
+                      <i class="fas fa-magic me-1"></i>Sugerir clave
                     </button>
                   </div>
                   <div class="input-group has-validation">
@@ -472,6 +480,15 @@
                     <input type="password" name="confirmar_contrasena" id="confirmarContrasena" class="form-control custom-input" placeholder="Repite tu contraseña" required minlength="8" maxlength="128" autocomplete="new-password">
                     <button class="btn btn-outline-secondary custom-input" type="button" id="togglePassword3"><i class="fas fa-eye text-white-50"></i></button>
                     <div class="invalid-feedback text-danger small mt-1" id="err_confirmar_contrasena"></div>
+                  </div>
+                </div>
+                <div class="col-12 mt-3 text-start">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="checkHabeasData" name="acepta_terminos" required>
+                    <label class="form-check-label small text-white-50" for="checkHabeasData" style="font-size: 0.78rem;">
+                      Declaro que he leído y acepto la <a href="{% url 'politica_privacidad' %}" target="_blank" class="text-success fw-bold text-decoration-underline">Política de Tratamiento de Datos Personales (Habeas Data Ley 1581)</a> y los <a href="{% url 'terminos_condiciones' %}" target="_blank" class="text-success fw-bold text-decoration-underline">Términos y Condiciones</a> del SENA. <span class="text-danger">*</span>
+                    </label>
+                    <div class="invalid-feedback text-danger small mt-1" id="err_habeas_data">Debes aceptar los términos y tratamiento de datos para continuar.</div>
                   </div>
                 </div>
               </div>
@@ -508,7 +525,7 @@
                   data-bs-toggle="modal" data-bs-target="#modalDesbloqueoUrgente">
             <i class="fas fa-user-shield me-2"></i>DESBLOQUEO URGENTE (DATOS PERSONALES)
           </button>
-          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">
+          <button type="button" class="btn btn-sm btn-cerrar-bloqueo" data-bs-dismiss="modal">
             Cerrar
           </button>
         </div>
@@ -540,7 +557,7 @@
           </div>
           <div class="mb-4">
             <label class="form-label small fw-bold text-white-50">TELÉFONO REGISTRADO</label>
-            <input type="text" name="telefono" class="form-control custom-input" required minlength="10" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 3001234567">
+            <input type="tel" name="telefono" class="form-control custom-input" required minlength="10" maxlength="10" pattern="3[0-9]{9}" inputmode="numeric" placeholder="Ej: 3001234567">
           </div>
           <button type="submit" class="btn w-100 py-3 fw-bold text-white ini-u-92">
             <i class="fas fa-unlock me-2"></i>VERIFICAR Y DESBLOQUEAR
@@ -890,26 +907,35 @@
 })();
 
 
-/* ═══════════════════════════════════════════════════════════
-   COUNTDOWN
-═══════════════════════════════════════════════════════════ */
-(function () {
-  const target = new Date('2025-05-31T10:00:00');
-  function update() {
-    const diff = target - new Date();
-    if (diff <= 0) { document.querySelector('.countdown-strip').style.display = 'none'; return; }
-    const pad = n => String(n).padStart(2, '0');
-    document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 86400000));
-    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
-  }
-  update();
-  setInterval(update, 1000);
-})();
-
 /* Abrir modal si viene ?login=1 */
 document.addEventListener('DOMContentLoaded', function () {
+  const countdown = document.querySelector('[data-countdown]');
+  if (countdown) {
+    const target = new Date(countdown.dataset.countdown).getTime();
+    const fields = {
+      days: countdown.querySelector('[data-unit="days"]'),
+      hours: countdown.querySelector('[data-unit="hours"]'),
+      minutes: countdown.querySelector('[data-unit="minutes"]'),
+      seconds: countdown.querySelector('[data-unit="seconds"]')
+    };
+    const pad = value => String(value).padStart(2, '0');
+    const updateCountdown = () => {
+      const remaining = target - Date.now();
+      if (remaining <= 0) {
+        countdown.setAttribute('aria-label', 'El evento está comenzando');
+        Object.values(fields).forEach(field => { if (field) field.textContent = '00'; });
+        return;
+      }
+      const seconds = Math.floor(remaining / 1000);
+      if (fields.days) fields.days.textContent = pad(Math.floor(seconds / 86400));
+      if (fields.hours) fields.hours.textContent = pad(Math.floor((seconds % 86400) / 3600));
+      if (fields.minutes) fields.minutes.textContent = pad(Math.floor((seconds % 3600) / 60));
+      if (fields.seconds) fields.seconds.textContent = pad(seconds % 60);
+    };
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
+
   if (new URLSearchParams(window.location.search).get('login') === '1') {
     new bootstrap.Modal(document.getElementById('modalForm')).show();
   }

@@ -27,7 +27,7 @@
                             </div>
                         {% endif %}
                     </div>
-                    <h2 class="text-white fw-bold text-cap mb-1">{{ usuario.get_full_name|lower }}</h2>
+                    <h2 class="text-white fw-bold text-cap mb-1">{{ usuario.get_full_name|title }}</h2>
                     <span class="badge {% if usuario.is_staff or usuario.rol == 'admin' %}bg-warning{% elif usuario.rol == 'instructor' %}bg-info{% else %}bg-info{% endif %} text-dark px-3 py-1 mb-3">
                         <i class="fas {% if usuario.is_staff or usuario.rol == 'admin' %}fa-user-shield{% elif usuario.rol == 'instructor' %}fa-chalkboard-teacher{% else %}fa-user-graduate{% endif %} me-1"></i>
                         {% if usuario.is_staff or usuario.rol == 'admin' %}Administrador{% elif usuario.rol == 'instructor' %}Instructor{% else %}Aprendiz sena{% endif %}
@@ -75,8 +75,17 @@
                             <i class="fas fa-running me-2"></i>Mi Rendimiento
                         </button>
                         {% if user.is_staff or user.is_superuser %}
-                        <a href="{% url 'gestionar_usuarios' %}" class="btn btn-outline-warning btn-sm px-4 text-cap">
+                        <a href="{% url 'gestionar_usuarios' %}" class="btn btn-outline-info btn-sm px-4 text-cap">
                             <i class="fas fa-users-cog me-2"></i>Gestionar Usuarios
+                        </a>
+                        <a href="{% url 'auditoria_sistema' %}" class="btn btn-outline-primary btn-sm px-4 text-cap">
+                            <i class="fas fa-clipboard-list me-2"></i>Auditoría del Sistema
+                        </a>
+                        <a href="{% url 'gestionar_backups' %}" class="btn btn-outline-warning btn-sm px-4 text-cap">
+                            <i class="fas fa-database me-2"></i>Copias de Seguridad
+                        </a>
+                        <a href="{% url 'gestionar_programas_formacion' %}" class="btn btn-outline-success btn-sm px-4 text-cap">
+                            <i class="fas fa-graduation-cap me-2"></i>Programas de Formación
                         </a>
                         {% endif %}
                         <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm px-4 text-cap">
@@ -244,7 +253,7 @@
                             <tbody>
                                 {% for s in reportes_todos %}
                                 <tr class="prf-u-5">
-                                    <td class="text-info fw-bold">{{ s.usuario.get_full_name|lower }}</td>
+                                    <td class="text-info fw-bold">{{ s.usuario.get_full_name|title }}</td>
                                     <td><div class="small text-white-50 text-truncate prf-u-6">{{ s.comentario }}</div></td>
                                     <td>
                                         {% if s.imagen %}
@@ -337,7 +346,7 @@
                     <div class="row g-3">
                         <div class="col-md-6 text-start">
                             <label class="form-label small fw-bold text-white-50 text-cap">Nombre completo</label>
-                            <input type="text" class="custom-input form-control border-0 text-white text-cap" value="{{ usuario.get_full_name|lower }}" disabled>
+                            <input type="text" class="custom-input form-control border-0 text-white text-cap" value="{{ usuario.get_full_name|title }}" disabled>
                         </div>
                         <div class="col-md-6 text-start">
                             <label class="form-label small fw-bold text-white-50 text-cap">Tipo de identificación</label>
@@ -358,7 +367,7 @@
                         </div>
                         <div class="col-md-6 text-start">
                             <label class="form-label small fw-bold text-cap">Número de teléfono celular</label>
-                            <input type="tel" name="celular" class="custom-input form-control shadow-sm" value="{{ usuario.telefono|default:'' }}" minlength="10" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 3001234567 (10 dígitos)">
+                            <input type="tel" name="celular" class="custom-input form-control shadow-sm" value="{{ usuario.telefono|default:'' }}" minlength="10" maxlength="10" pattern="3[0-9]{9}" inputmode="numeric" placeholder="Ej: 3001234567 (10 dígitos)">
                             <small class="text-white-50 small">Solo dígitos numéricos (exactamente 10 dígitos).</small>
                         </div>
                     </div>

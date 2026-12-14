@@ -1,6 +1,10 @@
 import uuid
 from django.db import models
 from django.conf import settings
+from django.core.validators import MinValueValidator, MaxValueValidator, RegexValidator
+from django.core.exceptions import ValidationError
+from core.validators import validador_solo_letras, validador_nombre_con_numeros
+from core.validators import existe_nombre_duplicado
 
 
 # ================================================================
@@ -25,6 +29,16 @@ class Disciplina(models.Model):
 
     def __str__(self):
         return self.nombre_disciplina
+
+    def clean(self):
+        super().clean()
+        if self.nombre_disciplina and existe_nombre_duplicado(
+            type(self).objects.all(), 'nombre_disciplina', self.nombre_disciplina,
+            excluir_pk=self.pk,
+        ):
+            raise ValidationError({
+                'nombre_disciplina': 'Ya existe una disciplina con este nombre.'
+            })
 
 
 # ================================================================
@@ -95,10 +109,14 @@ class EquipoInterfichas(models.Model):
     public_id = models.UUIDField(default=uuid.uuid4, editable=False, db_index=True)
 
     codigo_equipo_interfichas = models.AutoField(primary_key=True)
-    ficha = models.IntegerField()
+    ficha = models.IntegerField(validators=[
+        MinValueValidator(1000000, message='La ficha debe tener 7 dígitos.'),
+        MaxValueValidator(9999999, message='La ficha debe tener 7 dígitos.'),
+    ])
     programa = models.CharField(max_length=150)
-    nombre_equipo = models.CharField(max_length=100)
-    capitan = models.CharField(max_length=100)
+    # REVISAR: se permiten números en nombres de equipos (p. ej., Equipo 2).
+    nombre_equipo = models.CharField(max_length=100, validators=[validador_nombre_con_numeros])
+    capitan = models.CharField(max_length=100, validators=[validador_solo_letras])
     torneo = models.ForeignKey(
         TorneoInterfichas, on_delete=models.CASCADE, related_name='equipos'
     )
@@ -110,13 +128,36 @@ class EquipoInterfichas(models.Model):
     )
     fecha_inscripcion = models.DateField(auto_now_add=True)
     estado = models.CharField(max_length=20, default='Inscrito')
-    planilla_inscripcion = models.FileField(
-        upload_to='planillas_inscripciones/', null=True, blank=True, verbose_name="Planilla de Inscripción"
-    )
     escudo = models.ImageField(upload_to='escudos/', null=True, blank=True)
 
     def __str__(self):
         return f"{self.nombre_equipo} - Ficha: {self.ficha}"
+
+    def clean(self):
+        super().clean()
+        if (
+            self.torneo_id
+            and self.nombre_equipo
+            and existe_nombre_duplicado(
+                type(self).objects.filter(torneo_id=self.torneo_id),
+                'nombre_equipo', self.nombre_equipo,
+                excluir_pk=self.pk,
+            )
+        ):
+            raise ValidationError({
+                'nombre_equipo': 'Este torneo ya tiene un equipo con ese nombre.'
+            })
+
+    @property
+    def escudo_url(self):
+        """Retorna la URL del escudo solo si el archivo existe en almacenamiento."""
+        if self.escudo and getattr(self.escudo, 'name', ''):
+            try:
+                if self.escudo.storage.exists(self.escudo.name):
+                    return self.escudo.url
+            except Exception:
+                pass
+        return ''
 
     @property
     def edicion_bloqueada(self):
@@ -139,8 +180,13 @@ class EquipoInterfichas(models.Model):
 # 4. JUGADORES
 # ================================================================
 class JugadorEquipo(models.Model):
-    nombre_completo = models.CharField(max_length=150)
-    numero_documento = models.CharField(max_length=30, blank=True, default='', verbose_name="Número de Documento")
+    nombre_completo = models.CharField(max_length=150, validators=[validador_solo_letras])
+    numero_documento = models.CharField(
+        max_length=30, blank=True, default='',
+        validators=[RegexValidator(r'^\d{6,10}$', message='El documento debe contener entre 6 y 10 dígitos.')],
+        verbose_name="Número de Documento")
+    ficha = models.CharField(max_length=20, blank=True, default='', verbose_name="Ficha")
+    programa = models.CharField(max_length=150, blank=True, default='', verbose_name="Programa")
     consentimiento_informado = models.FileField(
         upload_to='consentimientos_jugadores/', null=True, blank=True, verbose_name="Consentimiento Informado"
     )
@@ -174,6 +220,7 @@ FASE_CHOICES = [
     ('cuartos',   'Cuartos de Final'),
     ('semifinal', 'Semifinal'),
     ('final',     'Final'),
+    ('tercer_puesto', 'Tercer y cuarto puesto'),
 ]
 
 
@@ -202,6 +249,10 @@ class PartidoInterfichas(models.Model):
     # Campo genérico: goles, puntos o sets ganados según disciplina
     goles_local = models.IntegerField(null=True, blank=True)
     goles_visitante = models.IntegerField(null=True, blank=True)
+
+    # Desempate por penales en fases eliminatorias de fútbol/fútsal.
+    penales_local = models.IntegerField(null=True, blank=True)
+    penales_visitante = models.IntegerField(null=True, blank=True)
 
     # Detalle de sets para voleibol / pimpón  [25, 23, 15]
     sets_local = models.JSONField(null=True, blank=True)

@@ -1,6 +1,13 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import Usuario, Sugerencia, HistorialAccion
+from .models import Usuario, Sugerencia, HistorialAccion, ProgramaFormacion
+
+
+@admin.register(ProgramaFormacion)
+class ProgramaFormacionAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'codigo', 'activo', 'creado')
+    search_fields = ('nombre', 'codigo')
+    list_filter = ('activo',)
 
 
 

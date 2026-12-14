@@ -10,6 +10,7 @@ import hashlib
 from django.conf import settings
 from django.http import JsonResponse
 from django.core.cache import cache
+from core.security.audit_signals import set_current_request, reset_current_request
 
 security_logger = logging.getLogger('security')
 audit_logger = logging.getLogger('audit')
@@ -116,7 +117,7 @@ class SecurityHeadersMiddleware:
             "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com",
             "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com",
             "font-src 'self' fonts.gstatic.com cdn.jsdelivr.net cdnjs.cloudflare.com",
-            "img-src 'self' data: blob:",
+            "img-src 'self' data: blob: images.unsplash.com",
             "connect-src 'self'",
             "media-src 'self' blob:",
             "object-src 'none'",
@@ -172,7 +173,11 @@ class AuditMiddleware:
             return self.get_response(request)
 
         start_time = time.time()
-        response = self.get_response(request)
+        req_token = set_current_request(request)
+        try:
+            response = self.get_response(request)
+        finally:
+            reset_current_request(req_token)
         duration_ms = round((time.time() - start_time) * 1000, 2)
 
         # Solo loguear peticiones mutadoras o sospechosas

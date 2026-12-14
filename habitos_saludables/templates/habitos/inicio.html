@@ -5,17 +5,19 @@
 {% block extra_css %}
 <style>
 :root {
-  --acid: #C8FF00;
-  --acid-dim: rgba(200,255,0,0.08);
-  --acid-glow: rgba(200,255,0,0.25);
-  --teal: #20c997;
-  --teal-dim: rgba(32,201,151,0.1);
+  --acid: #226F00;
+  --acid-hover: #004F23;
+  --acid-text: #1F9C56;
+  --acid-dim: rgba(34, 111, 0, 0.18);
+  --acid-glow: rgba(34, 111, 0, 0.34);
+  --teal: #10B981;
+  --teal-dim: rgba(16, 185, 129, 0.18);
   --surface: #0A0C0E;
   --surface2: #111316;
   --surface3: #1A1D21;
   --border: rgba(255,255,255,0.07);
   --border-hover: rgba(255,255,255,0.14);
-  --muted: rgba(255,255,255,0.4);
+  --muted: rgba(255,255,255,0.7);
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
@@ -25,19 +27,20 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
 /* ── HERO ── */
 .hero-wrap {
   position: relative;
-  background: var(--surface2);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #071720 0%, #0A2935 48%, #0D3E2F 100%);
+  border: 1px solid rgba(74, 222, 128, 0.25);
   border-radius: 24px;
   padding: 3.5rem 3rem;
   margin-bottom: 2.5rem;
   overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 .hero-wrap::before {  
   content: '';
   position: absolute; top: -80px; right: -80px;
   width: 400px; height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(32,201,151,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(57, 169, 0, 0.2) 0%, transparent 70%);
   pointer-events: none;
 }
 .hero-wrap::after {
@@ -45,13 +48,13 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   position: absolute; bottom: -60px; left: 30%;
   width: 300px; height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200,255,0,0.04) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
   pointer-events: none;
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(32,201,151,0.12); border: 1px solid rgba(32,201,151,0.3);
-  color: var(--teal); font-size: 0.72rem; font-weight: 700;
+  background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7; font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
   padding: 5px 14px; border-radius: 999px; margin-bottom: 1.25rem;
 }
@@ -60,36 +63,228 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   font-size: clamp(2.4rem, 5vw, 3.5rem);
   font-weight: 800; line-height: 1.05;
   margin-bottom: 1.1rem; letter-spacing: -0.02em;
+  color: #FFFFFF !important;
 }
-.hero-title span { color: var(--acid); }
-.hero-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.65; max-width: 520px; margin-bottom: 2rem; }
+.hero-title span { color: var(--acid-text); text-shadow: 0 2px 12px rgba(31, 156, 86, 0.22); }
+.hero-desc { color: rgba(255, 255, 255, 0.88); font-size: 1.05rem; line-height: 1.65; max-width: 520px; margin-bottom: 2rem; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
 .btn-primary-acid {
-  background: var(--acid); color: #0A0C0E;
+  background: var(--acid) !important; color: #ffffff !important;
   font-weight: 700; font-size: 0.875rem; letter-spacing: 0.03em;
   padding: 12px 24px; border-radius: 12px; border: none;
   text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
   white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(57, 169, 0, 0.35);
 }
-.btn-primary-acid:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--acid-glow); color: #0A0C0E; }
+.btn-primary-acid i { color: #ffffff !important; }
+.btn-primary-acid:hover,
+.btn-primary-acid:focus {
+  transform: translateY(-2px);
+  background: var(--acid-hover) !important;
+  box-shadow: 0 8px 24px var(--acid-glow) !important;
+  color: #ffffff !important;
+}
+.btn-primary-acid:hover i,
+.btn-primary-acid:focus i {
+  color: #ffffff !important;
+}
 
 .btn-ghost {
-  background: transparent; color: rgba(255,255,255,0.75);
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
   font-weight: 600; font-size: 0.875rem;
   padding: 11px 22px; border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
   text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
   white-space: nowrap;
 }
-.btn-ghost:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.05); color: #fff; }
+.btn-ghost i { color: #ffffff !important; }
+.btn-ghost:hover,
+.btn-ghost:focus {
+  border-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+.btn-ghost:hover i,
+.btn-ghost:focus i {
+  color: #ffffff !important;
+}
 
 .hero-big-icon {
-  font-size: 10rem; color: var(--teal);
-  opacity: 0.15; line-height: 1;
-  filter: drop-shadow(0 0 40px rgba(32,201,151,0.2));
+  font-size: 10rem; color: #34D399;
+  opacity: 0.25; line-height: 1;
+  filter: drop-shadow(0 0 40px rgba(52, 211, 153, 0.35));
+}
+.hero-img-card {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  background: #0f172a;
+}
+.hero-img-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── MODO CLARO SENA (ALTO CONTRASTE, SIN FONDO AZUL NI TEXTO INVISIBLE) ── */
+html.acc-claro body .hero-wrap,
+body.light-theme .hero-wrap,
+html[data-theme="light"] body .hero-wrap {
+  background: linear-gradient(135deg, #007832 0%, #39A900 100%) !important;
+  border: 1px solid #007832 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12px 30px rgba(0, 120, 50, 0.22) !important;
+}
+html.acc-claro body .hero-wrap .hero-title,
+html.acc-claro body .hero-wrap .hero-title span,
+html.acc-claro body .hero-wrap .hero-desc,
+body.light-theme .hero-wrap .hero-title,
+body.light-theme .hero-wrap .hero-title span,
+body.light-theme .hero-wrap .hero-desc {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+html.acc-claro body .hero-wrap .hero-badge,
+body.light-theme .hero-wrap .hero-badge {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid,
+body.light-theme .hero-wrap .btn-primary-acid {
+  background: #FFFFFF !important;
+  color: #005624 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16) !important;
+  font-weight: 700 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid *,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid *,
+body.light-theme .hero-wrap .btn-primary-acid * {
+  color: #005624 !important;
+  font-weight: 700 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid i,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid i,
+body.light-theme .hero-wrap .btn-primary-acid i {
+  color: #007832 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid:hover,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid:hover,
+body.light-theme .hero-wrap .btn-primary-acid:hover {
+  background: #F0FDF4 !important;
+  color: #003D1A !important;
+  border-color: #F0FDF4 !important;
+}
+html.acc-claro body .hero-wrap .btn-primary-acid:hover *,
+html[data-theme="light"] body .hero-wrap .btn-primary-acid:hover *,
+body.light-theme .hero-wrap .btn-primary-acid:hover * {
+  color: #003D1A !important;
+}
+html.acc-claro body .hero-wrap .btn-ghost,
+body.light-theme .hero-wrap .btn-ghost {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  color: #FFFFFF !important;
+}
+html.acc-claro body .hero-wrap .btn-ghost:hover,
+body.light-theme .hero-wrap .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+html.acc-claro body .nav-card,
+html.acc-claro body .tracking-card,
+html.acc-claro body .no-tracking-card,
+html.acc-claro body .library-banner,
+html.acc-claro body .admin-section,
+html.acc-claro body .admin-action-btn,
+body.light-theme .nav-card,
+body.light-theme .tracking-card,
+body.light-theme .no-tracking-card,
+body.light-theme .library-banner,
+body.light-theme .admin-section,
+body.light-theme .admin-action-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #1E293B !important;
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.07) !important;
+}
+html.acc-claro body .nav-card h6,
+html.acc-claro body .tracking-card h5,
+html.acc-claro body .no-tracking-card h5,
+html.acc-claro body .library-banner h5,
+html.acc-claro body .admin-section h4,
+html.acc-claro body .hab-ini-u-6,
+html.acc-claro body .hab-ini-u-9,
+html.acc-claro body .hab-ini-u-13,
+body.light-theme .nav-card h6,
+body.light-theme .tracking-card h5,
+body.light-theme .no-tracking-card h5,
+body.light-theme .library-banner h5,
+body.light-theme .admin-section h4,
+body.light-theme .hab-ini-u-6,
+body.light-theme .hab-ini-u-9,
+body.light-theme .hab-ini-u-13 {
+  color: #1E293B !important;
+}
+html.acc-claro body .nav-card p,
+html.acc-claro body .hab-ini-u-3,
+html.acc-claro body .hab-ini-u-4,
+html.acc-claro body .hab-ini-u-7,
+html.acc-claro body .hab-ini-u-10,
+html.acc-claro body .hab-ini-u-14,
+html.acc-claro body .section-title,
+body.light-theme .nav-card p,
+body.light-theme .hab-ini-u-3,
+body.light-theme .hab-ini-u-4,
+body.light-theme .hab-ini-u-7,
+body.light-theme .hab-ini-u-10,
+body.light-theme .hab-ini-u-14,
+body.light-theme .section-title {
+  color: #475569 !important;
+}
+html.acc-claro body .nav-card:hover,
+html.acc-claro body .tracking-card:hover,
+html.acc-claro body .no-tracking-card:hover,
+html.acc-claro body .admin-action-btn:hover,
+body.light-theme .nav-card:hover,
+body.light-theme .tracking-card:hover,
+body.light-theme .no-tracking-card:hover,
+body.light-theme .admin-action-btn:hover {
+  background: #F0FDF4 !important;
+  border-color: #39A900 !important;
+  color: #007832 !important;
+}
+html.acc-claro body .library-banner .btn-ghost,
+body.light-theme .library-banner .btn-ghost {
+  background: #F0FDF4 !important;
+  border: 1.5px solid #39A900 !important;
+  color: #007832 !important;
+}
+html.acc-claro body .library-banner .btn-ghost:hover,
+body.light-theme .library-banner .btn-ghost:hover {
+  background: #39A900 !important;
+  border-color: #007832 !important;
+  color: #FFFFFF !important;
+}
+html.acc-claro body .library-banner .lb-icon,
+html.acc-claro body .nav-card.nc-blue .nc-icon,
+body.light-theme .library-banner .lb-icon,
+body.light-theme .nav-card.nc-blue .nc-icon {
+  background: #DCFCE7 !important;
+  color: #007832 !important;
 }
 
 /* ── CONSENT BANNER ── */
@@ -111,21 +306,21 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   color: var(--muted); margin-bottom: 1.25rem;
   display: flex; align-items: center; justify-content: space-between;
 }
-.section-title a { font-size: 0.75rem; font-weight: 600; color: var(--acid); text-decoration: none; letter-spacing: 0.04em; }
+.section-title a { font-size: 0.75rem; font-weight: 600; color: #2ea043; text-decoration: none; letter-spacing: 0.04em; }
 .section-title a:hover { opacity: 0.75; }
 
 /* ── NAV CARDS ── */
 .nav-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.85rem; margin-bottom: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem; margin-bottom: 2.5rem;
 }
 .nav-card {
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 16px; padding: 1.5rem 1.25rem;
   text-decoration: none; color: #fff;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem;
   transition: border-color 0.25s, transform 0.25s, background 0.25s;
   position: relative; overflow: hidden;
 }
@@ -136,12 +331,12 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
 }
 .nav-card h6 { font-weight: 700; font-size: 0.95rem; margin: 0; }
 .nav-card p { font-size: 0.78rem; color: var(--muted); margin: 0; line-height: 1.4; }
-.nav-card.nc-green .nc-icon { background: rgba(32,201,151,0.1); color: var(--teal); }
+.nav-card.nc-green .nc-icon { background: rgba(22, 101, 52, 0.22); color: #2ea043; }
 .nav-card.nc-yellow .nc-icon { background: rgba(255,193,7,0.1); color: #ffc107; }
 .nav-card.nc-red .nc-icon { background: rgba(220,53,69,0.1); color: #dc3545; }
 .nav-card.nc-blue .nc-icon { background: rgba(92,158,255,0.1); color: #5c9eff; }
 .nav-card.nc-purple .nc-icon { background: rgba(167,139,250,0.1); color: #a78bfa; }
-.nav-card.nc-green:hover { border-color: rgba(32,201,151,0.3); }
+.nav-card.nc-green:hover { border-color: rgba(35, 134, 54, 0.55); }
 .nav-card.nc-yellow:hover { border-color: rgba(255,193,7,0.3); }
 .nav-card.nc-red:hover { border-color: rgba(220,53,69,0.3); }
 .nav-card.nc-blue:hover { border-color: rgba(92,158,255,0.3); }
@@ -150,21 +345,21 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
 /* ── TRACKING CARD ── */
 .tracking-card {
   background: var(--surface2);
-  border: 1px solid rgba(32,201,151,0.2);
+  border: 1px solid rgba(35, 134, 54, 0.35);
   border-radius: 20px; padding: 1.75rem;
   display: flex; flex-direction: column; gap: 1rem;
   text-decoration: none; color: #fff;
   transition: border-color 0.25s, transform 0.25s;
   height: 100%;
 }
-.tracking-card:hover { border-color: rgba(32,201,151,0.45); transform: translateY(-3px); color: #fff; }
+.tracking-card:hover { border-color: rgba(35, 134, 54, 0.65); transform: translateY(-3px); color: #fff; }
 .tracking-card .tc-header { display: flex; align-items: center; gap: 0.75rem; }
 .tracking-card .tc-icon { font-size: 1.5rem; color: var(--teal); }
 .tracking-card h5 { font-weight: 700; margin: 0; font-size: 1rem; }
 .tracking-card .tc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .tracking-card .tc-stat { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 0.75rem; }
 .tracking-card .tc-stat .ts-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
-.tracking-card .tc-stat .ts-val { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--teal); }
+.tracking-card .tc-stat .ts-val { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: #2ea043; }
 
 /* ── NO TRACKING CTA ── */
 .no-tracking-card {
@@ -176,33 +371,33 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   text-decoration: none; color: #fff;
   transition: border-color 0.25s, background 0.25s;
 }
-.no-tracking-card:hover { border-color: rgba(200,255,0,0.25); background: var(--acid-dim); color: #fff; }
+.no-tracking-card:hover { border-color: rgba(35, 134, 54, 0.45); background: var(--acid-dim); color: #fff; }
 
 /* ── LIBRARY BANNER ── */
 .library-banner {
   background: var(--surface2);
   border: 1px solid var(--border);
-  border-radius: 18px; padding: 1.5rem 2rem;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  flex-wrap: wrap; margin-top: 1.5rem;
+  border-radius: 20px; padding: 2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem;
+  margin-top: 1.5rem;
 }
-.library-banner .lb-left { display: flex; align-items: center; gap: 1rem; }
-.library-banner .lb-icon { width: 50px; height: 50px; border-radius: 14px; background: rgba(92,158,255,0.1); color: #5c9eff; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.library-banner .lb-left { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
+.library-banner .lb-icon { width: 56px; height: 56px; border-radius: 16px; background: rgba(92,158,255,0.1); color: #5c9eff; font-size: 1.45rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
 /* ── ADMIN PANEL ── */
 .admin-section {
   background: var(--surface2);
-  border: 1px solid rgba(200,255,0,0.15);
-  border-radius: 20px; padding: 2rem; margin-top: 2.5rem;
+  border: 1px solid rgba(35, 134, 54, 0.35);
+  border-radius: 20px; padding: 2rem; margin-bottom: 2.5rem;
 }
 .admin-section .admin-header {
   display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem;
 }
 .admin-section .admin-header .badge-admin {
-  background: rgba(200,255,0,0.12); color: var(--acid);
+  background: rgba(20, 83, 45, 0.72); color: #d1fae5;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
-  border: 1px solid rgba(200,255,0,0.25);
+  border: 1px solid rgba(35, 134, 54, 0.65);
 }
 .admin-section h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin: 0; }
 .admin-actions-grid {
@@ -219,7 +414,7 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   font-size: 0.88rem; font-weight: 600;
 }
 .admin-action-btn i { font-size: 1.1rem; opacity: 0.7; }
-.admin-action-btn:hover { border-color: rgba(200,255,0,0.3); background: var(--acid-dim); color: #fff; transform: translateX(3px); }
+.admin-action-btn:hover { border-color: rgba(35, 134, 54, 0.55); background: var(--acid-dim); color: #fff; transform: translateX(3px); }
 .admin-action-btn:hover i { opacity: 1; }
 
 /* ── STATS STRIP ── */
@@ -253,7 +448,7 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
 <div class="container py-4">
 
 
-  {% if not tiene_consent %}
+  {% if not user.is_staff and not tiene_consent %}
   <div class="consent-banner">
     <p><i class="fas fa-shield-alt me-2 hab-ini-u-1"></i>
     Para acceder a <strong>Mi Salud y seguimientos</strong>, necesitas aceptar el tratamiento de datos personales (Habeas Data).</p>
@@ -266,13 +461,28 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
   <!-- HERO -->
   <div class="hero-wrap reveal">
     <div class="row align-items-center">
-      <div class="col-lg-8">
+      <div class="col-lg-7">
         <div class="hero-badge"><i class="fas fa-seedling"></i> Módulo activo</div>
         <h1 class="hero-title">Hábitos<br><span>Saludables</span></h1>
         <p class="hero-desc">
+          {% if user.is_staff %}
+          Administra las guías de hábitos, rutinas físicas, pirámide nutricional y materiales educativos, y consulta los seguimientos y reportes de los aprendices.
+          {% else %}
           Integra buenas prácticas de nutrición, ejercicio y bienestar mental en tu rutina diaria. Haz seguimiento a tu salud y descubre guías creadas para ti.
+          {% endif %}
         </p>
         <div class="hero-actions">
+          {% if user.is_staff %}
+          <a href="{% url 'habitos:admin_gestion' 'habitos' %}" class="btn-primary-acid">
+            <i class="fas fa-sliders-h"></i> Panel de Gestión
+          </a>
+          <a href="{% url 'habitos:reporte_habitos' %}" class="btn-ghost">
+            <i class="fas fa-chart-bar"></i> Ver Reportes
+          </a>
+          <a href="{% url 'habitos:admin_gestion' 'seguimientos' %}" class="btn-ghost">
+            <i class="fas fa-notes-medical"></i> Seguimientos
+          </a>
+          {% else %}
           <a href="{% url 'habitos:dashboard' %}" class="btn-primary-acid">
             <i class="fas fa-chart-line"></i> Mi Dashboard
           </a>
@@ -284,16 +494,55 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
             <i class="fas fa-plus-circle"></i> Registrar Seguimiento
           </a>
           {% endif %}
+          {% endif %}
         </div>
       </div>
-      <div class="col-lg-4 d-none d-lg-flex justify-content-center align-items-center">
-        <i class="fas fa-heartbeat hero-big-icon"></i>
+      <div class="col-lg-5 mt-4 mt-lg-0 d-flex justify-content-center align-items-center">
+        <div class="hero-img-card">
+          <img src="{% static 'img/habitos/habitos_hero.jpg' %}" alt="Hábitos Saludables y Bienestar SENA" loading="eager">
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- PANEL DE ADMINISTRADOR (solo admin) -->
+  {% if user.is_staff %}
+  <div class="admin-section reveal">
+    <div class="admin-header">
+      <span class="badge-admin"><i class="fas fa-crown me-1"></i>Panel Admin</span>
+      <h4>Gestión del Módulo</h4>
+    </div>
+    <div class="admin-actions-grid">
+      <a href="{% url 'habitos:admin_gestion' 'habitos' %}" class="admin-action-btn">
+        <i class="fas fa-apple-alt hab-ini-u-16"></i>
+        Gestionar Hábitos
+      </a>
+      <a href="{% url 'habitos:admin_gestion' 'rutinas' %}" class="admin-action-btn">
+        <i class="fas fa-dumbbell hab-ini-u-18"></i>
+        Gestionar Rutinas
+      </a>
+      <a href="{% url 'habitos:admin_gestion' 'nutricion' %}" class="admin-action-btn">
+        <i class="fas fa-utensils hab-ini-u-19"></i>
+        Gestionar Nutrición
+      </a>
+      <a href="{% url 'habitos:admin_gestion' 'materiales' %}" class="admin-action-btn">
+        <i class="fas fa-file-pdf hab-ini-u-20"></i>
+        Materiales de Apoyo
+      </a>
+      <a href="{% url 'habitos:admin_gestion' 'seguimientos' %}" class="admin-action-btn">
+        <i class="fas fa-notes-medical hab-ini-u-21"></i>
+        Ver Seguimientos
+      </a>
+      <a href="{% url 'habitos:reporte_habitos' %}" class="admin-action-btn">
+        <i class="fas fa-chart-bar hab-ini-u-16"></i>
+        Reportes
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
   <!-- MÓDULOS DE NAVEGACIÓN -->
-  <div class="section-title reveal"><span>Explorar Módulos</span></div>
+  <div class="section-title reveal"><span>{% if user.is_staff %}Vista Previa de Contenidos{% else %}Explorar Módulos{% endif %}</span></div>
   <div class="nav-grid reveal">
     <a href="{% url 'habitos:lista_habitos' %}" class="nav-card nc-green">
       <div class="nc-icon"><i class="fas fa-apple-alt"></i></div>
@@ -316,6 +565,7 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
         <p>Pirámide nutricional y guías de dieta.</p>
       </div>
     </a>
+    {% if not user.is_staff %}
     <a href="{% url 'habitos:historial_salud' %}" class="nav-card nc-blue">
       <div class="nc-icon"><i class="fas fa-notes-medical"></i></div>
       <div>
@@ -323,23 +573,18 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
         <p>Historial clínico y medidas físicas.</p>
       </div>
     </a>
+    {% endif %}
     <a href="{% url 'habitos:biblioteca' %}" class="nav-card nc-purple">
       <div class="nc-icon"><i class="fas fa-book-open"></i></div>
       <div>
         <h6>Biblioteca</h6>
-        <p>PDF, videos e infografías.</p>
-      </div>
-    </a>
-    <a href="{% url 'habitos:reporte_habitos' %}" class="nav-card nc-green">
-      <div class="nc-icon"><i class="fas fa-chart-bar"></i></div>
-      <div>
-        <h6>Reportes</h6>
-        <p>Consulta por ficha, hábito y fechas.</p>
+        <p>PDF, documentos e infografías.</p>
       </div>
     </a>
   </div>
 
-  <!-- ÚLTIMO SEGUIMIENTO o CTA -->
+  {% if not user.is_staff %}
+  <!-- ÚLTIMO SEGUIMIENTO o CTA (solo aprendices) -->
   <div class="row g-3 mb-4 reveal">
     <div class="col-lg-6">
       {% if ultimo_seguimiento %}
@@ -394,41 +639,6 @@ body { background: var(--surface); color: #fff; font-family: var(--font-body); }
           Explorar <i class="fas fa-arrow-right ms-1"></i>
         </a>
       </div>
-    </div>
-  </div>
-
-  <!-- PANEL DE ADMINISTRADOR (solo admin) -->
-  {% if user.is_staff %}
-  <div class="admin-section reveal">
-    <div class="admin-header">
-      <span class="badge-admin"><i class="fas fa-crown me-1"></i>Panel Admin</span>
-      <h4>Gestión del Módulo</h4>
-    </div>
-    <div class="admin-actions-grid">
-      <a href="{% url 'admin:habitos_saludables_habitosaludable_changelist' %}" class="admin-action-btn">
-        <i class="fas fa-apple-alt hab-ini-u-16"></i>
-        Gestionar Hábitos
-      </a>
-      <a href="{% url 'admin:habitos_saludables_habitosaludable_add' %}" class="admin-action-btn">
-        <i class="fas fa-plus-circle hab-ini-u-17"></i>
-        Nuevo Hábito
-      </a>
-      <a href="{% url 'admin:habitos_saludables_rutinafisica_changelist' %}" class="admin-action-btn">
-        <i class="fas fa-dumbbell hab-ini-u-18"></i>
-        Gestionar Rutinas
-      </a>
-      <a href="{% url 'admin:habitos_saludables_piramidenutricional_changelist' %}" class="admin-action-btn">
-        <i class="fas fa-utensils hab-ini-u-19"></i>
-        Gestionar Nutrición
-      </a>
-      <a href="{% url 'admin:habitos_saludables_materialapoyo_changelist' %}" class="admin-action-btn">
-        <i class="fas fa-file-pdf hab-ini-u-20"></i>
-        Materiales de Apoyo
-      </a>
-      <a href="{% url 'admin:habitos_saludables_seguimientosalud_changelist' %}" class="admin-action-btn">
-        <i class="fas fa-notes-medical hab-ini-u-21"></i>
-        Ver Seguimientos
-      </a>
     </div>
   </div>
   {% endif %}
