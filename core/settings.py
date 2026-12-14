@@ -126,10 +126,11 @@ if DB_NAME and DB_USER:
         }
     }
 else:
+    # SQLite por defecto. SQLITE_PATH permite moverla a un volumen (Docker).
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': os.environ.get('SQLITE_PATH') or (BASE_DIR / 'db.sqlite3'),
         }
     }
 
