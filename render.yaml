@@ -1,0 +1,15 @@
+# Blueprint de Render: crea el servicio con las variables ya definidas.
+services:
+  - type: web
+    name: sportmax-sena
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BACKUP_ENCRYPTION_KEY
+        sync: false          # pégala una vez en el panel (Fernet key)
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
