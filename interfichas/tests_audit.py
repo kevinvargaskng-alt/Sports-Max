@@ -222,14 +222,16 @@ class AuditoriaInterfichasTests(TestCase):
             "nombre_equipo": "Equipo XSS",
         }
         self.client.post("/interfichas/", payload)
-        # El equipo debe haberse creado, pero el capitán debe estar sanitizado
-        eq = EquipoInterfichas.objects.filter(torneo=self.torneo).first()
-        self.assertIsNotNone(eq, "El equipo debe haberse creado.")
-        # El payload activo NO debe estar presente tal cual (debe estar neutralizado)
-        self.assertNotIn(
-            "<img", eq.capitan,
-            "capitan contiene HTML activo → XSS almacenado posible vía innerHTML.")
-        self.assertNotIn("onerror", eq.capitan)
+        # La app puede rechazar el payload (validación de letras) o neutralizarlo.
+        # Lo inaceptable es que quede HTML activo almacenado.
+        for eq in EquipoInterfichas.objects.filter(torneo=self.torneo):
+            self.assertNotIn(
+                "<img", eq.capitan,
+                "capitan contiene HTML activo → XSS almacenado posible vía innerHTML.")
+            self.assertNotIn("onerror", eq.capitan)
+        self.assertFalse(
+            EquipoInterfichas.objects.filter(
+                torneo=self.torneo, capitan__icontains="<").exists())
 
     # ------------------------------------------------------------------
     # CP-INT-09 — RBAC POSITIVO: un aprendiz NO puede crear torneos.
