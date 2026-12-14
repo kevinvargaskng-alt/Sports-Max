@@ -2,7 +2,7 @@
 #  SPORTS-MAX SENA — Imagen Docker (Django + Gunicorn + WhiteNoise)
 #  Base de datos por defecto: SQLite (persistida en el volumen /data)
 # ═══════════════════════════════════════════════════════════
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
